@@ -1,45 +1,56 @@
-// One-time data preparation: normalize our-bank-v2.json (the word bank built
-// for Argument Library) into the flat entry list Reword ships.
+// Build the shipped word bank (src/data/bank.json) from the canonical
+// source, data/bank-v3.json, whose entries are authored in data/parts/*.json
+// and assembled by scripts/assemble-bank.py. The shipped file keeps the flat
+// entry list shape: { headword, register, group, alternatives, note? }.
 // Run: node scripts/build-bank.mjs
-// Output: src/data/bank.json with entries of
-// { headword, register, group, alternatives, note? }.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const sourcePath =
-	'/home/hatch/workspace/research/argument-library-feedback-2026-11-29/our-bank-v2.json';
+const sourcePath = join(here, '..', 'data', 'bank-v3.json');
 const outPath = join(here, '..', 'src', 'data', 'bank.json');
+
+const REGISTERS = new Set([
+	'Academic',
+	'General',
+	'Formal',
+	'Informal',
+	'Professional',
+]);
 
 const raw = JSON.parse(readFileSync(sourcePath, 'utf8'));
 const entries = [];
+const seenPairs = new Set();
 
-function pushGroup(map, register, group) {
-	for (const headword of Object.keys(map)) {
-		const item = map[headword];
-		const entry = {
-			headword,
-			register,
-			group,
-			alternatives: [...item.alternatives],
-		};
-		if (item.note) entry.note = item.note;
-		entries.push(entry);
+for (const item of raw.entries) {
+	const headword = String(item.headword).replace(/\s+/g, ' ').trim();
+	const register = String(item.register).trim();
+	const group = String(item.group).replace(/\s+/g, ' ').trim();
+	if (!headword || !REGISTERS.has(register) || !group) {
+		throw new Error(`bad entry: ${JSON.stringify(item)}`);
 	}
-}
+	const pairKey = `${headword.toLowerCase()}|${group}`;
+	if (seenPairs.has(pairKey)) {
+		throw new Error(`duplicate entry for ${pairKey}`);
+	}
+	seenPairs.add(pairKey);
 
-pushGroup(raw.synonyms, 'Academic', 'Synonyms');
-for (const groupName of Object.keys(raw.professional)) {
-	pushGroup(raw.professional[groupName], 'Professional', groupName);
-}
-for (const headword of Object.keys(raw.connectives)) {
-	entries.push({
-		headword,
-		register: 'Connective',
-		group: 'Linking phrases',
-		alternatives: [...raw.connectives[headword]],
-	});
+	const seen = new Set();
+	const alternatives = [];
+	for (const alt of item.alternatives) {
+		const cleaned = String(alt).replace(/\s+/g, ' ').trim();
+		const key = cleaned.toLowerCase();
+		if (!cleaned || key === headword.toLowerCase() || seen.has(key)) continue;
+		seen.add(key);
+		alternatives.push(cleaned);
+	}
+	if (alternatives.length < 2) {
+		throw new Error(`too few alternatives for ${headword} (${group})`);
+	}
+	const entry = { headword, register, group, alternatives };
+	if (item.note) entry.note = String(item.note).replace(/\s+/g, ' ').trim();
+	entries.push(entry);
 }
 
 const totalAlternatives = entries.reduce(
@@ -48,8 +59,8 @@ const totalAlternatives = entries.reduce(
 );
 writeFileSync(
 	outPath,
-	JSON.stringify({ version: 1, entries }, null, '\t') + '\n',
+	JSON.stringify({ version: 3, entries }, null, '\t') + '\n',
 );
 console.log(
-	`bank.json written: ${entries.length} headwords, ${totalAlternatives} alternatives`,
+	`bank.json written: ${entries.length} entries, ${totalAlternatives} alternatives`,
 );

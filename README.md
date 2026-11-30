@@ -8,7 +8,7 @@ Select a sentence in your draft, reword it from a built-in library of academic p
 
 **Paraphrase.** Select text in the editor and press **Paraphrase selection**. If the selection matches a phrase in the bundled library (204 academic phrases, each with at least three rewordings), the rewordings are listed; pick one and it replaces just the matched phrase, keeping your own names, terms, and findings in place. If the selection is not in the library yet, the panel says so plainly.
 
-**Synonyms.** Select a word and press **Synonyms for selection**. The word bank (95 headwords, 366 alternatives) lists every alternative for that word, with register and usage notes where they matter. If the selected word is itself a listed alternative, the panel shows the headwords it belongs to. Picking an alternative swaps it into the text.
+**Synonyms.** Select a word and press **Synonyms for selection**. The word bank (1,198 headwords, 6,213 alternatives, covering academic writing first and general writing alongside it) lists every alternative for that word, with register and usage notes where they matter. If the selected word is itself a listed alternative, the panel shows the headwords it belongs to. Picking an alternative swaps it into the text.
 
 **Import your writing.** Import your own documents (TXT, MD, and DOCX) with the file picker or by dropping files onto the panel. Documents are grouped into named libraries you create, and their text is stored in the plugin's data on this device, split into paragraph-sized passages. PDF is not yet supported, and the panel says so at the import control rather than pretending.
 

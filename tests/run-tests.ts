@@ -116,11 +116,19 @@ check(
 	'paraphrase entries all have 3+ rewordings',
 	PARAPHRASES.every((e) => e.rewordings.length >= 3),
 );
-eq('word bank headwords', BANK.length, 95);
+eq('word bank entries', BANK.length, 1245);
 eq(
 	'word bank alternatives',
 	BANK.reduce((sum, e) => sum + e.alternatives.length, 0),
-	366,
+	6213,
+);
+check(
+	'word bank distinct headwords',
+	new Set(BANK.map((e) => e.headword.toLowerCase())).size >= 1198,
+);
+check(
+	'word bank entries all carry a register and group',
+	BANK.every((e) => e.register.length > 0 && e.group.length > 0),
 );
 
 // ---- synonyms ------------------------------------------------------------------
@@ -140,6 +148,40 @@ check(
 	reverse.matches.some((e) => e.headword === 'affect'),
 );
 eq('synonyms no-hit', lookupWord('xylophone', BANK).kind, 'none');
+
+// Bank v3 spot lookups: new academic and general material.
+const acadVerb = lookupWord('hypothesize', BANK);
+eq('synonyms academic verb kind', acadVerb.kind, 'headword');
+check(
+	'synonyms academic verb alternatives include postulate',
+	allAlternatives(acadVerb).some((a) => a.alternative === 'postulate'),
+);
+check(
+	'synonyms academic verb register is Academic',
+	acadVerb.matches.every((e) => e.register === 'Academic'),
+);
+const acadNoun = lookupWord('framework', BANK);
+check(
+	'synonyms academic noun alternatives include scaffold',
+	allAlternatives(acadNoun).some((a) => a.alternative === 'scaffold'),
+);
+const acadAdj = lookupWord('empirical', BANK);
+check(
+	'synonyms academic adjective alternatives include observational',
+	allAlternatives(acadAdj).some((a) => a.alternative === 'observational'),
+);
+const generalVerb = lookupWord('break', BANK);
+eq('synonyms general verb kind', generalVerb.kind, 'headword');
+check(
+	'synonyms general verb register is General',
+	generalVerb.matches.some((e) => e.register === 'General'),
+);
+const newReverse = lookupWord('scrutinize', BANK);
+eq('synonyms new reverse kind', newReverse.kind, 'reverse');
+check(
+	'synonyms new reverse finds examine',
+	newReverse.matches.some((e) => e.headword === 'examine'),
+);
 
 // ---- chunking --------------------------------------------------------------------
 
