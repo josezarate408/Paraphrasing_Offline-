@@ -1,8 +1,120 @@
-/*
+/* Reword panel styles. */
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.reword-panel {
+	padding: 10px;
+	overflow-y: auto;
+}
 
-If your plugin does not need CSS, delete this file.
+.reword-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 4px;
+}
 
-*/
+.reword-title {
+	font-size: var(--font-ui-large);
+	font-weight: 600;
+}
+
+.reword-status {
+	min-height: 1.2em;
+	margin-bottom: 8px;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.reword-section {
+	margin-bottom: 18px;
+}
+
+.reword-section h4 {
+	margin: 0 0 6px 0;
+}
+
+.reword-action-button {
+	width: 100%;
+	margin-bottom: 6px;
+}
+
+.reword-small-button {
+	font-size: var(--font-ui-small);
+	padding: 2px 8px;
+}
+
+.reword-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+
+.reword-library-select {
+	flex: 1;
+	min-width: 0;
+}
+
+.reword-library-input {
+	flex: 1;
+	min-width: 0;
+}
+
+.reword-document-line {
+	flex: 1;
+	font-size: var(--font-ui-small);
+}
+
+.reword-note {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	margin: 4px 0;
+}
+
+.reword-match-line {
+	font-weight: 600;
+	margin: 4px 0;
+}
+
+.reword-choice-button {
+	display: block;
+	width: 100%;
+	text-align: left;
+	margin-bottom: 4px;
+	white-space: normal;
+	height: auto;
+	padding: 6px 8px;
+}
+
+.reword-bank-block {
+	margin-bottom: 10px;
+}
+
+.reword-synonym-select {
+	width: 100%;
+}
+
+.reword-search-input {
+	width: 100%;
+	margin-bottom: 6px;
+}
+
+.reword-result-card {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 8px;
+	margin-bottom: 8px;
+}
+
+.reword-passage {
+	margin-bottom: 4px;
+}
+
+.reword-source {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	margin-bottom: 6px;
+}
+
+.reword-hidden-input {
+	display: none;
+}

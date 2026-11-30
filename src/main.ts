@@ -1,114 +1,100 @@
-import {
-	Editor,
-	MarkdownView,
-	MarkdownFileInfo,
-	Modal,
-	Notice,
-	Plugin,
-} from 'obsidian';
-import {
-	DEFAULT_SETTINGS,
-	MyPluginSettings,
-	SampleSettingTab,
-} from './settings';
+import { Editor, Plugin, WorkspaceLeaf } from 'obsidian';
+import { RewordSettingTab } from './settings';
+import { RewordView, VIEW_TYPE } from './ui/view';
+import { DEFAULT_DATA } from './core/types';
+import type { PanelPlacement, RewordData } from './core/types';
 
-// Remember to rename these classes and interfaces!
+export default class RewordPlugin extends Plugin {
+	data: RewordData = { ...DEFAULT_DATA };
 
-export default class MyPlugin extends Plugin {
-	settings!: MyPluginSettings;
+	async onload(): Promise<void> {
+		await this.loadPluginData();
 
-	async onload() {
-		await this.loadSettings();
+		this.registerView(
+			VIEW_TYPE,
+			(leaf) => new RewordView(leaf, this),
+		);
 
-		// This creates an icon in the left ribbon.
-		this.addRibbonIcon('dice', 'Sample', (_evt: MouseEvent) => {
-			// Called when the user clicks the icon.
-			new Notice('This is a notice!');
+		this.addRibbonIcon('replace', 'Reword panel', () => {
+			void this.activateView();
 		});
 
-		// This adds a status bar item to the bottom of the app. Does not work on mobile apps.
-		const statusBarItemEl = this.addStatusBarItem();
-		statusBarItemEl.setText('Status bar text');
-
-		// This adds a simple command that can be triggered anywhere
 		this.addCommand({
-			id: 'open-modal-simple',
-			name: 'Open modal (simple)',
+			id: 'open-panel',
+			name: 'Open panel',
 			callback: () => {
-				new SampleModal(this.app).open();
+				void this.activateView();
 			},
 		});
-		// This adds an editor command that can perform some operation on the current editor instance
+
 		this.addCommand({
-			id: 'replace-selected',
-			name: 'Replace selected content',
-			editorCallback: (
-				editor: Editor,
-				_ctx: MarkdownView | MarkdownFileInfo,
-			) => {
-				editor.replaceSelection('Sample editor command');
+			id: 'paraphrase-selection',
+			name: 'Paraphrase selection',
+			editorCallback: (editor) => {
+				void this.runFromCommand('paraphrase', editor);
 			},
 		});
-		// This adds a complex command that can check whether the current state of the app allows execution of the command
+
 		this.addCommand({
-			id: 'open-modal-complex',
-			name: 'Open modal (complex)',
-			checkCallback: (checking: boolean) => {
-				// Conditions to check
-				const markdownView =
-					this.app.workspace.getActiveViewOfType(MarkdownView);
-				if (markdownView) {
-					// If checking is true, we're simply "checking" if the command can be run.
-					// If checking is false, then we want to actually perform the operation.
-					if (!checking) {
-						new SampleModal(this.app).open();
-					}
-
-					// This command will only show up in Command Palette when the check function returns true
-					return true;
-				}
-				return false;
+			id: 'synonyms-selection',
+			name: 'Synonyms for selection',
+			editorCallback: (editor) => {
+				void this.runFromCommand('synonyms', editor);
 			},
 		});
 
-		// This adds a settings tab so the user can configure various aspects of the plugin
-		this.addSettingTab(new SampleSettingTab(this.app, this));
-
-		// If the plugin hooks up any global DOM events (on parts of the app that doesn't belong to this plugin)
-		// Using this function will automatically remove the event listener when this plugin is disabled.
-		this.registerDomEvent(activeDocument, 'click', (_evt: MouseEvent) => {
-			new Notice('Click');
-		});
-
-		// When registering intervals, this function will automatically clear the interval when the plugin is disabled.
-		this.registerInterval(
-			window.setInterval(() => console.log('setInterval'), 5 * 60 * 1000),
-		);
+		this.addSettingTab(new RewordSettingTab(this.app, this));
 	}
 
-	onunload() {}
+	onunload(): void {}
 
-	async loadSettings() {
-		this.settings = Object.assign(
-			{},
-			DEFAULT_SETTINGS,
-			(await this.loadData()) as Partial<MyPluginSettings>,
-		);
+	async loadPluginData(): Promise<void> {
+		const stored = (await this.loadData()) as Partial<RewordData> | null;
+		this.data = {
+			placement: stored?.placement ?? DEFAULT_DATA.placement,
+			libraries: stored?.libraries ?? [],
+			activeLibraryId: stored?.activeLibraryId ?? null,
+		};
 	}
 
-	async saveSettings() {
-		await this.saveData(this.settings);
-	}
-}
-
-class SampleModal extends Modal {
-	onOpen() {
-		const { contentEl } = this;
-		contentEl.setText('Woah!');
+	async savePluginData(): Promise<void> {
+		await this.saveData(this.data);
 	}
 
-	onClose() {
-		const { contentEl } = this;
-		contentEl.empty();
+	async activateView(): Promise<RewordView | null> {
+		const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE);
+		const first = existing[0];
+		if (first) {
+			await this.app.workspace.revealLeaf(first);
+			return first.view instanceof RewordView ? first.view : null;
+		}
+		let leaf: WorkspaceLeaf | null;
+		if (this.data.placement === 'bottom') {
+			leaf = this.app.workspace.getLeaf('split', 'horizontal');
+		} else {
+			leaf = this.app.workspace.getRightLeaf(false);
+		}
+		if (!leaf) leaf = this.app.workspace.getLeaf('tab');
+		await leaf.setViewState({ type: VIEW_TYPE, active: true });
+		await this.app.workspace.revealLeaf(leaf);
+		return leaf.view instanceof RewordView ? leaf.view : null;
+	}
+
+	async setPlacement(placement: PanelPlacement): Promise<void> {
+		this.data.placement = placement;
+		await this.savePluginData();
+		const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE);
+		if (leaves.length > 0) {
+			for (const leaf of leaves) leaf.detach();
+			await this.activateView();
+		}
+	}
+
+	private async runFromCommand(
+		kind: 'paraphrase' | 'synonyms',
+		editor: Editor,
+	): Promise<void> {
+		const view = await this.activateView();
+		view?.runLeadAction(kind, editor);
 	}
 }

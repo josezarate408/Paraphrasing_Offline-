@@ -1,11 +1,1 @@
-{
-	"id": "sample-plugin",
-	"name": "Sample Plugin",
-	"version": "1.0.0",
-	"minAppVersion": "1.0.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md",
-	"fundingUrl": "https://obsidian.md/pricing",
-	"isDesktopOnly": false
-}
+{"author":"Your Friendly Developer","description":"Reword academic writing in place: paraphrase common phrases, swap in better synonyms, and search and insert passages from your own imported documents. Fully offline.","id":"reword","isDesktopOnly":false,"minAppVersion":"1.7.2","name":"Reword","version":"1.0.0"}

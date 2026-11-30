@@ -1,0 +1,2872 @@
+{
+ "version": 1,
+ "categories": [
+  "Referring to other work",
+  "Describing methods",
+  "Reporting results",
+  "Discussing results",
+  "Comparing and contrasting",
+  "Defining terms",
+  "Describing trends and quantities",
+  "Explaining cause and effect",
+  "Giving examples",
+  "Being critical",
+  "Being cautious",
+  "Signposting",
+  "Summarizing and concluding",
+  "Stating aims and focus",
+  "Highlighting a gap or problem"
+ ],
+ "entries": [
+  {
+   "id": "paraphrase:referring-to-other-work-01",
+   "base": "[source] says that [X] is true.",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] says [X] is true.",
+    "[source] says that [X]."
+   ],
+   "rewordings": [
+    "According to [source], [X].",
+    "[source] states that [X].",
+    "In [source]'s account, [X].",
+    "[source] reports that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-02",
+   "base": "[source] argues that [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] argues [X]."
+   ],
+   "rewordings": [
+    "[source] contends that [X].",
+    "For [source], the central claim is that [X].",
+    "[source] maintains that [X].",
+    "The argument [source] advances is that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-03",
+   "base": "[source] thinks that [X] matters.",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] believes that [X] matters.",
+    "[source] thinks [X] is important."
+   ],
+   "rewordings": [
+    "[source] regards [X] as significant.",
+    "In [source]'s view, [X] deserves serious attention.",
+    "[source] attaches considerable importance to [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-04",
+   "base": "[source] found that [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] discovered that [X].",
+    "[source] found [X]."
+   ],
+   "rewordings": [
+    "[source]'s study showed that [X].",
+    "The results reported by [source] indicate that [X].",
+    "[source] observed that [X].",
+    "In the work of [source], [X] emerged clearly."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-05",
+   "base": "[source] disagrees with [source] about [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] and [source] disagree about [X]."
+   ],
+   "rewordings": [
+    "On the question of [X], [source] takes a different position from [source].",
+    "[source] disputes [source]'s reading of [X].",
+    "Where [X] is concerned, [source] parts company with [source]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-06",
+   "base": "[source] agrees with [source] that [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] and [source] agree that [X]."
+   ],
+   "rewordings": [
+    "[source] shares [source]'s view that [X].",
+    "Both [source] and [source] hold that [X].",
+    "On this point, [source] aligns with [source]: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-07",
+   "base": "[source] gives an example of [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] provides an example of [X].",
+    "[source] uses [X] as an example."
+   ],
+   "rewordings": [
+    "[source] illustrates the point with [X].",
+    "To make the idea concrete, [source] turns to [X].",
+    "[source] points to [X] by way of illustration."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-08",
+   "base": "[source] defines [term] as [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] defines [term] as follows: [X]."
+   ],
+   "rewordings": [
+    "For [source], [term] refers to [X].",
+    "[source] uses the term [term] to mean [X].",
+    "In [source]'s usage, [term] covers [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-09",
+   "base": "[source] asks whether [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] asks if [X].",
+    "[source] raises the question of whether [X]."
+   ],
+   "rewordings": [
+    "[source] poses the question of whether [X].",
+    "The question [source] puts is whether [X].",
+    "[source] wonders aloud whether [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-10",
+   "base": "[source] warns that [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] warns against [X]."
+   ],
+   "rewordings": [
+    "[source] sounds a note of caution about [X].",
+    "A warning runs through [source]'s account: [X].",
+    "[source] cautions that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-11",
+   "base": "[source] builds on the work of [source].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] builds on [source].",
+    "[source] takes [source] as a starting point."
+   ],
+   "rewordings": [
+    "[source] develops [source]'s line of thinking further.",
+    "Drawing on [source], [source] extends the argument to [X].",
+    "[source]'s account grows out of [source]'s earlier work."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-12",
+   "base": "[source] criticizes [source] for [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] criticises [source] for [X].",
+    "[source] attacks [source] for [X]."
+   ],
+   "rewordings": [
+    "[source] faults [source] on the grounds of [X].",
+    "In [source]'s assessment, [source] falls short on [X].",
+    "[source] takes [source] to task over [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-13",
+   "base": "Several writers have looked at [topic].",
+   "category": "Referring to other work",
+   "keys": [
+    "Many writers have looked at [topic].",
+    "Several authors have written about [topic]."
+   ],
+   "rewordings": [
+    "[topic] has drawn attention from a number of scholars.",
+    "A growing body of writing addresses [topic].",
+    "The literature on [topic] is now substantial."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-14",
+   "base": "Most researchers agree that [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "Most scholars agree that [X].",
+    "Researchers generally agree that [X]."
+   ],
+   "rewordings": [
+    "A broad consensus holds that [X].",
+    "There is wide agreement in the field that [X].",
+    "Few specialists would dispute that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-15",
+   "base": "Nobody has really studied [topic] before.",
+   "category": "Referring to other work",
+   "keys": [
+    "Few people have studied [topic].",
+    "Little research exists on [topic]."
+   ],
+   "rewordings": [
+    "[topic] has received surprisingly little scholarly attention.",
+    "The existing work on [topic] remains thin.",
+    "To date, [topic] has been largely overlooked by researchers."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-16",
+   "base": "[source] was the first to point out that [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source] first pointed out that [X]."
+   ],
+   "rewordings": [
+    "The observation that [X] originates with [source].",
+    "[source] deserves credit for first noticing that [X].",
+    "It was [source] who initially drew attention to the fact that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-17",
+   "base": "As [source] puts it, [X].",
+   "category": "Referring to other work",
+   "keys": [
+    "In the words of [source], [X].",
+    "As [source] says, [X]."
+   ],
+   "rewordings": [
+    "[source] phrases the point this way: [X].",
+    "To borrow [source]'s formulation, [X].",
+    "[source] captures the idea in a single line: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:referring-to-other-work-18",
+   "base": "[source]'s work is important for understanding [topic].",
+   "category": "Referring to other work",
+   "keys": [
+    "[source]'s work matters for [topic]."
+   ],
+   "rewordings": [
+    "[source] has shaped how [topic] is now understood.",
+    "Any account of [topic] has to reckon with [source].",
+    "[source]'s contribution to the study of [topic] is hard to overstate."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-01",
+   "base": "We collected data from [group].",
+   "category": "Describing methods",
+   "keys": [
+    "Data was collected from [group].",
+    "We gathered data from [group]."
+   ],
+   "rewordings": [
+    "Data collection drew on [group].",
+    "Material for the study came from [group].",
+    "[group] provided the data on which this study rests."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-02",
+   "base": "We interviewed [number] people.",
+   "category": "Describing methods",
+   "keys": [
+    "Interviews were conducted with [number] people.",
+    "We spoke to [number] people."
+   ],
+   "rewordings": [
+    "The interview sample comprised [number] participants.",
+    "Conversations with [number] individuals form the interview base.",
+    "A total of [number] interviews were carried out."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-03",
+   "base": "We used a questionnaire to find out about [X].",
+   "category": "Describing methods",
+   "keys": [
+    "A questionnaire was used to find out about [X].",
+    "We sent out a questionnaire about [X]."
+   ],
+   "rewordings": [
+    "Responses on [X] were gathered by questionnaire.",
+    "A survey instrument was designed to capture views on [X].",
+    "Participants reported on [X] through a structured questionnaire."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-04",
+   "base": "We split the participants into two groups.",
+   "category": "Describing methods",
+   "keys": [
+    "Participants were divided into two groups.",
+    "The participants were split into groups."
+   ],
+   "rewordings": [
+    "Participants were assigned to one of two groups.",
+    "The sample was separated into a pair of comparison groups.",
+    "Two groups were formed from the participant pool."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-05",
+   "base": "We compared the results with [X].",
+   "category": "Describing methods",
+   "keys": [
+    "The results were compared with [X].",
+    "We compared our results to [X]."
+   ],
+   "rewordings": [
+    "The findings were set against [X].",
+    "A comparison was drawn between the results and [X].",
+    "Outcomes were benchmarked against [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-06",
+   "base": "We chose this method because [reason].",
+   "category": "Describing methods",
+   "keys": [
+    "This method was chosen because [reason].",
+    "We picked this method because [reason]."
+   ],
+   "rewordings": [
+    "The approach was selected on the grounds that [reason].",
+    "[reason] motivated the choice of method.",
+    "This design recommends itself because [reason]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-07",
+   "base": "We measured [X] using [method].",
+   "category": "Describing methods",
+   "keys": [
+    "[X] was measured using [method].",
+    "[X] was measured by [method]."
+   ],
+   "rewordings": [
+    "[method] provided the measure of [X].",
+    "To gauge [X], the study relied on [method].",
+    "Measurement of [X] proceeded by way of [method]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-08",
+   "base": "The study took place over [period].",
+   "category": "Describing methods",
+   "keys": [
+    "The study was carried out over [period].",
+    "The research lasted [period]."
+   ],
+   "rewordings": [
+    "Fieldwork extended across [period].",
+    "The project ran for [period] from start to finish.",
+    "Data were gathered throughout [period]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-09",
+   "base": "We recorded what happened during [X].",
+   "category": "Describing methods",
+   "keys": [
+    "We observed and recorded [X].",
+    "We watched [X] and took notes."
+   ],
+   "rewordings": [
+    "Systematic observation of [X] supplied the record.",
+    "Events during [X] were documented as they unfolded.",
+    "An observational log of [X] was kept throughout."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-10",
+   "base": "We removed incomplete answers from the data.",
+   "category": "Describing methods",
+   "keys": [
+    "Incomplete responses were removed.",
+    "We excluded incomplete answers."
+   ],
+   "rewordings": [
+    "Cases with missing responses were dropped from the analysis.",
+    "Partial records did not survive the cleaning stage.",
+    "The dataset was screened and incomplete entries set aside."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-11",
+   "base": "We asked participants to complete [X] twice.",
+   "category": "Describing methods",
+   "keys": [
+    "Participants completed [X] two times.",
+    "Participants did [X] twice."
+   ],
+   "rewordings": [
+    "[X] was administered on two occasions to each participant.",
+    "A repeat administration of [X] followed the first.",
+    "Each participant went through [X] a second time."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-12",
+   "base": "We followed the procedure set out by [source].",
+   "category": "Describing methods",
+   "keys": [
+    "The procedure of [source] was followed.",
+    "We used [source]'s procedure."
+   ],
+   "rewordings": [
+    "The protocol mirrors the one described by [source].",
+    "Steps followed the procedure published by [source].",
+    "Methodologically, the study stays close to [source]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-13",
+   "base": "The sample was chosen at random.",
+   "category": "Describing methods",
+   "keys": [
+    "Participants were selected randomly.",
+    "A random sample was used."
+   ],
+   "rewordings": [
+    "Random selection governed who entered the sample.",
+    "Cases were drawn by lot from the wider population.",
+    "Sampling proceeded on a random basis throughout."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-methods-14",
+   "base": "We piloted the questions with a small group first.",
+   "category": "Describing methods",
+   "keys": [
+    "The questions were piloted first.",
+    "We tested the questions on a small group."
+   ],
+   "rewordings": [
+    "A small pilot group tried the questions before the main round.",
+    "Draft items were trialled with a handful of respondents.",
+    "Piloting with a small group ironed out problems in the wording."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-01",
+   "base": "The results show that [X].",
+   "category": "Reporting results",
+   "keys": [
+    "The findings show that [X].",
+    "Our results show [X]."
+   ],
+   "rewordings": [
+    "The data point to a clear pattern: [X].",
+    "What emerges from the analysis is that [X].",
+    "The evidence gathered here indicates that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-02",
+   "base": "[X] increased over the period.",
+   "category": "Reporting results",
+   "keys": [
+    "[X] went up over the period.",
+    "[X] rose during the period."
+   ],
+   "rewordings": [
+    "An upward movement in [X] marks the period.",
+    "The period saw [X] climb steadily.",
+    "Growth in [X] continued throughout the period."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-03",
+   "base": "[X] decreased over the period.",
+   "category": "Reporting results",
+   "keys": [
+    "[X] went down over the period.",
+    "[X] fell during the period."
+   ],
+   "rewordings": [
+    "The period was marked by a decline in [X].",
+    "[X] trended downward across the period.",
+    "A contraction in [X] is visible over the period."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-04",
+   "base": "Most participants said that [X].",
+   "category": "Reporting results",
+   "keys": [
+    "Most respondents said that [X].",
+    "The majority of participants reported [X]."
+   ],
+   "rewordings": [
+    "A clear majority of respondents reported that [X].",
+    "The typical response was that [X].",
+    "Answers clustered around one position: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-05",
+   "base": "Only a few participants mentioned [X].",
+   "category": "Reporting results",
+   "keys": [
+    "Few participants mentioned [X].",
+    "Hardly anyone mentioned [X]."
+   ],
+   "rewordings": [
+    "[X] surfaced in only a small number of responses.",
+    "Mentions of [X] were rare across the sample.",
+    "Scarcely any respondent raised [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-06",
+   "base": "There was a strong link between [X] and [Y].",
+   "category": "Reporting results",
+   "keys": [
+    "[X] and [Y] were strongly linked.",
+    "A strong relationship existed between [X] and [Y]."
+   ],
+   "rewordings": [
+    "[X] tracked [Y] closely in the data.",
+    "The association between [X] and [Y] proved robust.",
+    "Where [X] rose, [Y] tended to rise with it."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-07",
+   "base": "There was no link between [X] and [Y].",
+   "category": "Reporting results",
+   "keys": [
+    "No relationship was found between [X] and [Y].",
+    "[X] and [Y] were not related."
+   ],
+   "rewordings": [
+    "[X] showed no association with [Y].",
+    "The two measures moved independently of each other.",
+    "Nothing in the data connects [X] with [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-08",
+   "base": "The difference between the groups was significant.",
+   "category": "Reporting results",
+   "keys": [
+    "The groups differed significantly.",
+    "There was a significant difference between the groups."
+   ],
+   "rewordings": [
+    "Group differences cleared the threshold for statistical significance.",
+    "The gap between the groups is unlikely to reflect chance alone.",
+    "Statistically, the two groups part company in a meaningful way."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-09",
+   "base": "The difference was too small to matter.",
+   "category": "Reporting results",
+   "keys": [
+    "The difference was not significant.",
+    "The difference between the groups was small."
+   ],
+   "rewordings": [
+    "Any gap between the groups falls within the range of chance.",
+    "The groups were, for practical purposes, indistinguishable on this measure.",
+    "The observed difference carries no statistical weight."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-10",
+   "base": "[group] scored higher than [group].",
+   "category": "Reporting results",
+   "keys": [
+    "[group] got higher scores than [group].",
+    "[group] outperformed [group]."
+   ],
+   "rewordings": [
+    "Scores ran higher for [group] than for [group].",
+    "On this measure, [group] came out ahead of [group].",
+    "The advantage lay with [group] over [group]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-11",
+   "base": "About half of the participants did [X].",
+   "category": "Reporting results",
+   "keys": [
+    "Roughly half the participants did [X].",
+    "Around 50 percent of participants did [X]."
+   ],
+   "rewordings": [
+    "Close to one in two participants did [X].",
+    "[X] was reported by approximately half the sample.",
+    "The sample split almost evenly on [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-12",
+   "base": "The average score was [number].",
+   "category": "Reporting results",
+   "keys": [
+    "The mean score was [number].",
+    "Scores averaged [number]."
+   ],
+   "rewordings": [
+    "Scores centred on [number].",
+    "The typical score came to [number].",
+    "Averaging across the sample gives a figure of [number]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-13",
+   "base": "The highest value was [number] and the lowest was [number].",
+   "category": "Reporting results",
+   "keys": [
+    "Values ranged from [number] to [number].",
+    "The range was [number] to [number]."
+   ],
+   "rewordings": [
+    "Observed values spanned [number] at the top to [number] at the bottom.",
+    "The spread ran from a low of [number] to a high of [number].",
+    "No value fell outside the band between [number] and [number]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-14",
+   "base": "[X] accounted for most of the change.",
+   "category": "Reporting results",
+   "keys": [
+    "Most of the change came from [X].",
+    "[X] caused most of the change."
+   ],
+   "rewordings": [
+    "The bulk of the movement traces back to [X].",
+    "[X] did most of the explanatory work behind the change.",
+    "The change was driven principally by [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-15",
+   "base": "The pattern was the same in both groups.",
+   "category": "Reporting results",
+   "keys": [
+    "Both groups showed the same pattern.",
+    "The same pattern appeared in each group."
+   ],
+   "rewordings": [
+    "Each group reproduced the pattern in near-identical form.",
+    "No daylight separates the groups on this pattern.",
+    "The trend held regardless of group membership."
+   ]
+  },
+  {
+   "id": "paraphrase:reporting-results-16",
+   "base": "One result stood out from the rest.",
+   "category": "Reporting results",
+   "keys": [
+    "One finding stood out.",
+    "A single result was especially notable."
+   ],
+   "rewordings": [
+    "A single finding commands attention above the others.",
+    "Among the results, one demands a second look.",
+    "One outcome breaks the otherwise even pattern."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-01",
+   "base": "This finding supports the idea that [X].",
+   "category": "Discussing results",
+   "keys": [
+    "This result supports the view that [X].",
+    "The finding backs up the idea that [X]."
+   ],
+   "rewordings": [
+    "The result lends weight to the claim that [X].",
+    "Here, the evidence runs in favour of [X].",
+    "This outcome sits comfortably with the position that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-02",
+   "base": "This finding goes against the idea that [X].",
+   "category": "Discussing results",
+   "keys": [
+    "This result contradicts the idea that [X].",
+    "The finding challenges the view that [X]."
+   ],
+   "rewordings": [
+    "The result sits awkwardly with the claim that [X].",
+    "Here, the evidence cuts against [X].",
+    "This outcome is hard to square with the position that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-03",
+   "base": "One reason for this result could be [reason].",
+   "category": "Discussing results",
+   "keys": [
+    "This result may be because [reason].",
+    "A possible explanation is [reason]."
+   ],
+   "rewordings": [
+    "[reason] offers one plausible reading of this outcome.",
+    "The pattern may well trace back to [reason].",
+    "Part of the story here could be [reason]."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-04",
+   "base": "This result matches what [source] found.",
+   "category": "Discussing results",
+   "keys": [
+    "This finding agrees with [source].",
+    "Our result is consistent with [source]'s."
+   ],
+   "rewordings": [
+    "The outcome echoes the pattern reported by [source].",
+    "Consistency with [source] is reassuring here.",
+    "This study lands where [source] landed before it."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-05",
+   "base": "This result is different from what [source] found.",
+   "category": "Discussing results",
+   "keys": [
+    "This finding differs from [source]'s.",
+    "Our result contrasts with [source]."
+   ],
+   "rewordings": [
+    "Where [source] found one pattern, this study finds another.",
+    "The divergence from [source] calls for comment.",
+    "This outcome departs from the picture drawn by [source]."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-06",
+   "base": "This result was unexpected.",
+   "category": "Discussing results",
+   "keys": [
+    "This finding was surprising.",
+    "We did not expect this result."
+   ],
+   "rewordings": [
+    "The outcome runs counter to what the study anticipated.",
+    "Surprise attaches to this result more than to any other.",
+    "Few readers of the literature would have predicted this pattern."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-07",
+   "base": "This result was expected.",
+   "category": "Discussing results",
+   "keys": [
+    "This finding was predictable.",
+    "The result came as no surprise."
+   ],
+   "rewordings": [
+    "The outcome falls in line with prior expectations.",
+    "Nothing here should startle readers of the field.",
+    "This pattern confirms what the study set out expecting to see."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-08",
+   "base": "The results suggest a change is needed in [X].",
+   "category": "Discussing results",
+   "keys": [
+    "These findings suggest [X] should change.",
+    "The results point to a need for change in [X]."
+   ],
+   "rewordings": [
+    "Taken together, the findings make a case for rethinking [X].",
+    "A practical implication follows: [X] cannot stay as it is.",
+    "The evidence presses toward reform of [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-09",
+   "base": "More research is needed on [topic].",
+   "category": "Discussing results",
+   "keys": [
+    "Further research is needed on [topic].",
+    "More work is needed on [topic]."
+   ],
+   "rewordings": [
+    "[topic] remains under-examined and merits a dedicated study.",
+    "The questions this study raises about [topic] outnumber the ones it settles.",
+    "A fuller picture of [topic] awaits work designed for that purpose."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-10",
+   "base": "This study only looked at [group], so the results may not apply elsewhere.",
+   "category": "Discussing results",
+   "keys": [
+    "The study was limited to [group].",
+    "Because we only studied [group], the results may not generalise."
+   ],
+   "rewordings": [
+    "Generalising beyond [group] would outrun the evidence collected here.",
+    "The sample's narrow base, confined to [group], bounds what can be claimed.",
+    "Caution is due before carrying these findings to settings unlike [group]."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-11",
+   "base": "The small sample size limits what we can conclude.",
+   "category": "Discussing results",
+   "keys": [
+    "The sample was small, which limits the conclusions.",
+    "Our conclusions are limited by the small sample."
+   ],
+   "rewordings": [
+    "Conclusions drawn from a sample of this size carry a wide margin of doubt.",
+    "The modest sample tempers every claim that follows from it.",
+    "Statistical power was limited, and the findings should be read with that in mind."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-12",
+   "base": "This result helps explain why [X].",
+   "category": "Discussing results",
+   "keys": [
+    "This finding sheds light on [X].",
+    "The result explains [X]."
+   ],
+   "rewordings": [
+    "The outcome offers a handle on the puzzle of [X].",
+    "Read this way, the result makes sense of [X].",
+    "Here lies part of the answer to why [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-13",
+   "base": "The results raise a new question about [topic].",
+   "category": "Discussing results",
+   "keys": [
+    "These findings raise questions about [topic].",
+    "A new question about [topic] emerges."
+   ],
+   "rewordings": [
+    "[topic] looks different once these findings are on the table.",
+    "The study closes by opening a further line of enquiry into [topic].",
+    "What the results unsettle is the settled view of [topic]."
+   ]
+  },
+  {
+   "id": "paraphrase:discussing-results-14",
+   "base": "Overall, the results tell a mixed story.",
+   "category": "Discussing results",
+   "keys": [
+    "The findings are mixed.",
+    "Overall, the results are inconsistent."
+   ],
+   "rewordings": [
+    "The picture that emerges is uneven rather than tidy.",
+    "Support and counter-evidence sit side by side in these findings.",
+    "No single storyline does justice to the full set of results."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-01",
+   "base": "[X] is similar to [Y] in that both [Z].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X] and [Y] are similar because both [Z].",
+    "[X] resembles [Y]."
+   ],
+   "rewordings": [
+    "A point of resemblance between [X] and [Y] is that both [Z].",
+    "[X] parallels [Y] in that both [Z].",
+    "The two cases converge on one feature: both [Z]."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-02",
+   "base": "[X] is different from [Y] because [reason].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X] differs from [Y] because [reason].",
+    "Unlike [Y], [X] [Z]."
+   ],
+   "rewordings": [
+    "What sets [X] apart from [Y] is [reason].",
+    "A contrast emerges: [X], whereas [reason].",
+    "The distinction between [X] and [Y] turns on [reason]."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-03",
+   "base": "[X] is bigger than [Y].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X] is larger than [Y].",
+    "[X] exceeds [Y] in size."
+   ],
+   "rewordings": [
+    "In scale, [X] outstrips [Y].",
+    "[Y] is the smaller of the two.",
+    "[X] runs ahead of [Y] on this measure."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-04",
+   "base": "[X] is better than [Y] at [Z].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X] outperforms [Y] at [Z].",
+    "[X] does [Z] better than [Y]."
+   ],
+   "rewordings": [
+    "On [Z], the edge belongs to [X] rather than [Y].",
+    "[X] holds an advantage over [Y] when it comes to [Z].",
+    "Judged by [Z], [X] comes out ahead of [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-05",
+   "base": "Both approaches have strengths and weaknesses.",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "Each approach has advantages and disadvantages.",
+    "Both methods have pros and cons."
+   ],
+   "rewordings": [
+    "Neither approach dominates; each trades one strength for one weakness.",
+    "The balance of advantage shifts depending on what is valued.",
+    "Each route buys something at the price of something else."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-06",
+   "base": "On the one hand [X], on the other hand [Y].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "On one hand [X]; on the other hand [Y]."
+   ],
+   "rewordings": [
+    "Set against [X] is the competing consideration that [Y].",
+    "Two pulls operate at once: [X], yet also [Y].",
+    "The case cuts both ways, since [X] while [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-07",
+   "base": "[X], whereas [Y].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X], while [Y].",
+    "[X]. By contrast, [Y]."
+   ],
+   "rewordings": [
+    "The contrast is plain: [X], yet [Y].",
+    "Where the first case shows [X], the second shows [Y].",
+    "[X]; the picture reverses with [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-08",
+   "base": "The main difference is that [X].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "The key difference is [X].",
+    "The principal difference lies in [X]."
+   ],
+   "rewordings": [
+    "Above all, the two diverge on [X].",
+    "If one distinction matters most, it is [X].",
+    "The sharpest line between them runs through [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-09",
+   "base": "[X] and [Y] lead to the same outcome.",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X] and [Y] produce the same result.",
+    "Both [X] and [Y] end in [Z]."
+   ],
+   "rewordings": [
+    "Different routes, same destination: [X] and [Y] converge on one outcome.",
+    "The endpoint is shared even though the paths differ.",
+    "Whatever separates [X] from [Y], the result is identical."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-10",
+   "base": "Compared with [Y], [X] is more [Z].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X] is more [Z] than [Y].",
+    "In comparison to [Y], [X] is [Z]."
+   ],
+   "rewordings": [
+    "Set beside [Y], [X] shows a stronger [Z].",
+    "[Y] provides the baseline against which [X] reads as more [Z].",
+    "The comparison favours [X] on [Z]."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-11",
+   "base": "[X] changed over time, but [Y] stayed the same.",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X] changed while [Y] remained constant.",
+    "[Y] did not change, unlike [X]."
+   ],
+   "rewordings": [
+    "Movement in [X] contrasts with stability in [Y].",
+    "One series moved; the other held steady.",
+    "Across the period, [X] shifted and [Y] did not."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-12",
+   "base": "Earlier studies found [X], but this study found [Y].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "Previous research found [X]; this study found [Y].",
+    "Earlier work reported [X], whereas we found [Y]."
+   ],
+   "rewordings": [
+    "The present findings break with the earlier pattern of [X].",
+    "Against the backdrop of [X] in prior work, [Y] stands out here.",
+    "Where the literature led readers to expect [X], this study delivers [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-13",
+   "base": "[X] is the most common of the three.",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "Of the three, [X] is most common.",
+    "[X] occurs more often than [Y] or [Z]."
+   ],
+   "rewordings": [
+    "Among the three, [X] dominates in frequency.",
+    "Occurrences cluster on [X] rather than on [Y] or [Z].",
+    "[X] accounts for the largest share of the three."
+   ]
+  },
+  {
+   "id": "paraphrase:comparing-and-contrasting-14",
+   "base": "There is little to choose between [X] and [Y].",
+   "category": "Comparing and contrasting",
+   "keys": [
+    "[X] and [Y] are much the same.",
+    "[X] and [Y] barely differ."
+   ],
+   "rewordings": [
+    "The two are, to all intents and purposes, equivalent.",
+    "Any preference between [X] and [Y] rests on fine margins.",
+    "Distinguishing [X] from [Y] takes effort the data barely reward."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-01",
+   "base": "[term] means [X].",
+   "category": "Defining terms",
+   "keys": [
+    "[term] is defined as [X].",
+    "By [term], we mean [X]."
+   ],
+   "rewordings": [
+    "As used here, [term] denotes [X].",
+    "The term [term] is taken to cover [X].",
+    "Throughout this paper, [term] refers to [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-02",
+   "base": "In this paper, [term] refers to [X].",
+   "category": "Defining terms",
+   "keys": [
+    "Here, [term] means [X].",
+    "In this study, [term] is used to mean [X]."
+   ],
+   "rewordings": [
+    "[term] carries a specific sense in what follows: [X].",
+    "The working definition of [term] adopted here is [X].",
+    "Readers should take [term], in these pages, as [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-03",
+   "base": "[term] can be divided into [X] and [Y].",
+   "category": "Defining terms",
+   "keys": [
+    "[term] has two parts: [X] and [Y].",
+    "[term] consists of [X] and [Y]."
+   ],
+   "rewordings": [
+    "Two strands make up [term]: [X] and [Y].",
+    "It helps to separate [term] into [X] on one side and [Y] on the other.",
+    "Under the heading of [term] fall [X] and [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-04",
+   "base": "[term] is a type of [X].",
+   "category": "Defining terms",
+   "keys": [
+    "[term] is a kind of [X].",
+    "[term] belongs to the category of [X]."
+   ],
+   "rewordings": [
+    "[term] sits within the broader family of [X].",
+    "Classed as [X], [term] shares its defining features.",
+    "One variety of [X] goes by the name [term]."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-05",
+   "base": "People use the word [term] in different ways.",
+   "category": "Defining terms",
+   "keys": [
+    "The term [term] is used in different ways.",
+    "Different writers define [term] differently."
+   ],
+   "rewordings": [
+    "Usage of [term] varies across the literature.",
+    "No single settled meaning attaches to [term].",
+    "Writers reach for [term] to do several different jobs."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-06",
+   "base": "For this study, [term] is limited to [X].",
+   "category": "Defining terms",
+   "keys": [
+    "In this study, [term] covers only [X].",
+    "We use [term] narrowly to mean [X]."
+   ],
+   "rewordings": [
+    "A narrower reading of [term] is adopted here, restricted to [X].",
+    "The scope of [term] is deliberately trimmed to [X] in this study.",
+    "Only [X] falls under [term] for present purposes."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-07",
+   "base": "[term] is often confused with [term].",
+   "category": "Defining terms",
+   "keys": [
+    "[term] and [term] are often confused.",
+    "People mix up [term] and [term]."
+   ],
+   "rewordings": [
+    "A persistent source of confusion pairs [term] with [term].",
+    "The line between [term] and [term] is easily blurred.",
+    "Despite their overlap in everyday speech, [term] and [term] name different things."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-08",
+   "base": "The key feature of [term] is [X].",
+   "category": "Defining terms",
+   "keys": [
+    "The main characteristic of [term] is [X].",
+    "What defines [term] is [X]."
+   ],
+   "rewordings": [
+    "[X] is the mark that sets [term] apart.",
+    "Strip [term] down and [X] is what remains essential.",
+    "At the core of [term] lies [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-09",
+   "base": "[term] comes from the word [X].",
+   "category": "Defining terms",
+   "keys": [
+    "The word [term] derives from [X].",
+    "[term] originates from [X]."
+   ],
+   "rewordings": [
+    "Etymologically, [term] traces back to [X].",
+    "The roots of [term] lie in [X].",
+    "Behind the modern term stands the older [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-10",
+   "base": "Unlike [term], [term] involves [X].",
+   "category": "Defining terms",
+   "keys": [
+    "[term] differs from [term] in that it involves [X]."
+   ],
+   "rewordings": [
+    "Where [term] stops short, [term] goes on to involve [X].",
+    "The presence of [X] is what separates [term] from [term].",
+    "[X] belongs to [term] and not to its near neighbour [term]."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-11",
+   "base": "[term] will be used in its everyday sense.",
+   "category": "Defining terms",
+   "keys": [
+    "[term] is used here in the ordinary sense.",
+    "We use [term] as it is commonly understood."
+   ],
+   "rewordings": [
+    "No technical meaning is loaded onto [term] in this paper.",
+    "The everyday reading of [term] is the one intended throughout.",
+    "Here [term] keeps the sense it carries outside the specialist literature."
+   ]
+  },
+  {
+   "id": "paraphrase:defining-terms-12",
+   "base": "A working definition of [term] is [X].",
+   "category": "Defining terms",
+   "keys": [
+    "[term] can be provisionally defined as [X].",
+    "We define [term], for now, as [X]."
+   ],
+   "rewordings": [
+    "For the purposes of the argument, [term] is treated as [X].",
+    "The definition of [term] that guides this analysis is [X].",
+    "Pending a fuller account, [term] is taken here to mean [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-01",
+   "base": "The number of [X] grew steadily.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] increased steadily.",
+    "There was a steady increase in [X]."
+   ],
+   "rewordings": [
+    "Growth in [X] proceeded at an even pace.",
+    "The count of [X] climbed without interruption.",
+    "A sustained rise characterises the figures for [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-02",
+   "base": "The number of [X] grew quickly.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] increased rapidly.",
+    "There was a rapid rise in [X]."
+   ],
+   "rewordings": [
+    "A sharp upward movement marks the figures for [X].",
+    "The count of [X] jumped in a short span.",
+    "Expansion of [X] gathered pace markedly."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-03",
+   "base": "The number of [X] stayed about the same.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] remained stable.",
+    "There was little change in [X]."
+   ],
+   "rewordings": [
+    "Stability, rather than movement, defines the figures for [X].",
+    "The count of [X] held steady across the period.",
+    "Fluctuation in [X] stayed within narrow bounds."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-04",
+   "base": "The number of [X] went up and down.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] fluctuated.",
+    "The figures for [X] varied over time."
+   ],
+   "rewordings": [
+    "No settled direction emerges from the figures for [X].",
+    "The series for [X] oscillates rather than trends.",
+    "Rises and falls alternate throughout the record of [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-05",
+   "base": "[X] reached its highest point in [year].",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] peaked in [year].",
+    "The peak for [X] was in [year]."
+   ],
+   "rewordings": [
+    "The series tops out in [year].",
+    "[year] marks the high-water point for [X].",
+    "No year in the record exceeds the [year] figure for [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-06",
+   "base": "[X] reached its lowest point in [year].",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] was at its lowest in [year].",
+    "The low point for [X] came in [year]."
+   ],
+   "rewordings": [
+    "The series bottoms out in [year].",
+    "[year] records the trough for [X].",
+    "Figures for [X] sank to their floor in [year]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-07",
+   "base": "A large proportion of [group] did [X].",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "Most of [group] did [X].",
+    "A majority of [group] did [X]."
+   ],
+   "rewordings": [
+    "[X] was the norm across [group].",
+    "The behaviour characterised the greater part of [group].",
+    "Within [group], doing [X] was more common than not."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-08",
+   "base": "A small proportion of [group] did [X].",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "Few of [group] did [X].",
+    "Only a minority of [group] did [X]."
+   ],
+   "rewordings": [
+    "[X] remained a minority pursuit within [group].",
+    "Cases of [X] were thin on the ground among [group].",
+    "The share of [group] doing [X] stayed in single figures."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-09",
+   "base": "The rate of [X] doubled.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] doubled.",
+    "The rate of [X] increased twofold."
+   ],
+   "rewordings": [
+    "A twofold rise took the rate of [X] to twice its earlier level.",
+    "By the end of the period, [X] occurred at double the opening rate.",
+    "The figures for [X] grew by a factor of two."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-10",
+   "base": "[X] made up [percentage] of the total.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] accounted for [percentage] of the total.",
+    "[X] represented [percentage] of all cases."
+   ],
+   "rewordings": [
+    "The share attributable to [X] came to [percentage].",
+    "Of the whole, [percentage] belongs to [X].",
+    "[X] contributed [percentage] toward the overall figure."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-11",
+   "base": "The trend slowed down towards the end.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "Growth slowed near the end.",
+    "The increase levelled off at the end."
+   ],
+   "rewordings": [
+    "Momentum faded as the period drew to a close.",
+    "The closing stretch shows the movement flattening out.",
+    "Towards the end, the curve bends toward the horizontal."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-12",
+   "base": "There was a sudden drop in [X].",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] dropped suddenly.",
+    "A sharp fall in [X] occurred."
+   ],
+   "rewordings": [
+    "The figures for [X] fall away abruptly at this point.",
+    "A cliff edge interrupts the series for [X].",
+    "Without warning, [X] gives up much of its ground."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-13",
+   "base": "On average, [group] did [X] [number] times.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[group] averaged [number] instances of [X].",
+    "The average for [group] was [number]."
+   ],
+   "rewordings": [
+    "The typical member of [group] recorded [X] on [number] occasions.",
+    "Averaged across [group], [X] occurred [number] times.",
+    "The mean frequency of [X] within [group] stood at [number]."
+   ]
+  },
+  {
+   "id": "paraphrase:describing-trends-and-quantities-14",
+   "base": "The figures for [X] vary a lot between groups.",
+   "category": "Describing trends and quantities",
+   "keys": [
+    "[X] differs widely across groups.",
+    "There is wide variation in [X] between groups."
+   ],
+   "rewordings": [
+    "Group-to-group spread in [X] is considerable.",
+    "Where a group sits on [X] depends heavily on which group it is.",
+    "The dispersion of [X] across groups dwarfs the average level."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-01",
+   "base": "[X] causes [Y].",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[X] leads to [Y].",
+    "[X] results in [Y]."
+   ],
+   "rewordings": [
+    "[Y] follows from [X].",
+    "Behind [Y] stands [X].",
+    "The route to [Y] runs through [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-02",
+   "base": "[Y] is caused by [X].",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[Y] results from [X].",
+    "[Y] is due to [X]."
+   ],
+   "rewordings": [
+    "[X] accounts for [Y].",
+    "The origin of [Y] lies in [X].",
+    "[Y] traces back to [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-03",
+   "base": "Because of [X], [Y] happened.",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[Y] happened because of [X].",
+    "Owing to [X], [Y]."
+   ],
+   "rewordings": [
+    "[X] set the stage for [Y].",
+    "With [X] in place, [Y] followed.",
+    "The consequence of [X] was [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-04",
+   "base": "[X] makes [Y] more likely.",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[X] increases the likelihood of [Y].",
+    "[X] raises the chance of [Y]."
+   ],
+   "rewordings": [
+    "The presence of [X] tilts the odds toward [Y].",
+    "[Y] becomes a likelier prospect where [X] holds.",
+    "Risk of [Y] climbs in the presence of [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-05",
+   "base": "[X] makes [Y] less likely.",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[X] reduces the likelihood of [Y].",
+    "[X] lowers the chance of [Y]."
+   ],
+   "rewordings": [
+    "Where [X] is present, [Y] recedes as a prospect.",
+    "The odds of [Y] fall when [X] enters the picture.",
+    "[X] works against the occurrence of [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-06",
+   "base": "One effect of [X] is [Y].",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "An effect of [X] is [Y].",
+    "[X] has the effect of [Y]."
+   ],
+   "rewordings": [
+    "Among the consequences of [X] is [Y].",
+    "[X] carries [Y] in its wake.",
+    "A downstream result of [X] is [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-07",
+   "base": "[X] and [Y] influence each other.",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[X] and [Y] affect each other.",
+    "There is a two-way relationship between [X] and [Y]."
+   ],
+   "rewordings": [
+    "Influence between [X] and [Y] runs in both directions.",
+    "Each of [X] and [Y] feeds into the other.",
+    "A reciprocal dynamic links [X] with [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-08",
+   "base": "Without [X], [Y] would not happen.",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[Y] depends on [X].",
+    "[Y] would not occur without [X]."
+   ],
+   "rewordings": [
+    "[X] is a precondition for [Y].",
+    "Remove [X] and [Y] disappears with it.",
+    "[Y] stands or falls with [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-09",
+   "base": "[X] is not enough on its own to cause [Y].",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[X] alone does not cause [Y].",
+    "[X] by itself cannot explain [Y]."
+   ],
+   "rewordings": [
+    "Something more than [X] is required before [Y] follows.",
+    "[X] contributes to [Y] without being sufficient for it.",
+    "On its own, [X] falls short of producing [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-10",
+   "base": "Several factors contribute to [Y].",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "Many factors contribute to [Y].",
+    "A number of factors lie behind [Y]."
+   ],
+   "rewordings": [
+    "[Y] has no single author; several influences converge on it.",
+    "The causes of [Y] are plural rather than singular.",
+    "Accounting for [Y] means weighing a cluster of contributing factors."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-11",
+   "base": "The most important factor behind [Y] is [X].",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "The main cause of [Y] is [X].",
+    "[X] is the primary driver of [Y]."
+   ],
+   "rewordings": [
+    "Of the forces behind [Y], [X] does the heaviest work.",
+    "Pride of place among the causes of [Y] belongs to [X].",
+    "[X] outweighs every rival explanation of [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-12",
+   "base": "[X] may partly explain [Y].",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[X] could partly explain [Y].",
+    "[X] goes some way to explaining [Y]."
+   ],
+   "rewordings": [
+    "Part of the story of [Y] may be told through [X].",
+    "[X] covers part of the ground, though not all of it.",
+    "A partial account of [Y] runs through [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-13",
+   "base": "[X] triggered a chain of events that led to [Y].",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "[X] set off a sequence leading to [Y].",
+    "[X] ultimately caused [Y] through a chain of effects."
+   ],
+   "rewordings": [
+    "From [X], events unfolded step by step toward [Y].",
+    "The path from [X] to [Y] runs through a series of intermediate steps.",
+    "[X] acted as the first link in a chain ending in [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:explaining-cause-and-effect-14",
+   "base": "As [X] increased, [Y] increased too.",
+   "category": "Explaining cause and effect",
+   "keys": [
+    "When [X] rose, [Y] rose.",
+    "Higher [X] was accompanied by higher [Y]."
+   ],
+   "rewordings": [
+    "[Y] moved in step with [X].",
+    "The two series climbed together across the period.",
+    "Growth in [X] came paired with growth in [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-01",
+   "base": "For example, [X].",
+   "category": "Giving examples",
+   "keys": [
+    "For instance, [X].",
+    "As an example, [X]."
+   ],
+   "rewordings": [
+    "One case in point: [X].",
+    "[X] illustrates the pattern well.",
+    "Consider, by way of illustration, [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-02",
+   "base": "[X] is an example of [Y].",
+   "category": "Giving examples",
+   "keys": [
+    "[X] is one example of [Y].",
+    "[X] exemplifies [Y]."
+   ],
+   "rewordings": [
+    "[X] shows [Y] in concrete form.",
+    "A representative instance of [Y] is [X].",
+    "[X] can stand as an illustration of [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-03",
+   "base": "Examples of [X] include [Y] and [Z].",
+   "category": "Giving examples",
+   "keys": [
+    "[X] includes, for example, [Y] and [Z].",
+    "Among the examples of [X] are [Y] and [Z]."
+   ],
+   "rewordings": [
+    "The category of [X] takes in [Y] as well as [Z].",
+    "Cases such as [Y] and [Z] fall under [X].",
+    "To the heading of [X] belong, among others, [Y] and [Z]."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-04",
+   "base": "You can see this in [X].",
+   "category": "Giving examples",
+   "keys": [
+    "The case of [X] shows this.",
+    "[X] provides a case in point."
+   ],
+   "rewordings": [
+    "[X] offers a concrete instance of the pattern.",
+    "Nowhere is the point clearer than in [X].",
+    "The experience of [X] bears the claim out."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-05",
+   "base": "Take [X] as an example.",
+   "category": "Giving examples",
+   "keys": [
+    "Consider [X], for example.",
+    "Look at [X] as an illustration."
+   ],
+   "rewordings": [
+    "[X] makes the point tangible.",
+    "An illustration helps here: [X].",
+    "The example of [X] brings the abstraction down to earth."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-06",
+   "base": "[X], such as [Y], [Z].",
+   "category": "Giving examples",
+   "keys": [
+    "[X] like [Y] and [Z].",
+    "[X], including [Y] and [Z]."
+   ],
+   "rewordings": [
+    "[X] of the kind represented by [Y] and [Z].",
+    "[X], with [Y] and [Z] as instances.",
+    "[X], [Y] being one case and [Z] another."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-07",
+   "base": "A typical example is [X].",
+   "category": "Giving examples",
+   "keys": [
+    "[X] is a typical case.",
+    "An everyday example is [X]."
+   ],
+   "rewordings": [
+    "[X] is about as representative as cases come.",
+    "The pattern shows itself plainly in [X].",
+    "For a textbook instance, [X] serves well."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-08",
+   "base": "This is illustrated by [X].",
+   "category": "Giving examples",
+   "keys": [
+    "[X] illustrates this point.",
+    "An illustration of this is [X]."
+   ],
+   "rewordings": [
+    "[X] gives the point a concrete shape.",
+    "The example of [X] does the illustrative work here.",
+    "In [X], the general claim takes particular form."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-09",
+   "base": "Other examples can be found in [X].",
+   "category": "Giving examples",
+   "keys": [
+    "Further examples appear in [X].",
+    "More instances occur in [X]."
+   ],
+   "rewordings": [
+    "The pattern repeats beyond this case, notably in [X].",
+    "[X] supplies further instances of the same kind.",
+    "Anyone looking for parallels will find them in [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:giving-examples-10",
+   "base": "One participant, for example, said that [X].",
+   "category": "Giving examples",
+   "keys": [
+    "One respondent, for instance, said [X].",
+    "As one participant put it, [X]."
+   ],
+   "rewordings": [
+    "The point surfaced in one participant's words: [X].",
+    "A single response captures the wider pattern: [X].",
+    "In the words of one respondent, [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-01",
+   "base": "The main weakness of this argument is [X].",
+   "category": "Being critical",
+   "keys": [
+    "The main problem with this argument is [X].",
+    "A major weakness is [X]."
+   ],
+   "rewordings": [
+    "The argument is at its most vulnerable on [X].",
+    "Pressure on [X] is where the argument begins to give way.",
+    "The soft spot in the reasoning is [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-02",
+   "base": "[source] does not consider [X].",
+   "category": "Being critical",
+   "keys": [
+    "[source] ignores [X].",
+    "[source] fails to address [X]."
+   ],
+   "rewordings": [
+    "[X] falls outside the frame [source] sets.",
+    "Nowhere in [source]'s account does [X] get a hearing.",
+    "The analysis proceeds as though [X] were not in play."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-03",
+   "base": "This claim is not supported by evidence.",
+   "category": "Being critical",
+   "keys": [
+    "There is no evidence for this claim.",
+    "The claim lacks evidence."
+   ],
+   "rewordings": [
+    "The claim stands without an evidential leg under it.",
+    "Support for the assertion is asserted rather than shown.",
+    "Nothing in the cited material carries the weight the claim needs."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-04",
+   "base": "The study has several limitations.",
+   "category": "Being critical",
+   "keys": [
+    "The research has a number of limitations.",
+    "There are limitations to this study."
+   ],
+   "rewordings": [
+    "Caveats attach to the study at several points.",
+    "The design carries constraints that qualify its findings.",
+    "Readers should hold the conclusions alongside a list of reservations."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-05",
+   "base": "The sample was too small to draw firm conclusions.",
+   "category": "Being critical",
+   "keys": [
+    "The sample size was too small.",
+    "Too few participants were included."
+   ],
+   "rewordings": [
+    "A sample of this size cannot bear firm conclusions.",
+    "Statistical confidence drains away at this sample size.",
+    "The evidential base is too narrow for the claims resting on it."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-06",
+   "base": "The authors assume that [X], but this may not be true.",
+   "category": "Being critical",
+   "keys": [
+    "It is assumed that [X], which may not hold.",
+    "The assumption that [X] is questionable."
+   ],
+   "rewordings": [
+    "The argument leans on an unexamined premise: [X].",
+    "Taken for granted throughout is [X], a premise that deserves scrutiny.",
+    "Once the assumption that [X] is questioned, the structure wobbles."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-07",
+   "base": "This explanation does not account for [X].",
+   "category": "Being critical",
+   "keys": [
+    "The explanation fails to account for [X].",
+    "[X] is left unexplained."
+   ],
+   "rewordings": [
+    "[X] sits outside what the explanation can reach.",
+    "A gap in the account opens exactly at [X].",
+    "The theory passes over [X] in silence."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-08",
+   "base": "The method used has been criticised because [reason].",
+   "category": "Being critical",
+   "keys": [
+    "This method has been criticized because [reason].",
+    "Critics of the method point to [reason]."
+   ],
+   "rewordings": [
+    "[reason] has made the method a target of sustained criticism.",
+    "Doubts about the method gather around [reason].",
+    "The standing objection to the method is [reason]."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-09",
+   "base": "The argument relies too heavily on [X].",
+   "category": "Being critical",
+   "keys": [
+    "Too much weight is placed on [X].",
+    "The argument depends too much on [X]."
+   ],
+   "rewordings": [
+    "[X] is asked to carry more than it reasonably can.",
+    "A single support, [X], bears the load of the whole case.",
+    "The reasoning leans on [X] past the point of safety."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-10",
+   "base": "It is not clear how the authors reached this conclusion.",
+   "category": "Being critical",
+   "keys": [
+    "The route to this conclusion is unclear.",
+    "How this conclusion follows is not shown."
+   ],
+   "rewordings": [
+    "The steps between evidence and conclusion go missing at this point.",
+    "A reader cannot reconstruct the path to this conclusion from what is given.",
+    "The conclusion arrives without its working shown."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-11",
+   "base": "The definition of [term] used here is too broad.",
+   "category": "Being critical",
+   "keys": [
+    "[term] is defined too broadly.",
+    "The definition of [term] is overly broad."
+   ],
+   "rewordings": [
+    "As defined, [term] sweeps in more than the argument can handle.",
+    "The breadth of the definition lets [term] cover cases it should exclude.",
+    "A net cast this wide catches material the analysis never uses."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-12",
+   "base": "The study looks only at [X] and ignores [Y].",
+   "category": "Being critical",
+   "keys": [
+    "The research focuses only on [X].",
+    "Only [X] is examined, not [Y]."
+   ],
+   "rewordings": [
+    "Attention stops at [X], leaving [Y] unexamined.",
+    "The frame is cut so that [Y] falls outside it.",
+    "What the study sees is [X]; what it misses is [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-13",
+   "base": "These two claims contradict each other.",
+   "category": "Being critical",
+   "keys": [
+    "The claims are contradictory.",
+    "This claim contradicts the earlier one."
+   ],
+   "rewordings": [
+    "The two assertions cannot both stand.",
+    "A tension runs between the claims that is never resolved.",
+    "Each claim, if true, undermines the other."
+   ]
+  },
+  {
+   "id": "paraphrase:being-critical-14",
+   "base": "The evidence presented is out of date.",
+   "category": "Being critical",
+   "keys": [
+    "The evidence is outdated.",
+    "The data used is old."
+   ],
+   "rewordings": [
+    "The material relied on predates the current state of the field.",
+    "Findings have moved on since the evidence cited here was gathered.",
+    "Dated sources carry a present-day argument uneasily."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-01",
+   "base": "It seems that [X].",
+   "category": "Being cautious",
+   "keys": [
+    "It appears that [X].",
+    "It would seem that [X]."
+   ],
+   "rewordings": [
+    "The indications point toward [X].",
+    "On the available evidence, [X] looks likely.",
+    "A reasonable reading of the material is that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-02",
+   "base": "[X] may be true in some cases.",
+   "category": "Being cautious",
+   "keys": [
+    "[X] might hold in some cases.",
+    "[X] could be true sometimes."
+   ],
+   "rewordings": [
+    "In certain settings, [X] plausibly holds.",
+    "The claim survives in a qualified form: sometimes, [X].",
+    "Exceptions aside, pockets of cases fit [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-03",
+   "base": "This suggests that [X], but it does not prove it.",
+   "category": "Being cautious",
+   "keys": [
+    "This suggests [X] without proving it.",
+    "The evidence hints at [X] but falls short of proof."
+   ],
+   "rewordings": [
+    "The material leans toward [X] while stopping short of demonstration.",
+    "A suggestion is all the evidence supports here: [X], tentatively.",
+    "The finding is consistent with [X], which is weaker than establishing it."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-04",
+   "base": "It is possible that [X].",
+   "category": "Being cautious",
+   "keys": [
+    "Possibly, [X].",
+    "It could be that [X]."
+   ],
+   "rewordings": [
+    "One possibility worth entertaining is that [X].",
+    "[X] cannot be ruled out on the present evidence.",
+    "The door stays open to the reading that [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-05",
+   "base": "The results should be treated with caution.",
+   "category": "Being cautious",
+   "keys": [
+    "These findings need cautious interpretation.",
+    "Caution is needed with these results."
+   ],
+   "rewordings": [
+    "A tentative hand is the right one for these findings.",
+    "The numbers invite a careful rather than a confident reading.",
+    "Reservations should travel with these results wherever they are cited."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-06",
+   "base": "In general, [X] tends to be true.",
+   "category": "Being cautious",
+   "keys": [
+    "Generally, [X].",
+    "By and large, [X]."
+   ],
+   "rewordings": [
+    "The broad tendency runs toward [X].",
+    "Across most cases, the pattern is that [X].",
+    "[X] holds as a rule of thumb, exceptions notwithstanding."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-07",
+   "base": "This is likely to be because [reason].",
+   "category": "Being cautious",
+   "keys": [
+    "This is probably due to [reason].",
+    "The likely reason is [reason]."
+   ],
+   "rewordings": [
+    "[reason] is the most plausible candidate explanation.",
+    "The best available account points to [reason].",
+    "If a single reason must be named, [reason] leads the field."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-08",
+   "base": "There is some evidence that [X].",
+   "category": "Being cautious",
+   "keys": [
+    "Some evidence suggests [X].",
+    "Evidence exists that [X]."
+   ],
+   "rewordings": [
+    "The evidential picture, while incomplete, includes support for [X].",
+    "Strands of evidence gather behind [X].",
+    "Support for [X] is present, if not yet abundant."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-09",
+   "base": "It is difficult to draw firm conclusions from this data.",
+   "category": "Being cautious",
+   "keys": [
+    "Firm conclusions are hard to draw here.",
+    "The data do not support strong conclusions."
+   ],
+   "rewordings": [
+    "The data resist any confident summary.",
+    "Conclusions here are best held lightly.",
+    "The material underdetermines the conclusions one might wish to draw."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-10",
+   "base": "[X] is probably the best explanation.",
+   "category": "Being cautious",
+   "keys": [
+    "[X] is likely the best explanation.",
+    "The best explanation is probably [X]."
+   ],
+   "rewordings": [
+    "Among rival accounts, [X] fits the evidence most comfortably.",
+    "On balance, the explanatory honours go to [X].",
+    "No competitor explains the pattern as economically as [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-11",
+   "base": "This finding should not be overstated.",
+   "category": "Being cautious",
+   "keys": [
+    "The importance of this result should not be exaggerated.",
+    "This result has limits."
+   ],
+   "rewordings": [
+    "The finding earns a place in the argument, not the headline.",
+    "Modest claims are the ones this result can support.",
+    "Reading more into the outcome than it contains would be a mistake."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-12",
+   "base": "It remains unclear whether [X].",
+   "category": "Being cautious",
+   "keys": [
+    "Whether [X] is unclear.",
+    "It is not yet clear if [X]."
+   ],
+   "rewordings": [
+    "The question of whether [X] stays open.",
+    "Present evidence leaves the matter of [X] unresolved.",
+    "No verdict on [X] is available from this material."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-13",
+   "base": "[X] appears to play a role.",
+   "category": "Being cautious",
+   "keys": [
+    "[X] seems to be a factor.",
+    "[X] may play a part."
+   ],
+   "rewordings": [
+    "A hand for [X] in the outcome is plausible.",
+    "The fingerprints of [X] are arguably visible in the pattern.",
+    "[X] looks like one of the influences at work."
+   ]
+  },
+  {
+   "id": "paraphrase:being-cautious-14",
+   "base": "Further evidence is needed before [X] can be accepted.",
+   "category": "Being cautious",
+   "keys": [
+    "More evidence is required to accept [X].",
+    "[X] needs more support."
+   ],
+   "rewordings": [
+    "Acceptance of [X] awaits a stronger evidential base.",
+    "The case for [X] is not yet made out.",
+    "Judgement on [X] is best suspended pending further work."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-01",
+   "base": "This paper is organised as follows.",
+   "category": "Signposting",
+   "keys": [
+    "The paper is structured as follows.",
+    "The essay proceeds as follows."
+   ],
+   "rewordings": [
+    "The argument unfolds in the order set out below.",
+    "A map of what follows may help the reader.",
+    "The structure of the discussion is laid out in advance here."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-02",
+   "base": "The next section looks at [topic].",
+   "category": "Signposting",
+   "keys": [
+    "The following section examines [topic].",
+    "Next, we turn to [topic]."
+   ],
+   "rewordings": [
+    "Attention now shifts to [topic].",
+    "With that groundwork laid, [topic] comes into view.",
+    "The discussion moves on to [topic] from here."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-03",
+   "base": "As explained earlier, [X].",
+   "category": "Signposting",
+   "keys": [
+    "As noted above, [X].",
+    "As mentioned before, [X]."
+   ],
+   "rewordings": [
+    "The point made earlier bears repeating here: [X].",
+    "Recall the earlier observation that [X].",
+    "Returning to a thread from above, [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-04",
+   "base": "This point is developed further in the next section.",
+   "category": "Signposting",
+   "keys": [
+    "The next section develops this point.",
+    "More is said about this below."
+   ],
+   "rewordings": [
+    "The discussion returns to this point shortly and gives it fuller treatment.",
+    "A fuller account waits in the section that follows.",
+    "The thread is picked up again below."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-05",
+   "base": "Before turning to [topic], it is worth noting that [X].",
+   "category": "Signposting",
+   "keys": [
+    "Before discussing [topic], note that [X].",
+    "First, a preliminary point: [X]."
+   ],
+   "rewordings": [
+    "A preliminary observation sets up the discussion of [topic]: [X].",
+    "One ground-clearing point comes before [topic]: [X].",
+    "En route to [topic], a brief detour is worthwhile: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-06",
+   "base": "Having considered [X], we now turn to [Y].",
+   "category": "Signposting",
+   "keys": [
+    "After looking at [X], we turn to [Y].",
+    "With [X] addressed, attention turns to [Y]."
+   ],
+   "rewordings": [
+    "[X] dealt with, the argument moves to [Y].",
+    "The ground covered so far clears the way for [Y].",
+    "A shift of focus follows, from [X] to [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-07",
+   "base": "The purpose of this section is to explain [X].",
+   "category": "Signposting",
+   "keys": [
+    "This section explains [X].",
+    "Here, the aim is to explain [X]."
+   ],
+   "rewordings": [
+    "What follows sets out an account of [X].",
+    "The business of this section is [X].",
+    "Explanation, rather than argument, is the task here: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-08",
+   "base": "Two questions guide this section.",
+   "category": "Signposting",
+   "keys": [
+    "This section addresses two questions.",
+    "Two issues are considered here."
+   ],
+   "rewordings": [
+    "A pair of questions organises the discussion that follows.",
+    "The section works through two connected enquiries.",
+    "Framing the section are two questions, taken in turn."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-09",
+   "base": "The argument so far can be summarised as [X].",
+   "category": "Signposting",
+   "keys": [
+    "So far, the argument is that [X].",
+    "To summarise the argument up to this point: [X]."
+   ],
+   "rewordings": [
+    "The thread up to here runs as follows: [X].",
+    "A stock-take of the argument gives [X].",
+    "Pausing to gather the strands: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-10",
+   "base": "A different approach is taken in the final section.",
+   "category": "Signposting",
+   "keys": [
+    "The last section takes a different approach.",
+    "The final part adopts another strategy."
+   ],
+   "rewordings": [
+    "The closing section changes tack.",
+    "A shift in method marks the final stretch of the paper.",
+    "The argument ends by approaching the material from a new angle."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-11",
+   "base": "The discussion returns to this theme in the conclusion.",
+   "category": "Signposting",
+   "keys": [
+    "This theme is revisited in the conclusion.",
+    "We come back to this point at the end."
+   ],
+   "rewordings": [
+    "The theme resurfaces at the close, where its implications are drawn out.",
+    "A later return to this theme is promised for the conclusion.",
+    "The conclusion picks the thread up again."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-12",
+   "base": "Each of these points is taken up in turn.",
+   "category": "Signposting",
+   "keys": [
+    "These points are dealt with one by one.",
+    "Each point is discussed in turn."
+   ],
+   "rewordings": [
+    "The discussion works through the points sequentially.",
+    "One at a time, the points receive their treatment.",
+    "Order matters here, and the points follow in sequence."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-13",
+   "base": "Readers familiar with [topic] may skip this section.",
+   "category": "Signposting",
+   "keys": [
+    "This section can be skipped by readers who know [topic].",
+    "Background on [topic] follows for those who need it."
+   ],
+   "rewordings": [
+    "The ground covered here is preparatory and may be familiar territory for some readers.",
+    "What follows orients readers new to [topic]; others may move ahead.",
+    "A brief orientation to [topic] comes next, skippable without loss."
+   ]
+  },
+  {
+   "id": "paraphrase:signposting-14",
+   "base": "The table below summarises [X].",
+   "category": "Signposting",
+   "keys": [
+    "[X] is summarised in the table below.",
+    "The following table presents [X]."
+   ],
+   "rewordings": [
+    "A compact presentation of [X] appears in the table that follows.",
+    "The table gathers [X] into a single view.",
+    "For [X] at a glance, the reader is directed to the table below."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-01",
+   "base": "In conclusion, [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "To conclude, [X].",
+    "In summary, [X]."
+   ],
+   "rewordings": [
+    "The argument arrives, in the end, at [X].",
+    "Drawing the threads together: [X].",
+    "What the discussion finally supports is [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-02",
+   "base": "This paper has argued that [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "This essay has shown that [X].",
+    "The paper argued that [X]."
+   ],
+   "rewordings": [
+    "The case built across these pages is that [X].",
+    "A single claim has organised the whole discussion: [X].",
+    "From the opening question to this point, the argument has pressed toward [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-03",
+   "base": "The study's main finding is that [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "The study's principal finding is [X].",
+    "The key result is that [X]."
+   ],
+   "rewordings": [
+    "If one result is carried away from this study, it is that [X].",
+    "At the centre of the findings stands [X].",
+    "The headline outcome of the research is [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-04",
+   "base": "These findings have important implications for [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "The results matter for [X].",
+    "The findings are significant for [X]."
+   ],
+   "rewordings": [
+    "What follows from the findings reaches into [X].",
+    "The consequences of the results extend to [X].",
+    "Practice and thinking about [X] both stand to be adjusted in light of these results."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-05",
+   "base": "Future research should look at [topic].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "Future studies should examine [topic].",
+    "More research on [topic] is recommended."
+   ],
+   "rewordings": [
+    "The natural next step for the field is a study of [topic].",
+    "[topic] is where subsequent work would earn its keep.",
+    "A research agenda grows out of this study, headed by [topic]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-06",
+   "base": "This study adds to our understanding of [topic].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "The research contributes to knowledge of [topic].",
+    "We now understand [topic] better."
+   ],
+   "rewordings": [
+    "The picture of [topic] is fuller for this study's contribution.",
+    "Ground on [topic] has been gained, if not held outright.",
+    "Scholarship on [topic] moves a step forward here."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-07",
+   "base": "The question we started with can now be answered: [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "Returning to the opening question, [X].",
+    "The original question can be answered as follows: [X]."
+   ],
+   "rewordings": [
+    "The enquiry closes where it opened, with an answer in hand: [X].",
+    "An answer to the motivating question is now available: [X].",
+    "The opening question receives its reply here: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-08",
+   "base": "There are still unanswered questions about [topic].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "Questions about [topic] remain.",
+    "[topic] is not fully understood."
+   ],
+   "rewordings": [
+    "The account of [topic] remains incomplete in identifiable places.",
+    "Loose ends in the study of [topic] persist beyond this paper's reach.",
+    "What is not yet known about [topic] deserves naming before the close."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-09",
+   "base": "Despite its limitations, this study shows that [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "Although the study has limitations, it shows [X].",
+    "Within its limits, the study demonstrates [X]."
+   ],
+   "rewordings": [
+    "The caveats qualify the finding without cancelling it: [X].",
+    "Read with its constraints in mind, the study still establishes [X].",
+    "Limitations acknowledged, the central result stands: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-10",
+   "base": "The evidence as a whole points to [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "Overall, the evidence suggests [X].",
+    "Taken together, the evidence indicates [X]."
+   ],
+   "rewordings": [
+    "Weighed in the round, the material supports [X].",
+    "The balance of the evidence tips toward [X].",
+    "No single item decides the matter, but the accumulation favours [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-11",
+   "base": "This brings us back to the central issue of [topic].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "We return to the main issue: [topic].",
+    "The discussion circles back to [topic]."
+   ],
+   "rewordings": [
+    "The argument completes its circuit at [topic].",
+    "At the end, as at the beginning, [topic] is the issue that matters.",
+    "The closing focus falls where the opening one did: [topic]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-12",
+   "base": "Practitioners should take note of [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "The practical message is [X].",
+    "For practice, the implication is [X]."
+   ],
+   "rewordings": [
+    "A lesson for practice stands out from the findings: [X].",
+    "Those working in the field have reason to register [X].",
+    "The study speaks to practice most directly in [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-13",
+   "base": "The study confirms the importance of [X].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "This research underlines how important [X] is.",
+    "The findings reinforce the importance of [X]."
+   ],
+   "rewordings": [
+    "[X] emerges from the study with its importance reaffirmed.",
+    "The results add fresh weight to the standing case for [X].",
+    "If [X] needed further vindication, this study supplies it."
+   ]
+  },
+  {
+   "id": "paraphrase:summarizing-and-concluding-14",
+   "base": "Much remains to be done in the study of [topic].",
+   "category": "Summarizing and concluding",
+   "keys": [
+    "More work on [topic] is needed.",
+    "[topic] needs further study."
+   ],
+   "rewordings": [
+    "The research programme on [topic] is closer to its beginning than its end.",
+    "This study maps the territory of [topic] more than it settles it.",
+    "The agenda for [topic] research is longer after this study than before it."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-01",
+   "base": "This paper looks at [topic].",
+   "category": "Stating aims and focus",
+   "keys": [
+    "This essay examines [topic].",
+    "The paper is about [topic]."
+   ],
+   "rewordings": [
+    "The subject under examination here is [topic].",
+    "Attention centres, in what follows, on [topic].",
+    "[topic] supplies the focus for the discussion ahead."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-02",
+   "base": "The aim of this study is to find out whether [X].",
+   "category": "Stating aims and focus",
+   "keys": [
+    "This study aims to determine whether [X].",
+    "The purpose of the research is to establish whether [X]."
+   ],
+   "rewordings": [
+    "At stake in the study is a single question: whether [X].",
+    "The enquiry is organised around whether [X].",
+    "Whether [X] is the matter the research sets out to settle."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-03",
+   "base": "This paper tries to answer the question of [X].",
+   "category": "Stating aims and focus",
+   "keys": [
+    "The paper addresses the question: [X].",
+    "This essay seeks to answer [X]."
+   ],
+   "rewordings": [
+    "One question drives the discussion: [X].",
+    "The pages that follow are an attempt at an answer to [X].",
+    "Posed at the outset and pursued throughout is the question of [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-04",
+   "base": "The focus here is on [X] rather than [Y].",
+   "category": "Stating aims and focus",
+   "keys": [
+    "This paper concentrates on [X], not [Y].",
+    "Emphasis falls on [X] over [Y]."
+   ],
+   "rewordings": [
+    "Priority goes to [X]; [Y] is treated only in passing.",
+    "The lens is trained on [X], with [Y] at the edge of the frame.",
+    "Where a choice of emphasis was needed, [X] won out over [Y]."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-05",
+   "base": "This study was carried out to test the idea that [X].",
+   "category": "Stating aims and focus",
+   "keys": [
+    "The research tests whether [X].",
+    "The study examines the claim that [X]."
+   ],
+   "rewordings": [
+    "The claim that [X] is put to the test in this study.",
+    "Under examination here is the proposition that [X].",
+    "The design was built around a single proposition: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-06",
+   "base": "Three questions are addressed in this paper.",
+   "category": "Stating aims and focus",
+   "keys": [
+    "This paper considers three questions.",
+    "The essay deals with three issues."
+   ],
+   "rewordings": [
+    "A trio of questions structures the discussion.",
+    "The argument works through three connected enquiries.",
+    "Three threads run through the paper, taken in turn."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-07",
+   "base": "This paper reviews the literature on [topic].",
+   "category": "Stating aims and focus",
+   "keys": [
+    "The essay surveys research on [topic].",
+    "This is a review of work on [topic]."
+   ],
+   "rewordings": [
+    "Existing scholarship on [topic] is gathered and assessed in what follows.",
+    "The contribution here is a stock-take of the writing on [topic].",
+    "What the field has said about [topic] is the material of this paper."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-08",
+   "base": "The study applies [X] to the case of [Y].",
+   "category": "Stating aims and focus",
+   "keys": [
+    "[X] is applied to [Y] in this study.",
+    "This research uses [X] to examine [Y]."
+   ],
+   "rewordings": [
+    "[Y] serves as the testing ground for [X].",
+    "The encounter staged here is between [X] and the case of [Y].",
+    "Brought to bear on [Y], [X] gets a fresh trial."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-09",
+   "base": "This paper compares [X] and [Y].",
+   "category": "Stating aims and focus",
+   "keys": [
+    "The essay compares [X] with [Y].",
+    "A comparison of [X] and [Y] follows."
+   ],
+   "rewordings": [
+    "Set side by side in what follows are [X] and [Y].",
+    "The discussion is comparative throughout, moving between [X] and [Y].",
+    "Juxtaposition of [X] with [Y] organises the argument."
+   ]
+  },
+  {
+   "id": "paraphrase:stating-aims-and-focus-10",
+   "base": "The rest of the paper develops this argument.",
+   "category": "Stating aims and focus",
+   "keys": [
+    "The argument is developed in what follows.",
+    "The following pages expand on this claim."
+   ],
+   "rewordings": [
+    "Substantiating that claim occupies the remainder of the paper.",
+    "The case is built, step by step, in the sections ahead.",
+    "What remains is to give the argument its full working-out."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-01",
+   "base": "Little is known about [topic].",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "Not much is known about [topic].",
+    "[topic] is poorly understood."
+   ],
+   "rewordings": [
+    "The state of knowledge on [topic] is fragmentary at best.",
+    "What passes for an account of [topic] leaves the centre empty.",
+    "For all the attention nearby topics receive, [topic] itself stays obscure."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-02",
+   "base": "Previous research has not looked at [X].",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "Earlier studies have not examined [X].",
+    "No previous study has addressed [X]."
+   ],
+   "rewordings": [
+    "[X] falls in a blind spot of the existing literature.",
+    "The scholarship to date passes [X] by.",
+    "A reader searching the literature for [X] comes away empty-handed."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-03",
+   "base": "There is a gap in the literature on [topic].",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "The literature on [topic] has a gap.",
+    "A gap exists in research on [topic]."
+   ],
+   "rewordings": [
+    "The writing on [topic] leaves an identifiable space unfilled.",
+    "Between what is known and what is claimed about [topic], a gap opens.",
+    "Coverage of [topic] is patchy in a specific and consequential way."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-04",
+   "base": "The problem with existing work is that [X].",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "Existing research suffers from [X].",
+    "The weakness of prior work is [X]."
+   ],
+   "rewordings": [
+    "Prior scholarship labours under one recurring difficulty: [X].",
+    "What holds the literature back is [X].",
+    "A single flaw recurs across the existing work: [X]."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-05",
+   "base": "[topic] is a growing problem.",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "[topic] is becoming a bigger problem.",
+    "The problem of [topic] is increasing."
+   ],
+   "rewordings": [
+    "The scale of [topic] is expanding year on year.",
+    "Concern about [topic] tracks its growth.",
+    "What was once a marginal difficulty, [topic], now presses harder."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-06",
+   "base": "Existing explanations of [X] are unsatisfying.",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "Current explanations of [X] are inadequate.",
+    "The usual accounts of [X] do not convince."
+   ],
+   "rewordings": [
+    "The standard stories told about [X] leave a residue unexplained.",
+    "None of the accounts on offer does full justice to [X].",
+    "Dissatisfaction with the received explanations of [X] motivates this study."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-07",
+   "base": "The debate about [topic] is unresolved.",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "[topic] remains controversial.",
+    "There is ongoing debate about [topic]."
+   ],
+   "rewordings": [
+    "Scholarly opinion on [topic] has yet to settle.",
+    "The argument over [topic] continues without a victor.",
+    "Positions on [topic] remain entrenched on both sides."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-08",
+   "base": "Most studies of [topic] come from [field], which skews the picture.",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "Research on [topic] is dominated by [field].",
+    "The literature on [topic] is mostly from [field]."
+   ],
+   "rewordings": [
+    "One disciplinary lens, that of [field], has monopolised the view of [topic].",
+    "The angle supplied by [field] dominates, and the picture of [topic] tilts accordingly.",
+    "Because [field] produced most of the work, [topic] is seen largely in its terms."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-09",
+   "base": "The evidence on [topic] is contradictory.",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "Findings on [topic] conflict.",
+    "Studies of [topic] disagree."
+   ],
+   "rewordings": [
+    "The record on [topic] points in two directions at once.",
+    "Consistency is exactly what the evidence on [topic] lacks.",
+    "Study follows study on [topic] without the findings converging."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-10",
+   "base": "This issue has practical importance because [reason].",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "The issue matters in practice because [reason].",
+    "This problem is important since [reason]."
+   ],
+   "rewordings": [
+    "The stakes are practical as much as scholarly: [reason].",
+    "Beyond the seminar room, the issue bites because [reason].",
+    "Real-world weight attaches to the question on account of [reason]."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-11",
+   "base": "Earlier work relied on data from [period], which may no longer apply.",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "Previous studies used old data from [period].",
+    "The data behind earlier work dates from [period]."
+   ],
+   "rewordings": [
+    "The evidential foundations of the literature were laid in [period] and have aged since.",
+    "Findings anchored in [period] travel uncertainly into the present.",
+    "Time has passed over the data on which the standard account rests."
+   ]
+  },
+  {
+   "id": "paraphrase:highlighting-a-gap-or-problem-12",
+   "base": "No study has yet combined [X] and [Y].",
+   "category": "Highlighting a gap or problem",
+   "keys": [
+    "[X] and [Y] have not been studied together.",
+    "Research has treated [X] and [Y] separately."
+   ],
+   "rewordings": [
+    "The two strands, [X] and [Y], run through the literature without meeting.",
+    "Brought together, [X] and [Y] remain untested as a pair.",
+    "Each of [X] and [Y] has its literature; a joint account is missing."
+   ]
+  }
+ ]
+}
