@@ -1,6 +1,6 @@
 {
 	"name": "reword",
-	"version": "1.4.0",
+	"version": "1.5.0",
 	"description": "Reword, an Obsidian plugin for rewording academic writing in place.",
 	"main": "main.js",
 	"type": "module",

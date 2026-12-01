@@ -49,6 +49,7 @@ export interface Library {
 export type PanelPlacement = 'right' | 'bottom';
 
 export interface RewordData {
+	protectedPhrases?: string;
 	placement: PanelPlacement;
 	libraries: Library[];
 	activeLibraryId: string | null;

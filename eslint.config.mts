@@ -10,6 +10,7 @@ export default defineConfig(
 		'version-bump.mjs',
 		'scripts/build-bank.mjs',
 		'tests/build-and-run.mjs',
+		'tests/obsidian-smoke.mjs',
 		'versions.json',
 		'main.js',
 		'package.json',
@@ -44,6 +45,7 @@ export default defineConfig(
 			'no-console': 'off',
 			'obsidianmd/rule-custom-message': 'off',
 			'obsidianmd/no-nodejs-modules': 'off',
+			'obsidianmd/no-global-this': 'off',
 		},
 	},
 );

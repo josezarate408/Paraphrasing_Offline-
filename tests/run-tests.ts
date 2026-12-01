@@ -1,6 +1,7 @@
 // Plain node test harness for Reword's platform-free core.
 // Bundled and run by tests/build-and-run.mjs (npm test).
 import { deflateRawSync } from 'node:zlib';
+import { runRevisionTests } from './revision-tests';
 import {
 	applyRewording,
 	buildReplacement,
@@ -935,6 +936,8 @@ if (tapHelpSwap) {
 		tapRender,
 	);
 }
+
+runRevisionTests(check, eq);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exitCode = 1;

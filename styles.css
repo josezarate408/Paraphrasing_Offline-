@@ -230,3 +230,37 @@
 	gap: 6px;
 	margin-top: 6px;
 }
+
+.reword-revision-input {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	margin: 4px 0 8px;
+	resize: vertical;
+}
+
+.reword-working-box > .reword-revision-input {
+	margin: 0;
+}
+
+.reword-passage-actions,
+.reword-alternate-row {
+	flex-wrap: wrap;
+}
+
+.reword-alternate-row label select {
+	margin-inline-start: 6px;
+}
+
+.reword-result-card h5 {
+	margin: 0 0 4px;
+}
+
+.reword-passage-preview {
+	overflow-wrap: anywhere;
+}
+
+.reword-revision-insertion {
+	color: var(--text-success);
+	text-decoration: underline;
+}

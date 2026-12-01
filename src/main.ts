@@ -51,6 +51,8 @@ export default class RewordPlugin extends Plugin {
 	async loadPluginData(): Promise<void> {
 		const stored = (await this.loadData()) as Partial<RewordData> | null;
 		this.data = {
+			...stored,
+			protectedPhrases: typeof stored?.protectedPhrases === 'string' ? stored.protectedPhrases : '',
 			placement: stored?.placement ?? DEFAULT_DATA.placement,
 			libraries: stored?.libraries ?? [],
 			activeLibraryId: stored?.activeLibraryId ?? null,

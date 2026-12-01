@@ -1,9 +1,9 @@
 {
 	"author": "Your Friendly Developer",
-	"description": "Reword academic writing in place: paraphrase common phrases, swap in better synonyms, and search and insert passages from your own imported documents. Fully offline.",
+	"description": "Revise academic writing offline with three paraphrasing levels, tracked changes, a local synonym bank, and a template browser.",
 	"id": "reword",
 	"isDesktopOnly": false,
 	"minAppVersion": "1.7.2",
 	"name": "Reword",
-	"version": "1.4.0"
+	"version": "1.5.0"
 }
