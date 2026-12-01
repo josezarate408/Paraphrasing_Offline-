@@ -12,29 +12,21 @@ import {
 	buildReplacement,
 	findParaphraseMatch,
 } from '../core/paraphrase';
-import { lookupWord } from '../core/bank';
+import { lookupWord, normalizeLookupWord } from '../core/bank';
 import {
+	clearChoices,
 	currentReplacement,
-	cycleSwap,
-	isPassageSelection,
 	paraphrasePassage,
 	renderPassage,
-	revertSwap,
+	setSwapChoice,
+	shouldUsePassage,
 } from '../core/passage';
-import type { PassageResult } from '../core/passage';
+import type { PassageResult, PassageSwap } from '../core/passage';
+import { checkApplyTarget, resolveTarget } from '../core/target';
+import type { LiveTarget } from '../core/target';
 import { chunkText } from '../core/chunk';
 import { extractText, fileExtension, isSupportedFile } from '../core/extract';
-import { searchPassages } from '../core/search';
-import {
-	addDocument,
-	addLibrary,
-	allSearchable,
-	documentCount,
-	ensureLibrary,
-	getActiveLibrary,
-	removeDocument,
-	uniqueId,
-} from '../store';
+import { addDocument, ensureLibrary, uniqueId } from '../store';
 import type { ImportedDocument } from '../core/types';
 
 export const VIEW_TYPE = 'reword-panel';
@@ -44,6 +36,8 @@ interface CapturedTarget {
 	from: EditorPosition;
 	to: EditorPosition;
 	text: string;
+	/** Path of the file the editor showed at capture time, if known. */
+	filePath: string | null;
 }
 
 function matchCase(original: string, replacement: string): string {
@@ -61,19 +55,23 @@ interface PassageState {
 	target: CapturedTarget;
 }
 
+interface TapState {
+	result: PassageResult;
+	target: CapturedTarget;
+}
+
 export class RewordView extends ItemView {
 	plugin: RewordPlugin;
 	private target: CapturedTarget | null = null;
 	private passage: PassageState | null = null;
+	private tap: TapState | null = null;
+	private openDropdown: { result: PassageResult; swapId: number } | null =
+		null;
 	private statusEl!: HTMLDivElement;
+	private workingBoxEl!: HTMLDivElement;
 	private paraphraseResultsEl!: HTMLDivElement;
 	private synonymResultsEl!: HTMLDivElement;
-	private librarySelectEl!: HTMLSelectElement;
-	private documentsEl!: HTMLDivElement;
-	private searchInputEl!: HTMLInputElement;
-	private searchResultsEl!: HTMLDivElement;
 	private fileInputEl!: HTMLInputElement;
-	private searchTimer: number | null = null;
 
 	constructor(leaf: WorkspaceLeaf, plugin: RewordPlugin) {
 		super(leaf);
@@ -101,47 +99,48 @@ export class RewordView extends ItemView {
 		this.buildParaphraseSection(container);
 		this.buildSynonymsSection(container);
 		this.buildImportSection(container);
-		this.buildSearchSection(container);
 		this.registerCaptureListeners();
-		this.renderLibraries();
-		this.runSearch();
-	}
-
-	async onClose(): Promise<void> {
-		if (this.searchTimer !== null) {
-			window.clearTimeout(this.searchTimer);
-			this.searchTimer = null;
-		}
+		this.renderWorkingBox();
 	}
 
 	// ---- layout -----------------------------------------------------------
 
 	private buildHeader(container: HTMLElement): void {
 		const header = container.createDiv({ cls: 'reword-header' });
-		header.createSpan({ text: 'Reword', cls: 'reword-title' });
-		const toggle = header.createEl('button', {
-			text:
-				this.plugin.data.placement === 'right'
-					? 'Move to bottom'
-					: 'Move to side',
-			cls: 'reword-small-button',
-		});
-		toggle.addEventListener('click', () => {
-			void this.plugin.setPlacement(
-				this.plugin.data.placement === 'right' ? 'bottom' : 'right',
-			);
-		});
+		header.createSpan({ text: 'Academic Writing', cls: 'reword-title' });
 		this.statusEl = container.createDiv({ cls: 'reword-status' });
 	}
 
 	private buildParaphraseSection(container: HTMLElement): void {
 		const section = container.createDiv({ cls: 'reword-section' });
-		section.createEl('h4', { text: 'Paraphrase' });
-		const button = section.createEl('button', {
-			text: 'Paraphrase selection',
-			cls: 'reword-action-button mod-cta',
+		this.workingBoxEl = section.createDiv({ cls: 'reword-working-box' });
+
+		const captureRow = section.createDiv({ cls: 'reword-button-row' });
+		const useSelection = captureRow.createEl('button', {
+			text: 'Use selection',
+			cls: 'reword-dark-button',
 		});
-		button.addEventListener('click', () => this.runLeadAction('paraphrase'));
+		useSelection.addEventListener('click', () => this.useSelection());
+		const tapWords = captureRow.createEl('button', {
+			text: 'Tap words',
+			cls: 'reword-dark-button',
+		});
+		tapWords.addEventListener('click', () => this.startTapWords());
+
+		const actionRow = section.createDiv({ cls: 'reword-button-row' });
+		const paraphrase = actionRow.createEl('button', {
+			text: 'Paraphrase',
+			cls: 'reword-dark-button',
+		});
+		paraphrase.addEventListener('click', () =>
+			this.runLeadAction('paraphrase'),
+		);
+		const another = actionRow.createEl('button', {
+			text: 'Another version',
+			cls: 'reword-dark-button',
+		});
+		another.addEventListener('click', () => this.anotherVersion());
+
 		this.paraphraseResultsEl = section.createDiv({
 			cls: 'reword-results',
 		});
@@ -160,52 +159,11 @@ export class RewordView extends ItemView {
 
 	private buildImportSection(container: HTMLElement): void {
 		const section = container.createDiv({ cls: 'reword-section' });
-		section.createEl('h4', { text: 'Your documents' });
-
-		const libraryRow = section.createDiv({ cls: 'reword-row' });
-		this.librarySelectEl = libraryRow.createEl('select', {
-			cls: 'dropdown reword-library-select',
-		});
-		this.librarySelectEl.addEventListener('change', () => {
-			this.plugin.data.activeLibraryId = this.librarySelectEl.value;
-			void this.plugin.savePluginData();
-			this.renderDocuments();
-			this.runSearch();
-		});
-
-		const newRow = section.createDiv({ cls: 'reword-row' });
-		const nameInput = newRow.createEl('input', {
-			cls: 'reword-library-input',
-			attr: { type: 'text', placeholder: 'New library name' },
-		});
-		const addButton = newRow.createEl('button', {
-			text: 'Add library',
-			cls: 'reword-small-button',
-		});
-		addButton.addEventListener('click', () => {
-			const name = nameInput.value.trim();
-			if (!name) {
-				this.setStatus('Type a name for the new library first.');
-				return;
-			}
-			addLibrary(this.plugin.data, name);
-			nameInput.value = '';
-			void this.plugin.savePluginData();
-			this.renderLibraries();
-			this.setStatus(`Library "${name}" added.`);
-		});
-
 		const importButton = section.createEl('button', {
 			text: 'Import your writing',
-			cls: 'reword-action-button',
+			cls: 'reword-quiet-button',
 		});
 		importButton.addEventListener('click', () => this.fileInputEl.click());
-		section.createDiv({
-			cls: 'reword-note',
-			text: 'Import TXT, MD, or DOCX files, or drop them onto this panel. PDF is not yet supported. Imported documents stay on this device.',
-		});
-		this.documentsEl = section.createDiv({ cls: 'reword-documents' });
-
 		this.fileInputEl = section.createEl('input', {
 			cls: 'reword-hidden-input',
 			attr: {
@@ -230,40 +188,57 @@ export class RewordView extends ItemView {
 		});
 	}
 
-	private buildSearchSection(container: HTMLElement): void {
-		const section = container.createDiv({ cls: 'reword-section' });
-		section.createEl('h4', { text: 'Search passages' });
-		this.searchInputEl = section.createEl('input', {
-			cls: 'reword-search-input',
-			attr: {
-				type: 'text',
-				placeholder: 'Search your imported documents',
-			},
-		});
-		this.searchInputEl.addEventListener('input', () => {
-			if (this.searchTimer !== null) {
-				window.clearTimeout(this.searchTimer);
-			}
-			this.searchTimer = window.setTimeout(() => this.runSearch(), 120);
-		});
-		this.searchResultsEl = section.createDiv({ cls: 'reword-results' });
-	}
-
 	// ---- editor target capture ---------------------------------------------
+	//
+	// The capture cache alone is not enough: once the panel holds focus,
+	// the editor is no longer the active view and a cache built from
+	// "the active view" reads nothing. So every action first re-reads
+	// the editors live, scanning all open markdown views for a current
+	// selection, and the cache only fills the gap when no editor can be
+	// read at all.
+
+	private scanLiveTarget(): LiveTarget<CapturedTarget> {
+		const views: MarkdownView[] = [];
+		const active = this.app.workspace.getActiveViewOfType(MarkdownView);
+		if (active) views.push(active);
+		for (const leaf of this.app.workspace.getLeavesOfType('markdown')) {
+			if (
+				leaf.view instanceof MarkdownView &&
+				!views.includes(leaf.view)
+			) {
+				views.push(leaf.view);
+			}
+		}
+		if (views.length === 0) return { kind: 'unavailable' };
+		for (const view of views) {
+			const text = view.editor.getSelection();
+			if (text) {
+				return {
+					kind: 'found',
+					target: {
+						editor: view.editor,
+						from: view.editor.getCursor('from'),
+						to: view.editor.getCursor('to'),
+						text,
+						filePath: view.file?.path ?? null,
+					},
+				};
+			}
+		}
+		return { kind: 'empty' };
+	}
 
 	private registerCaptureListeners(): void {
 		const capture = () => {
-			const view =
-				this.app.workspace.getActiveViewOfType(MarkdownView);
-			if (!view?.editor) return;
-			const text = view.editor.getSelection();
-			if (!text) return;
-			this.target = {
-				editor: view.editor,
-				from: view.editor.getCursor('from'),
-				to: view.editor.getCursor('to'),
-				text,
-			};
+			const live = this.scanLiveTarget();
+			if (live.kind === 'found') {
+				this.target = live.target;
+				if (!this.passage && !this.tap) this.renderWorkingBox();
+			} else if (live.kind === 'empty') {
+				// A confirmed deselection: the held target is stale.
+				this.target = null;
+				if (!this.passage && !this.tap) this.renderWorkingBox();
+			}
 		};
 		this.registerDomEvent(activeDocument, 'mouseup', capture);
 		this.registerDomEvent(activeDocument, 'keyup', capture);
@@ -272,11 +247,24 @@ export class RewordView extends ItemView {
 		);
 	}
 
+	private filePathForEditor(editor: Editor): string | null {
+		for (const leaf of this.app.workspace.getLeavesOfType('markdown')) {
+			if (
+				leaf.view instanceof MarkdownView &&
+				leaf.view.editor === editor
+			) {
+				return leaf.view.file?.path ?? null;
+			}
+		}
+		return null;
+	}
+
 	private setStatus(text: string): void {
 		this.statusEl.setText(text);
 	}
 
-	/** Run a lead action. An editor passed by a command wins over the capture. */
+	/** Run a lead action. An editor passed by a command wins; otherwise
+	 * the live editors are re-read at click time, never just the cache. */
 	runLeadAction(kind: 'paraphrase' | 'synonyms', editor?: Editor): void {
 		if (editor) {
 			const text = editor.getSelection();
@@ -289,7 +277,10 @@ export class RewordView extends ItemView {
 				from: editor.getCursor('from'),
 				to: editor.getCursor('to'),
 				text,
+				filePath: this.filePathForEditor(editor),
 			};
+		} else {
+			this.target = resolveTarget(this.scanLiveTarget(), this.target);
 		}
 		if (!this.target) {
 			this.setStatus(
@@ -301,17 +292,39 @@ export class RewordView extends ItemView {
 		else this.runSynonyms();
 	}
 
+	private useSelection(): void {
+		const live = this.scanLiveTarget();
+		if (live.kind === 'found') {
+			this.target = live.target;
+			this.passage = null;
+			this.tap = null;
+			this.openDropdown = null;
+			this.paraphraseResultsEl.empty();
+			this.renderWorkingBox();
+			this.setStatus('Selection captured.');
+		} else if (live.kind === 'empty') {
+			this.target = null;
+			this.renderWorkingBox();
+			this.setStatus('No text is selected in your note right now.');
+		} else {
+			this.setStatus('Open a note and select some text first.');
+		}
+	}
+
 	// ---- paraphrase ----------------------------------------------------------
 
 	private runParaphrase(): void {
 		const target = this.target;
-		this.paraphraseResultsEl.empty();
-		this.passage = null;
 		if (!target) return;
-		if (isPassageSelection(target.text)) {
-			this.runPassageParaphrase(1);
+		this.tap = null;
+		this.openDropdown = null;
+		if (shouldUsePassage(target.text, PARAPHRASES)) {
+			this.runPassageParaphrase(1, target);
 			return;
 		}
+		this.passage = null;
+		this.renderWorkingBox();
+		this.paraphraseResultsEl.empty();
 		const match = findParaphraseMatch(target.text, PARAPHRASES);
 		if (!match) {
 			this.paraphraseResultsEl.createDiv({
@@ -340,11 +353,25 @@ export class RewordView extends ItemView {
 		}
 	}
 
+	private anotherVersion(): void {
+		if (!this.passage) {
+			this.setStatus(
+				'Paraphrase a passage first, then ask for another version.',
+			);
+			return;
+		}
+		this.runPassageParaphrase(
+			this.passage.version + 1,
+			this.passage.target,
+		);
+	}
+
 	private applyParaphraseSwap(replacement: string): void {
 		const target = this.target;
 		if (!target) return;
 		const match = findParaphraseMatch(target.text, PARAPHRASES);
 		if (!match) return;
+		if (!this.verifyTarget(target)) return;
 		const { editor } = target;
 		const selectionStart = editor.posToOffset(target.from);
 		const from = editor.offsetToPos(selectionStart + match.start);
@@ -371,118 +398,313 @@ export class RewordView extends ItemView {
 			from: editor.getCursor('from'),
 			to: editor.getCursor('to'),
 			text: replacement,
+			filePath: target.filePath,
 		};
 		editor.focus();
 		this.paraphraseResultsEl.empty();
+		this.renderWorkingBox();
 		this.setStatus('Reworded. The new wording is selected.');
+	}
+
+	// ---- the working box -----------------------------------------------------
+	//
+	// One box holds whatever the paraphrase section is working on: the
+	// captured text as plain text, the paraphrase preview as an inline
+	// diff, or the Tap words rendering. Tapping a swapped word in either
+	// rendering opens a dropdown of that word's alternatives, the same
+	// pattern the Synonyms section uses; picking one updates every
+	// occurrence of the word at once.
+
+	private renderWorkingBox(): void {
+		const box = this.workingBoxEl;
+		box.empty();
+		if (this.tap) {
+			this.renderTapBox(box, this.tap);
+			return;
+		}
+		if (this.passage) {
+			this.renderPreviewBox(box, this.passage);
+			return;
+		}
+		if (this.target) {
+			box.createDiv({
+				cls: 'reword-working-text',
+				text: this.target.text,
+			});
+			return;
+		}
+		box.createDiv({
+			cls: 'reword-note',
+			text: 'Select text in your note, then press Use selection.',
+		});
+	}
+
+	private renderPreviewBox(box: HTMLElement, state: PassageState): void {
+		const { result } = state;
+		for (const segment of result.segments) {
+			if (segment.type === 'text') {
+				box.createSpan({ text: segment.text });
+				continue;
+			}
+			const swap = segment.swap;
+			if (this.isDropdownOpen(result, swap)) {
+				this.renderSwapDropdown(box, result, swap);
+				continue;
+			}
+			const group = result.groups.get(swap.groupKey);
+			const reverted = !group || group.choice < 0;
+			if (reverted) {
+				const original = box.createSpan({
+					text: swap.original,
+					cls: 'reword-reverted',
+					attr: { title: 'Original wording. Tap to choose a swap.' },
+				});
+				original.addEventListener('click', () => {
+					this.openSwapDropdown(result, swap);
+				});
+				continue;
+			}
+			const wrap = box.createSpan({ cls: 'reword-swap' });
+			wrap.createSpan({ text: swap.original, cls: 'reword-original' });
+			wrap.createSpan({ text: ' ' });
+			const replacement = wrap.createSpan({
+				text: currentReplacement(result, swap),
+				cls: 'reword-replacement',
+				attr: { title: 'Tap to choose from the alternatives.' },
+			});
+			replacement.addEventListener('click', () => {
+				this.openSwapDropdown(result, swap);
+			});
+		}
+	}
+
+	private renderTapBox(box: HTMLElement, state: TapState): void {
+		const { result } = state;
+		for (const segment of result.segments) {
+			if (segment.type === 'text') {
+				box.createSpan({ text: segment.text });
+				continue;
+			}
+			const swap = segment.swap;
+			if (this.isDropdownOpen(result, swap)) {
+				this.renderSwapDropdown(box, result, swap);
+				continue;
+			}
+			const current = currentReplacement(result, swap);
+			const word = box.createSpan({
+				text: current,
+				cls:
+					current === swap.original
+						? 'reword-tap-word'
+						: 'reword-tap-word reword-tap-swapped',
+				attr: { title: 'Tap to choose a replacement.' },
+			});
+			word.addEventListener('click', () => {
+				this.openSwapDropdown(result, swap);
+			});
+		}
+	}
+
+	private isDropdownOpen(result: PassageResult, swap: PassageSwap): boolean {
+		return (
+			this.openDropdown !== null &&
+			this.openDropdown.result === result &&
+			this.openDropdown.swapId === swap.id
+		);
+	}
+
+	private openSwapDropdown(result: PassageResult, swap: PassageSwap): void {
+		this.openDropdown = { result, swapId: swap.id };
+		this.renderWorkingBox();
+	}
+
+	private renderSwapDropdown(
+		box: HTMLElement,
+		result: PassageResult,
+		swap: PassageSwap,
+	): void {
+		const select = box.createEl('select', {
+			cls: 'dropdown reword-swap-select',
+		});
+		for (let i = 0; i < swap.options.length; i++) {
+			select.createEl('option', {
+				text: swap.options[i] ?? '',
+				attr: { value: String(swap.optionIds[i] ?? -1) },
+			});
+		}
+		select.createEl('option', {
+			text: `${swap.original} (original)`,
+			attr: { value: '-1' },
+		});
+		const group = result.groups.get(swap.groupKey);
+		const choice = group?.choice ?? -1;
+		select.value = swap.optionIds.includes(choice)
+			? String(choice)
+			: '-1';
+		select.addEventListener('change', () => {
+			setSwapChoice(result, swap.id, Number(select.value));
+			this.openDropdown = null;
+			this.renderWorkingBox();
+		});
+		select.addEventListener('blur', () => {
+			if (this.openDropdown?.swapId === swap.id) {
+				this.openDropdown = null;
+				this.renderWorkingBox();
+			}
+		});
+		window.setTimeout(() => select.focus(), 0);
 	}
 
 	// ---- whole-passage paraphrase ----------------------------------------------
 
-	private runPassageParaphrase(version: number): void {
-		const target = this.target;
-		if (!target) return;
+	private runPassageParaphrase(
+		version: number,
+		target: CapturedTarget,
+	): void {
 		const result = paraphrasePassage(
 			target.text,
 			PARAPHRASES,
 			BANK,
 			version,
 		);
-		this.passage = { result, version, target };
-		this.renderPassagePreview();
-	}
-
-	private renderPassagePreview(): void {
-		const state = this.passage;
 		this.paraphraseResultsEl.empty();
-		if (!state) return;
-		const { result } = state;
 		if (result.swapCount === 0) {
+			this.passage = null;
+			this.renderWorkingBox();
 			this.paraphraseResultsEl.createDiv({
 				cls: 'reword-note',
 				text: 'Nothing in that passage has a library or word bank swap yet.',
 			});
 			return;
 		}
+		const state: PassageState = { result, version, target };
+		this.passage = state;
+		this.openDropdown = null;
+		this.renderWorkingBox();
 		this.paraphraseResultsEl.createDiv({
 			cls: 'reword-match-line',
-			text: `Paraphrase preview, version ${state.version}`,
+			text: `Paraphrase preview, version ${version}`,
 		});
 		this.paraphraseResultsEl.createDiv({
 			cls: 'reword-note',
-			text: 'Click a green word to cycle its alternatives. Keep clicking to restore the original word, or right-click a word to restore it at once.',
+			text: 'Tap a green word to choose from its alternatives, or to put the original back.',
 		});
-		const preview = this.paraphraseResultsEl.createDiv({
-			cls: 'reword-passage-preview',
-		});
-		for (const segment of result.segments) {
-			if (segment.type === 'text') {
-				preview.createSpan({ text: segment.text });
-				continue;
-			}
-			const swap = segment.swap;
-			const group = result.groups.get(swap.groupKey);
-			const reverted = !group || group.choice < 0;
-			if (reverted) {
-				const original = preview.createSpan({
-					text: swap.original,
-					cls: 'reword-reverted',
-					attr: { title: 'Original wording. Click to swap it again.' },
-				});
-				original.addEventListener('click', () => {
-					cycleSwap(result, swap.id);
-					this.renderPassagePreview();
-				});
-				continue;
-			}
-			const wrap = preview.createSpan({ cls: 'reword-swap' });
-			wrap.createSpan({ text: swap.original, cls: 'reword-original' });
-			wrap.createSpan({ text: ' ' });
-			const replacement = wrap.createSpan({
-				text: currentReplacement(result, swap),
-				cls: 'reword-replacement',
-				attr: { title: 'Click for the next alternative.' },
-			});
-			replacement.addEventListener('click', () => {
-				cycleSwap(result, swap.id);
-				this.renderPassagePreview();
-			});
-			replacement.addEventListener('contextmenu', (evt) => {
-				evt.preventDefault();
-				revertSwap(result, swap.id);
-				this.renderPassagePreview();
-			});
-		}
+		this.renderApplyActions(
+			() => this.applyPassageResult(state),
+			() => {
+				this.passage = null;
+				this.openDropdown = null;
+				this.paraphraseResultsEl.empty();
+				this.renderWorkingBox();
+				this.setStatus('Paraphrase preview discarded.');
+			},
+		);
+	}
+
+	private renderApplyActions(
+		onApply: () => void,
+		onDiscard: () => void,
+	): void {
 		const actions = this.paraphraseResultsEl.createDiv({
 			cls: 'reword-passage-actions',
-		});
-		const another = actions.createEl('button', {
-			text: 'Another version',
-			cls: 'reword-small-button',
-		});
-		another.addEventListener('click', () => {
-			this.target = state.target;
-			this.runPassageParaphrase(state.version + 1);
 		});
 		const apply = actions.createEl('button', {
 			text: 'Apply',
 			cls: 'reword-small-button mod-cta',
 		});
-		apply.addEventListener('click', () => this.applyPassage());
+		apply.addEventListener('click', onApply);
 		const discard = actions.createEl('button', {
 			text: 'Discard',
 			cls: 'reword-small-button',
 		});
-		discard.addEventListener('click', () => {
-			this.passage = null;
-			this.paraphraseResultsEl.empty();
-			this.setStatus('Paraphrase preview discarded.');
-		});
+		discard.addEventListener('click', onDiscard);
 	}
 
-	private applyPassage(): void {
-		const state = this.passage;
-		if (!state) return;
+	private startTapWords(): void {
+		this.target = resolveTarget(this.scanLiveTarget(), this.target);
+		if (!this.target) {
+			this.setStatus(
+				'Select some text in your note first, then try again.',
+			);
+			return;
+		}
+		const result = paraphrasePassage(
+			this.target.text,
+			PARAPHRASES,
+			BANK,
+			1,
+		);
+		if (result.swapCount === 0) {
+			this.setStatus('No swappable words in that text yet.');
+			return;
+		}
+		clearChoices(result);
+		this.passage = null;
+		this.openDropdown = null;
+		this.tap = { result, target: this.target };
+		this.paraphraseResultsEl.empty();
+		this.paraphraseResultsEl.createDiv({
+			cls: 'reword-note',
+			text: 'Tap a word in the box to choose its replacement.',
+		});
+		this.renderWorkingBox();
+		this.renderApplyActions(
+			() => {
+				if (this.tap) this.applyPassageResult(this.tap);
+			},
+			() => {
+				this.tap = null;
+				this.openDropdown = null;
+				this.paraphraseResultsEl.empty();
+				this.renderWorkingBox();
+				this.setStatus('Tap words closed. Nothing was written.');
+			},
+		);
+	}
+
+	// ---- apply safety -----------------------------------------------------------
+
+	/**
+	 * A captured target is only written over when the editor still shows
+	 * the same file and the captured range still holds the captured
+	 * text. On any mismatch nothing is written and the panel says so.
+	 */
+	private verifyTarget(target: CapturedTarget): boolean {
+		let currentRangeText: string | null = null;
+		try {
+			currentRangeText = target.editor.getRange(
+				target.from,
+				target.to,
+			);
+		} catch {
+			currentRangeText = null;
+		}
+		const check = checkApplyTarget({
+			capturedFilePath: target.filePath,
+			currentFilePath: this.filePathForEditor(target.editor),
+			capturedText: target.text,
+			currentRangeText: currentRangeText ?? '',
+		});
+		if (check.ok) return true;
+		this.passage = null;
+		this.tap = null;
+		this.openDropdown = null;
+		this.target = null;
+		this.paraphraseResultsEl.empty();
+		this.renderWorkingBox();
+		this.setStatus(
+			check.reason === 'file-changed'
+				? 'That note has changed since the text was captured. Select the text again and retry. Nothing was written.'
+				: 'That text has changed since it was captured. Select it again and retry. Nothing was written.',
+		);
+		return false;
+	}
+
+	private applyPassageResult(state: {
+		result: PassageResult;
+		target: CapturedTarget;
+	}): void {
+		if (!this.verifyTarget(state.target)) return;
 		const { editor } = state.target;
 		const finalText = renderPassage(state.result);
 		editor.replaceRange(finalText, state.target.from, state.target.to);
@@ -496,9 +718,13 @@ export class RewordView extends ItemView {
 			from: editor.getCursor('from'),
 			to: editor.getCursor('to'),
 			text: finalText,
+			filePath: state.target.filePath,
 		};
 		this.passage = null;
+		this.tap = null;
+		this.openDropdown = null;
 		this.paraphraseResultsEl.empty();
+		this.renderWorkingBox();
 		editor.focus();
 		this.setStatus('Paraphrase applied.');
 	}
@@ -509,7 +735,24 @@ export class RewordView extends ItemView {
 		const target = this.target;
 		this.synonymResultsEl.empty();
 		if (!target) return;
-		const word = target.text.trim();
+		// The lookup acts on the normalized current selection: a single
+		// word, punctuation stripped. Anything longer gets a plain
+		// message, never a "no entry" report naming the whole string.
+		const word = normalizeLookupWord(target.text);
+		if (word === null) {
+			const wordCount = target.text
+				.trim()
+				.split(/\s+/)
+				.filter(Boolean).length;
+			this.synonymResultsEl.createDiv({
+				cls: 'reword-note',
+				text:
+					wordCount > 1
+						? 'Synonyms works on one word at a time. Select a single word and try again.'
+						: 'Select a word first, then try again.',
+			});
+			return;
+		}
 		const lookup = lookupWord(word, BANK);
 		if (lookup.kind === 'none') {
 			this.synonymResultsEl.createDiv({
@@ -554,27 +797,39 @@ export class RewordView extends ItemView {
 			}
 			select.addEventListener('change', () => {
 				if (select.value) {
-					this.applySynonymSwap(select.value);
+					this.applySynonymSwap(select.value, word);
 				}
 			});
 		}
 	}
 
-	private applySynonymSwap(alternative: string): void {
+	private applySynonymSwap(alternative: string, word: string): void {
 		const target = this.target;
 		if (!target) return;
+		if (!this.verifyTarget(target)) return;
 		const { editor } = target;
-		const replacement = matchCase(target.text.trim(), alternative);
-		editor.replaceRange(replacement, target.from, target.to);
-		const startOffset = editor.posToOffset(target.from);
-		editor.setCursor(editor.offsetToPos(startOffset + replacement.length));
+		// Replace only the word inside the captured range, so any
+		// punctuation the selection carried (a trailing comma, quotes)
+		// stays exactly where it was.
+		const wordAt = target.text.indexOf(word);
+		const startOffset = editor.posToOffset(target.from) + wordAt;
+		const replacement = matchCase(word, alternative);
+		editor.replaceRange(
+			replacement,
+			editor.offsetToPos(startOffset),
+			editor.offsetToPos(startOffset + word.length),
+		);
+		editor.setCursor(
+			editor.offsetToPos(startOffset + replacement.length),
+		);
 		this.target = null;
 		editor.focus();
 		this.synonymResultsEl.empty();
+		this.renderWorkingBox();
 		this.setStatus(`Swapped in "${replacement}".`);
 	}
 
-	// ---- import and libraries -------------------------------------------------
+	// ---- import -----------------------------------------------------------------
 
 	private async handleFiles(files: FileList | File[]): Promise<void> {
 		const library = ensureLibrary(this.plugin.data);
@@ -616,120 +871,6 @@ export class RewordView extends ItemView {
 		}
 		if (imported > 0) {
 			await this.plugin.savePluginData();
-			this.renderLibraries();
-			this.runSearch();
 		}
-	}
-
-	private renderLibraries(): void {
-		this.librarySelectEl.empty();
-		for (const library of this.plugin.data.libraries) {
-			this.librarySelectEl.createEl('option', {
-				text: library.name,
-				attr: { value: library.id },
-			});
-		}
-		const active = getActiveLibrary(this.plugin.data);
-		if (active) this.librarySelectEl.value = active.id;
-		this.renderDocuments();
-	}
-
-	private renderDocuments(): void {
-		this.documentsEl.empty();
-		const library = getActiveLibrary(this.plugin.data);
-		if (!library || library.documents.length === 0) {
-			this.documentsEl.createDiv({
-				cls: 'reword-note',
-				text: 'No documents imported yet.',
-			});
-			return;
-		}
-		for (const document of library.documents) {
-			const row = this.documentsEl.createDiv({ cls: 'reword-row' });
-			row.createSpan({
-				text: `${document.title} · ${document.passages.length} passages`,
-				cls: 'reword-document-line',
-			});
-			const remove = row.createEl('button', {
-				text: 'Remove',
-				cls: 'reword-small-button',
-			});
-			remove.addEventListener('click', () => {
-				removeDocument(this.plugin.data, library.id, document.id);
-				void this.plugin.savePluginData();
-				this.renderDocuments();
-				this.runSearch();
-			});
-		}
-	}
-
-	// ---- search and insert ------------------------------------------------------
-
-	private runSearch(): void {
-		if (!this.searchResultsEl) return;
-		this.searchResultsEl.empty();
-		const query = this.searchInputEl?.value ?? '';
-		const all = allSearchable(this.plugin.data);
-		if (!query.trim()) {
-			this.searchResultsEl.createDiv({
-				cls: 'reword-note',
-				text:
-					all.length === 0
-						? 'Import a document and its passages can be searched here.'
-						: `${all.length} passages from ${documentCount(this.plugin.data)} documents are ready to search.`,
-			});
-			return;
-		}
-		const results = searchPassages(all, query);
-		if (results.length === 0) {
-			this.searchResultsEl.createDiv({
-				cls: 'reword-note',
-				text: 'No passages match that search.',
-			});
-			return;
-		}
-		for (const result of results) {
-			const card = this.searchResultsEl.createDiv({
-				cls: 'reword-result-card',
-			});
-			card.createDiv({
-				cls: 'reword-passage',
-				text: result.passage.text,
-			});
-			card.createDiv({
-				cls: 'reword-source',
-				text: `${result.documentTitle} · ${result.libraryName}`,
-			});
-			const insert = card.createEl('button', {
-				text: 'Insert',
-				cls: 'reword-small-button',
-			});
-			insert.addEventListener('click', () => {
-				this.insertPassage(
-					result.passage.text,
-					result.documentTitle,
-				);
-			});
-		}
-	}
-
-	private insertPassage(passageText: string, documentTitle: string): void {
-		const editor =
-			this.target?.editor ??
-			this.app.workspace.getActiveViewOfType(MarkdownView)?.editor;
-		if (!editor) {
-			new Notice('Open a note and click into it first, then insert.');
-			return;
-		}
-		const cursor = editor.getCursor();
-		const insertText = `${passageText}\n(Source: ${documentTitle})`;
-		editor.replaceRange(insertText, cursor);
-		const newPos = editor.offsetToPos(
-			editor.posToOffset(cursor) + insertText.length,
-		);
-		editor.setCursor(newPos);
-		this.target = null;
-		editor.focus();
-		this.setStatus(`Inserted a passage from ${documentTitle}.`);
 	}
 }

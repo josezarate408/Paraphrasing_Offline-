@@ -8,13 +8,75 @@
 .reword-header {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 4px;
+	margin-bottom: 6px;
+	padding: 8px 10px;
+	border-radius: 6px;
+	background: #26262a;
 }
 
 .reword-title {
 	font-size: var(--font-ui-large);
 	font-weight: 600;
+	color: #f5f5f5;
+}
+
+.reword-working-box {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 8px;
+	margin-bottom: 8px;
+	min-height: 3.2em;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	background: var(--background-secondary);
+}
+
+.reword-button-row {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+
+.reword-dark-button {
+	flex: 1;
+	padding: 8px 6px;
+	background: #26262a;
+	color: #f5f5f5;
+	border: 1px solid #26262a;
+	border-radius: 6px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.reword-dark-button:hover {
+	background: #3a3a40;
+}
+
+.reword-quiet-button {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	background: transparent;
+	border: 1px solid var(--background-modifier-border);
+	box-shadow: none;
+}
+
+.reword-tap-word {
+	cursor: pointer;
+	border-bottom: 1px dotted var(--text-muted);
+}
+
+.reword-tap-word:hover {
+	background: var(--background-modifier-hover);
+}
+
+.reword-tap-swapped {
+	color: var(--text-success);
+	font-weight: 600;
+	border-bottom-color: var(--text-success);
+}
+
+.reword-swap-select {
+	max-width: 100%;
 }
 
 .reword-status {

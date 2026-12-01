@@ -31,6 +31,23 @@ export function lookupWord(word: string, entries: BankEntry[]): BankLookup {
 	return { kind: 'none', matches: [] };
 }
 
+const LEADING_MARKS = /^[\s"'“”‘’([{<]+/;
+const TRAILING_MARKS = /[\s"'“”‘’)\]}>.,;:!?]+$/;
+
+/**
+ * Reduce a raw selection to the single word a synonyms lookup should
+ * act on: surrounding whitespace, quotes, brackets, and punctuation are
+ * stripped ("use," and '"help"' both resolve). Returns null when what
+ * remains is empty or more than one word, so a long selection can never
+ * be looked up, or reported, as if it were a word.
+ */
+export function normalizeLookupWord(raw: string): string | null {
+	const word = raw.replace(LEADING_MARKS, '').replace(TRAILING_MARKS, '');
+	if (!word) return null;
+	if (/\s/.test(word)) return null;
+	return word;
+}
+
 /** Every alternative offered for a lookup, paired with its entry. */
 export function allAlternatives(
 	lookup: BankLookup,

@@ -129,11 +129,11 @@
 			"register": "Academic",
 			"group": "Synonyms",
 			"alternatives": [
+				"owing to the fact that",
 				"since",
 				"as",
 				"given that",
 				"on the grounds that",
-				"owing to the fact that",
 				"in light of the fact that",
 				"for the reason that"
 			],
@@ -463,11 +463,11 @@
 			"register": "Academic",
 			"group": "Synonyms",
 			"alternatives": [
+				"assist",
 				"support",
 				"aid",
 				"make it easier to",
 				"contribute to",
-				"assist",
 				"facilitate",
 				"enable"
 			],

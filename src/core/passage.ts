@@ -16,6 +16,7 @@
 import type { BankEntry, ParaphraseEntry } from './types';
 import {
 	buildReplacement,
+	findParaphraseMatch,
 	findWholeMatch,
 } from './paraphrase';
 import type { ParaphraseMatch } from './paraphrase';
@@ -61,6 +62,22 @@ export function isPassageSelection(text: string): boolean {
 	if (words < 10) return false;
 	if (/[.!?](?=\s|$)/.test(trimmed)) return true;
 	return words >= 25;
+}
+
+/**
+ * Routing for the panel: a selection takes the whole-passage flow when
+ * it is passage-sized, or when it runs to more than one word and the
+ * paraphrase library has no match for it. A multi-word selection that
+ * misses the library paraphrases here instead of dead-ending at a
+ * "not in the library" note.
+ */
+export function shouldUsePassage(
+	text: string,
+	paraphraseEntries: ParaphraseEntry[],
+): boolean {
+	if (isPassageSelection(text)) return true;
+	if (text.trim().split(/\s+/).filter(Boolean).length < 2) return false;
+	return findParaphraseMatch(text, paraphraseEntries) === null;
 }
 
 // ---- shared helpers ---------------------------------------------------------
@@ -196,26 +213,47 @@ const REGISTER_RANK: Record<string, number> = {
 	Professional: 3,
 };
 
-/**
- * The single-word alternatives for a headword, academic register first,
- * in data order within a register. Multi-word alternatives only take
- * part through the phrase layer, never as a bare word swap.
- */
-function alternativePool(headword: string, entries: BankEntry[]): string[] {
-	const ranked = entries
+/** Entries ordered academic register first, data order within a register. */
+function rankedEntries(entries: BankEntry[]): BankEntry[] {
+	return entries
 		.map((entry, order) => ({ entry, order }))
 		.sort(
 			(a, b) =>
 				(REGISTER_RANK[a.entry.register] ?? 4) -
 					(REGISTER_RANK[b.entry.register] ?? 4) ||
 				a.order - b.order,
-		);
+		)
+		.map(({ entry }) => entry);
+}
+
+/**
+ * Alternatives kept out of passage pools because their safety depends on
+ * the sense of the source word in its sentence, which the bank does not
+ * record. "Contribute" can mean donate when a person gives money, but in
+ * "the studies contribute to this research" offering donate or supply
+ * would change the meaning; "insight" into a topic is not a perception
+ * of it. The synonyms tool still lists these alternatives; the passage
+ * engine will not guess with them.
+ */
+const PASSAGE_EXCLUDED_ALTERNATIVES: Record<string, string[]> = {
+	contribute: ['donate', 'supply'],
+	insight: ['perception'],
+};
+
+/**
+ * The single-word alternatives for a headword, academic register first,
+ * in data order within a register. Multi-word alternatives only take
+ * part through the phrase layer, never as a bare word swap.
+ */
+function alternativePool(headword: string, entries: BankEntry[]): string[] {
+	const excluded = PASSAGE_EXCLUDED_ALTERNATIVES[headword] ?? [];
 	const seen = new Set<string>();
 	const pool: string[] = [];
-	for (const { entry } of ranked) {
+	for (const entry of rankedEntries(entries)) {
 		for (const alternative of entry.alternatives) {
 			const norm = alternative.trim().toLowerCase();
 			if (norm === headword) continue;
+			if (excluded.includes(norm)) continue;
 			if (!/^[a-z][a-z'-]*$/.test(norm)) continue;
 			if (seen.has(norm)) continue;
 			seen.add(norm);
@@ -223,6 +261,35 @@ function alternativePool(headword: string, entries: BankEntry[]): string[] {
 		}
 	}
 	return pool;
+}
+
+/** Academic nouns whose plurals no suffix rule produces. */
+const IRREGULAR_PLURALS: Record<string, string> = {
+	analysis: 'analyses',
+	thesis: 'theses',
+	hypothesis: 'hypotheses',
+	synthesis: 'syntheses',
+	emphasis: 'emphases',
+	basis: 'bases',
+	crisis: 'crises',
+	diagnosis: 'diagnoses',
+	phenomenon: 'phenomena',
+	criterion: 'criteria',
+	datum: 'data',
+};
+
+/** Regular plural of a single word: study -> studies, box -> boxes. */
+function pluralize(word: string): string {
+	const irregular = IRREGULAR_PLURALS[word.toLowerCase()];
+	if (irregular) {
+		return word.charAt(0) === word.charAt(0).toUpperCase() &&
+			word.charAt(0) !== word.charAt(0).toLowerCase()
+			? irregular.charAt(0).toUpperCase() + irregular.slice(1)
+			: irregular;
+	}
+	if (/[^aeiou]y$/i.test(word)) return word.slice(0, -1) + 'ies';
+	if (/(?:s|x|z|ch|sh)$/i.test(word)) return word + 'es';
+	return word + 's';
 }
 
 // ---- phrase candidates -----------------------------------------------------------
@@ -325,21 +392,41 @@ function bankPhraseCandidates(
 	const out: PhraseCandidate[] = [];
 	for (const entry of entries) {
 		if (!entry.headword.includes(' ')) continue;
-		const body = entry.headword
-			.trim()
-			.split(/\s+/)
-			.map(escapeRegExp)
+		// The final word of the term may carry a regular plural in the
+		// text ("case studies" for the headword "case study"); the
+		// alternatives then take the same plural, so the phrase still
+		// swaps as one unit instead of its parts swapping separately.
+		const words = entry.headword.trim().split(/\s+/);
+		const lastWord = words[words.length - 1] ?? '';
+		const plural = pluralize(lastWord);
+		const body = words
+			.map((word, index) =>
+				index === words.length - 1
+					? `(?:${escapeRegExp(word)}|${escapeRegExp(plural)})`
+					: escapeRegExp(word),
+			)
 			.join('\\s+');
 		const finder = new RegExp(`(?<![A-Za-z])${body}(?![A-Za-z])`, 'gi');
 		for (const match of text.matchAll(finder)) {
 			const original = match[0];
+			const matchedLast =
+				original.split(/\s+/).pop()?.toLowerCase() ?? '';
+			const isPlural =
+				matchedLast === plural.toLowerCase() &&
+				matchedLast !== lastWord.toLowerCase();
 			const options: string[] = [];
 			const optionIds: number[] = [];
 			entry.alternatives.forEach((alternative, index) => {
 				const trimmed = alternative.trim();
 				if (!trimmed) return;
 				if (trimmed.toLowerCase() === entry.headword.toLowerCase()) return;
-				options.push(capitalizeLike(original, trimmed));
+				let rendered = trimmed;
+				if (isPlural) {
+					const parts = rendered.split(/\s+/);
+					const last = parts.pop() ?? '';
+					rendered = [...parts, pluralize(last)].join(' ');
+				}
+				options.push(capitalizeLike(original, rendered));
 				optionIds.push(index);
 			});
 			if (options.length === 0) continue;
@@ -354,6 +441,110 @@ function bankPhraseCandidates(
 		}
 	}
 	return out;
+}
+
+/**
+ * Single words that work as connectives: they carry no inflection and
+ * take no arguments, so their whole bank entry, multi-word alternatives
+ * included, is safe in the word's slot. These swap through the phrase
+ * layer, which is what lets "because" become "owing to the fact that"
+ * and "therefore" become "as a result"; the bare-word pool has to refuse
+ * multi-word forms, so without this layer those swaps never happen.
+ */
+const CONNECTIVE_HEADWORDS = new Set([
+	'because',
+	'whereas',
+	'however',
+	'therefore',
+	'thus',
+	'hence',
+	'nevertheless',
+	'nonetheless',
+	'moreover',
+	'furthermore',
+	'meanwhile',
+	'otherwise',
+	'instead',
+	'despite',
+	'during',
+]);
+
+function connectiveCandidates(
+	text: string,
+	entries: BankEntry[],
+): PhraseCandidate[] {
+	const byHeadword = new Map<string, BankEntry[]>();
+	for (const entry of entries) {
+		const key = entry.headword.trim().toLowerCase();
+		if (key.includes(' ') || !CONNECTIVE_HEADWORDS.has(key)) continue;
+		const list = byHeadword.get(key) ?? [];
+		list.push(entry);
+		byHeadword.set(key, list);
+	}
+	const out: PhraseCandidate[] = [];
+	for (const [headword, headwordEntries] of byHeadword) {
+		const seen = new Set<string>();
+		const pool: string[] = [];
+		for (const entry of rankedEntries(headwordEntries)) {
+			for (const alternative of entry.alternatives) {
+				const trimmed = alternative.trim();
+				const norm = trimmed.toLowerCase();
+				if (!trimmed || norm === headword || seen.has(norm)) continue;
+				seen.add(norm);
+				pool.push(trimmed);
+			}
+		}
+		if (pool.length === 0) continue;
+		const finder = new RegExp(
+			`(?<![A-Za-z])${escapeRegExp(headword)}(?![A-Za-z])`,
+			'gi',
+		);
+		for (const match of text.matchAll(finder)) {
+			const original = match[0];
+			out.push({
+				start: match.index,
+				end: match.index + original.length,
+				groupKey: `connective:${headword}`,
+				original,
+				options: pool.map((option) =>
+					capitalizeLike(original, option),
+				),
+				optionIds: pool.map((_, index) => index),
+			});
+		}
+	}
+	return out;
+}
+
+/**
+ * Fixed compounds whose parts are not independent words: in "work
+ * permits" neither part may swap on its own (its parts would give
+ * "operate lets"). A matched span is claimed before every layer and
+ * rendered exactly as written. The final word may carry a regular
+ * plural, as in the example.
+ */
+const PROTECTED_TERMS = ['work permit'];
+
+function protectedSpans(text: string): { start: number; end: number }[] {
+	const spans: { start: number; end: number }[] = [];
+	for (const term of PROTECTED_TERMS) {
+		const words = term.split(/\s+/);
+		const body = words
+			.map((word, index) =>
+				index === words.length - 1
+					? `(?:${escapeRegExp(word)}|${escapeRegExp(pluralize(word))})`
+					: escapeRegExp(word),
+			)
+			.join('\\s+');
+		const finder = new RegExp(`(?<![A-Za-z])${body}(?![A-Za-z])`, 'gi');
+		for (const match of text.matchAll(finder)) {
+			spans.push({
+				start: match.index,
+				end: match.index + match[0].length,
+			});
+		}
+	}
+	return spans;
 }
 
 // ---- the engine --------------------------------------------------------------------
@@ -383,10 +574,13 @@ export function paraphrasePassage(
 		return group;
 	};
 
-	// Phrase layer: longest span wins, then earliest.
+	// Phrase layer: longest span wins, then earliest. Protected compound
+	// spans are claimed before every candidate, so no layer swaps inside
+	// them.
 	const candidates = [
 		...paraphraseCandidates(text, paraphraseEntries),
 		...bankPhraseCandidates(text, bankEntries),
+		...connectiveCandidates(text, bankEntries),
 	].sort(
 		(a, b) =>
 			b.end - b.start - (a.end - a.start) ||
@@ -399,7 +593,9 @@ export function paraphrasePassage(
 		swap: PassageSwap;
 	}
 	const placed: PlacedSwap[] = [];
-	const acceptedSpans: { start: number; end: number }[] = [];
+	const acceptedSpans: { start: number; end: number }[] = [
+		...protectedSpans(text),
+	];
 	let nextId = 0;
 	for (const candidate of candidates) {
 		const overlaps = acceptedSpans.some(
@@ -433,6 +629,9 @@ export function paraphrasePassage(
 		if (entry.headword.includes(' ')) continue;
 		if (entry.group === 'Linking phrases') continue;
 		const key = entry.headword.trim().toLowerCase();
+		// Connectives are owned by the phrase layer above, whose pool
+		// carries their multi-word alternatives.
+		if (CONNECTIVE_HEADWORDS.has(key)) continue;
 		const list = index.get(key) ?? [];
 		list.push(entry);
 		index.set(key, list);
@@ -551,4 +750,33 @@ export function revertSwap(result: PassageResult, swapId: number): void {
 	if (!swap) return;
 	const group = result.groups.get(swap.groupKey);
 	if (group) group.choice = -1;
+}
+
+/**
+ * Set one swap's group to a chosen option (an option id from the swap's
+ * own list), or back to the original wording with -1. Every occurrence
+ * in the group follows, keeping a repeated word consistent. This is the
+ * dropdown interaction: the writer picks from the word's alternatives
+ * instead of cycling through them blind.
+ */
+export function setSwapChoice(
+	result: PassageResult,
+	swapId: number,
+	choice: number,
+): void {
+	const swap = findSwap(result, swapId);
+	if (!swap) return;
+	const group = result.groups.get(swap.groupKey);
+	if (!group) return;
+	if (choice === -1 || swap.optionIds.includes(choice)) {
+		group.choice = choice;
+	}
+}
+
+/**
+ * Restore every group to the original wording: the starting state of
+ * Tap words mode, where the writer builds the rewording word by word.
+ */
+export function clearChoices(result: PassageResult): void {
+	for (const group of result.groups.values()) group.choice = -1;
 }

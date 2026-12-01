@@ -7,7 +7,12 @@ import {
 	findParaphraseMatch,
 	replaceSpan,
 } from '../src/core/paraphrase';
-import { allAlternatives, lookupWord } from '../src/core/bank';
+import {
+	allAlternatives,
+	lookupWord,
+	normalizeLookupWord,
+} from '../src/core/bank';
+import { checkApplyTarget, resolveTarget } from '../src/core/target';
 import { chunkText } from '../src/core/chunk';
 import { searchPassages } from '../src/core/search';
 import type { SearchablePassage } from '../src/core/search';
@@ -20,11 +25,14 @@ import { PARAPHRASES } from '../src/data';
 import { BANK } from '../src/data';
 import type { ParaphraseEntry } from '../src/core/types';
 import {
+	clearChoices,
 	cycleSwap,
 	isPassageSelection,
 	paraphrasePassage,
 	renderPassage,
 	revertSwap,
+	setSwapChoice,
+	shouldUsePassage,
 } from '../src/core/passage';
 import type { PassageSwap } from '../src/core/passage';
 
@@ -399,8 +407,8 @@ check(
 	passageRender,
 );
 check(
-	'passage word swap lands: help becomes support',
-	passageRender.includes('teachers support students'),
+	'passage word swap lands: help becomes assist',
+	passageRender.includes('teachers assist students'),
 	passageRender,
 );
 check(
@@ -409,8 +417,8 @@ check(
 	passageRender,
 );
 check(
-	'passage word swap lands: because becomes since',
-	passageRender.includes('since it is central'),
+	'passage word swap lands: because becomes owing to the fact that',
+	passageRender.includes('owing to the fact that it is central'),
 	passageRender,
 );
 check(
@@ -663,6 +671,270 @@ eq(
 	true,
 );
 eq('routing the DACA paragraph is a passage', isPassageSelection(passageText), true);
+
+// ---- the DACA paragraph from Jose's screenshots, verbatim -----------------
+
+const dacaText =
+	'This study examined how DACA recipients use their own personal experiences and strengths to navigate systems, use community knowledge, and share this knowledge with other undocumented immigrants. The authors found that the DACA recipient in the first case study used family knowledge to help other DACA recipients navigate healthcare and career opportunities; the recipient in the second case study drew on her personal experiences to connect clients with specific health resources; and the recipient in the third case study used his own identity to build trust with other undocumented immigrants. These case studies contribute to my own research because the case studies provide insight into employment barriers, professional licensure barriers, and concerns related to delayed work permits. This information will inform my research questions and current knowledge about DACA recipients.';
+const dacaResult = paraphrasePassage(dacaText, PARAPHRASES, BANK, 1);
+const dacaRender = renderPassage(dacaResult);
+const dacaSwaps = dacaResult.segments.flatMap((segment) =>
+	segment.type === 'swap' ? [segment.swap] : [],
+);
+check(
+	'daca signature swap: use becomes apply, the same both times',
+	(dacaRender.match(/\bapply\b/g) ?? []).length === 2 &&
+		dacaRender.includes('recipients apply their own'),
+	dacaRender,
+);
+check(
+	'daca signature swap: help becomes assist',
+	dacaRender.includes('to assist other DACA recipients'),
+	dacaRender,
+);
+check(
+	'daca signature swap: because becomes owing to the fact that',
+	dacaRender.includes('owing to the fact that the case analyses'),
+	dacaRender,
+);
+const dacaBecause = dacaSwaps.find((swap) => swap.original === 'because');
+check(
+	'daca because swap offers the multi-word alternative',
+	dacaBecause?.options.includes('owing to the fact that') ?? false,
+	JSON.stringify(dacaBecause?.options),
+);
+check(
+	'daca protected compound: work permits is never split',
+	dacaRender.includes('delayed work permits') &&
+		!dacaSwaps.some(
+			(swap) => swap.original === 'work' || swap.original === 'permits',
+		),
+	dacaRender,
+);
+check(
+	'daca plural term swaps as one phrase: case studies',
+	dacaSwaps.some(
+		(swap) =>
+			swap.original === 'case studies' &&
+			swap.options.includes('case analyses'),
+	),
+	JSON.stringify(dacaSwaps.map((s) => s.original)),
+);
+const dacaContribute = dacaSwaps.find(
+	(swap) => swap.original === 'contribute',
+);
+eq(
+	'daca contribute pool holds only the safe alternative',
+	dacaContribute?.options,
+	['add'],
+);
+const dacaInsight = dacaSwaps.find((swap) => swap.original === 'insight');
+check(
+	'daca insight pool excludes perception',
+	!(dacaInsight?.options.includes('perception') ?? true),
+	JSON.stringify(dacaInsight?.options),
+);
+const dacaV2Render = renderPassage(
+	paraphrasePassage(dacaText, PARAPHRASES, BANK, 2),
+);
+check(
+	'daca version 2 differs and keeps the guards',
+	dacaV2Render !== dacaRender &&
+		dacaV2Render.includes('delayed work permits') &&
+		!dacaV2Render.includes('donate') &&
+		!dacaV2Render.includes('perception'),
+	dacaV2Render,
+);
+
+// Connectives offer their multi-word alternatives through the phrase layer.
+const thereforeSwaps = passageSwaps(
+	'Therefore, the effect held across both schools in the study.',
+);
+check(
+	'connective therefore offers multi-word alternatives',
+	thereforeSwaps.some(
+		(swap) =>
+			swap.original === 'Therefore' &&
+			swap.options.includes('As a result'),
+	),
+	JSON.stringify(thereforeSwaps.map((s) => s.original)),
+);
+
+// ---- routing: multi-word library misses paraphrase instead of dead-ending ---
+
+const fragment14 =
+	'These case studies contribute to my own research because the case studies provide insight';
+eq(
+	'routing a 14-word library-miss fragment uses the passage flow',
+	shouldUsePassage(fragment14, PARAPHRASES),
+	true,
+);
+eq(
+	'routing a library sentence stays with the library',
+	shouldUsePassage(
+		'Most researchers agree that the treatment works.',
+		PARAPHRASES,
+	),
+	false,
+);
+eq(
+	'routing a single word stays with the library flow',
+	shouldUsePassage('use', PARAPHRASES),
+	false,
+);
+eq(
+	'routing the full DACA paragraph uses the passage flow',
+	shouldUsePassage(dacaText, PARAPHRASES),
+	true,
+);
+check(
+	'routing fragment paraphrases with swaps',
+	paraphrasePassage(fragment14, PARAPHRASES, BANK, 1).swapCount > 0,
+);
+
+// ---- synonyms normalization and the stale-capture regression -----------------
+
+eq('synonyms normalize strips a trailing comma', normalizeLookupWord('use,'), 'use');
+eq('synonyms normalize strips quotes', normalizeLookupWord('"help"'), 'help');
+eq('synonyms normalize trims whitespace', normalizeLookupWord('  use  '), 'use');
+eq('synonyms normalize rejects a paragraph', normalizeLookupWord(dacaText), null);
+eq('synonyms normalize rejects two words', normalizeLookupWord('case study'), null);
+eq('synonyms normalize rejects empty', normalizeLookupWord('   '), null);
+
+// The reported failure, replayed at the level the decisions are made: a
+// paragraph sat in the capture cache, the writer then selected a bank
+// word, and Synonyms answered for the paragraph. The live selection
+// must win, and the lookup must act on the normalized word.
+const cachedParagraphTarget = { text: dacaText };
+const liveWordTarget = { text: 'use,' };
+const resolvedSynonymTarget = resolveTarget(
+	{ kind: 'found', target: liveWordTarget },
+	cachedParagraphTarget,
+);
+eq(
+	'synonyms stale capture: the live selection wins',
+	resolvedSynonymTarget?.text,
+	'use,',
+);
+const resolvedSynonymWord = resolvedSynonymTarget
+	? normalizeLookupWord(resolvedSynonymTarget.text)
+	: null;
+eq('synonyms stale capture: resolves to the bank word', resolvedSynonymWord, 'use');
+check(
+	'synonyms stale capture: the word has a bank entry',
+	resolvedSynonymWord !== null &&
+		lookupWord(resolvedSynonymWord, BANK).kind === 'headword',
+);
+eq(
+	'target resolve: a confirmed empty read clears the cache',
+	resolveTarget({ kind: 'empty' }, cachedParagraphTarget),
+	null,
+);
+eq(
+	'target resolve: an unavailable read keeps the cache',
+	resolveTarget({ kind: 'unavailable' }, cachedParagraphTarget)?.text,
+	dacaText,
+);
+
+// ---- apply safety --------------------------------------------------------------
+
+eq(
+	'apply check: same file and range passes',
+	checkApplyTarget({
+		capturedFilePath: 'note.md',
+		currentFilePath: 'note.md',
+		capturedText: 'some text',
+		currentRangeText: 'some text',
+	}),
+	{ ok: true, reason: null },
+);
+eq(
+	'apply check: an edited range is refused',
+	checkApplyTarget({
+		capturedFilePath: 'note.md',
+		currentFilePath: 'note.md',
+		capturedText: 'some text',
+		currentRangeText: 'changed text',
+	}).reason,
+	'range-changed',
+);
+eq(
+	'apply check: a switched file is refused',
+	checkApplyTarget({
+		capturedFilePath: 'note.md',
+		currentFilePath: 'other.md',
+		capturedText: 'some text',
+		currentRangeText: 'some text',
+	}).reason,
+	'file-changed',
+);
+
+// ---- dropdown choice: pick from the list, every occurrence follows --------------
+
+const dropdownResult = paraphrasePassage(
+	consistencyText,
+	PARAPHRASES,
+	BANK,
+	1,
+);
+const dropdownSwap = dropdownResult.segments
+	.flatMap((segment) => (segment.type === 'swap' ? [segment.swap] : []))
+	.find((swap) => swap.original === 'use');
+check('dropdown target swap exists', dropdownSwap !== undefined);
+if (dropdownSwap) {
+	const employAt = dropdownSwap.options.indexOf('employ');
+	check('dropdown lists employ among the alternatives', employAt !== -1);
+	setSwapChoice(
+		dropdownResult,
+		dropdownSwap.id,
+		dropdownSwap.optionIds[employAt] ?? -1,
+	);
+	const picked = renderPassage(dropdownResult);
+	check(
+		'dropdown pick updates every occurrence at once',
+		(picked.match(/\bemploy\b/g) ?? []).length === 2 &&
+			!picked.includes('apply'),
+		picked,
+	);
+	setSwapChoice(dropdownResult, dropdownSwap.id, -1);
+	const restoredRender = renderPassage(dropdownResult);
+	check(
+		'dropdown pick of the original restores every occurrence',
+		restoredRender.includes('Teachers use') &&
+			restoredRender.includes('they use them') &&
+			!restoredRender.includes('employ'),
+		restoredRender,
+	);
+}
+
+// ---- tap words: start from the writer's text, build the rewording by hand -------
+
+const tapResult = paraphrasePassage(dacaText, PARAPHRASES, BANK, 1);
+clearChoices(tapResult);
+eq(
+	'tap words starts from the writer text untouched',
+	renderPassage(tapResult),
+	dacaText,
+);
+const tapHelpSwap = tapResult.segments
+	.flatMap((segment) => (segment.type === 'swap' ? [segment.swap] : []))
+	.find((swap) => swap.original === 'help');
+check('tap words target swap exists', tapHelpSwap !== undefined);
+if (tapHelpSwap) {
+	const assistAt = tapHelpSwap.options.indexOf('assist');
+	setSwapChoice(
+		tapResult,
+		tapHelpSwap.id,
+		tapHelpSwap.optionIds[assistAt] ?? -1,
+	);
+	const tapRender = renderPassage(tapResult);
+	check(
+		'tap words pick updates that word and leaves the rest original',
+		tapRender.includes('to assist other DACA recipients') &&
+			tapRender.includes('recipients use their own'),
+		tapRender,
+	);
+}
 
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exitCode = 1;

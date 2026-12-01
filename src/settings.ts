@@ -8,9 +8,11 @@ import type RewordPlugin from './main';
 import { BANK, PARAPHRASES } from './data';
 import type { PanelPlacement } from './core/types';
 
-const PLACEMENT_DESC =
-	'Where the panel opens. You can also switch it from the toggle at the top of the panel.';
-const CONTENT_DESC = `Paraphrase library: ${PARAPHRASES.length} phrases. Word bank: ${BANK.length} headwords. Everything runs on this device; nothing is sent anywhere.`;
+const PLACEMENT_DESC = 'Where the panel opens.';
+const HEADWORD_COUNT = new Set(
+	BANK.map((entry) => entry.headword.toLowerCase()),
+).size;
+const CONTENT_DESC = `Paraphrase library: ${PARAPHRASES.length} phrases. Word bank: ${HEADWORD_COUNT} headwords. Everything runs on this device; nothing is sent anywhere.`;
 
 export class RewordSettingTab extends PluginSettingTab {
 	plugin: RewordPlugin;
