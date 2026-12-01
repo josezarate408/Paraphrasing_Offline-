@@ -31,20 +31,37 @@ jobs:
               run: |
                   [ -f styles.css ] && echo "exists=true" >> "$GITHUB_OUTPUT" || echo "exists=false" >> "$GITHUB_OUTPUT"
 
+            - name: Package manual installation ZIP
+              id: package
+              run: |
+                  version=$(node -p 'require("./manifest.json").version')
+                  archive="Reword-${version}-Obsidian.zip"
+                  staging=$(mktemp -d)
+                  mkdir "$staging/reword"
+                  cp main.js manifest.json "$staging/reword/"
+                  if [ -f styles.css ]; then
+                    cp styles.css "$staging/reword/"
+                  fi
+                  (cd "$staging" && zip -qr "$GITHUB_WORKSPACE/$archive" reword)
+                  echo "archive=$archive" >> "$GITHUB_OUTPUT"
+
             - name: Attest build provenance
               uses: actions/attest@v4
               with:
                   subject-path: |
                       main.js
                       ${{ steps.styles.outputs.exists == 'true' && 'styles.css' || '' }}
+                      ${{ steps.package.outputs.archive }}
 
             - name: Create release
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  INSTALL_ARCHIVE: ${{ steps.package.outputs.archive }}
               run: |
                   tag="${GITHUB_REF#refs/tags/}"
 
                   gh release create "$tag" \
                     --title="$tag" \
                     --draft \
+                    "$INSTALL_ARCHIVE" \
                     main.js manifest.json ${{ steps.styles.outputs.exists == 'true' && 'styles.css' || '' }}
