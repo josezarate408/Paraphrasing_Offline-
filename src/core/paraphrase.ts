@@ -111,6 +111,19 @@ function matchPattern(
 }
 
 /**
+ * Match one pattern against a whole text (a single sentence, in the
+ * whole-passage engine), or null. The pattern must consume the sentence,
+ * so a trailing placeholder cannot stop early and capture a fragment.
+ */
+export function findWholeMatch(
+	text: string,
+	pattern: string,
+): Omit<ParaphraseMatch, 'entry'> | null {
+	if (!normalizeText(text)) return null;
+	return matchPattern(text, pattern, true);
+}
+
+/**
  * Find the best paraphrase match for a selection, or null when the
  * selection is not in the library.
  */

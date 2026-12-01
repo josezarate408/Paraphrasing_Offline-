@@ -13,6 +13,15 @@ import {
 	findParaphraseMatch,
 } from '../core/paraphrase';
 import { lookupWord } from '../core/bank';
+import {
+	currentReplacement,
+	cycleSwap,
+	isPassageSelection,
+	paraphrasePassage,
+	renderPassage,
+	revertSwap,
+} from '../core/passage';
+import type { PassageResult } from '../core/passage';
 import { chunkText } from '../core/chunk';
 import { extractText, fileExtension, isSupportedFile } from '../core/extract';
 import { searchPassages } from '../core/search';
@@ -46,9 +55,16 @@ function matchCase(original: string, replacement: string): string {
 	return replacement;
 }
 
+interface PassageState {
+	result: PassageResult;
+	version: number;
+	target: CapturedTarget;
+}
+
 export class RewordView extends ItemView {
 	plugin: RewordPlugin;
 	private target: CapturedTarget | null = null;
+	private passage: PassageState | null = null;
 	private statusEl!: HTMLDivElement;
 	private paraphraseResultsEl!: HTMLDivElement;
 	private synonymResultsEl!: HTMLDivElement;
@@ -290,7 +306,12 @@ export class RewordView extends ItemView {
 	private runParaphrase(): void {
 		const target = this.target;
 		this.paraphraseResultsEl.empty();
+		this.passage = null;
 		if (!target) return;
+		if (isPassageSelection(target.text)) {
+			this.runPassageParaphrase(1);
+			return;
+		}
 		const match = findParaphraseMatch(target.text, PARAPHRASES);
 		if (!match) {
 			this.paraphraseResultsEl.createDiv({
@@ -354,6 +375,132 @@ export class RewordView extends ItemView {
 		editor.focus();
 		this.paraphraseResultsEl.empty();
 		this.setStatus('Reworded. The new wording is selected.');
+	}
+
+	// ---- whole-passage paraphrase ----------------------------------------------
+
+	private runPassageParaphrase(version: number): void {
+		const target = this.target;
+		if (!target) return;
+		const result = paraphrasePassage(
+			target.text,
+			PARAPHRASES,
+			BANK,
+			version,
+		);
+		this.passage = { result, version, target };
+		this.renderPassagePreview();
+	}
+
+	private renderPassagePreview(): void {
+		const state = this.passage;
+		this.paraphraseResultsEl.empty();
+		if (!state) return;
+		const { result } = state;
+		if (result.swapCount === 0) {
+			this.paraphraseResultsEl.createDiv({
+				cls: 'reword-note',
+				text: 'Nothing in that passage has a library or word bank swap yet.',
+			});
+			return;
+		}
+		this.paraphraseResultsEl.createDiv({
+			cls: 'reword-match-line',
+			text: `Paraphrase preview, version ${state.version}`,
+		});
+		this.paraphraseResultsEl.createDiv({
+			cls: 'reword-note',
+			text: 'Click a green word to cycle its alternatives. Keep clicking to restore the original word, or right-click a word to restore it at once.',
+		});
+		const preview = this.paraphraseResultsEl.createDiv({
+			cls: 'reword-passage-preview',
+		});
+		for (const segment of result.segments) {
+			if (segment.type === 'text') {
+				preview.createSpan({ text: segment.text });
+				continue;
+			}
+			const swap = segment.swap;
+			const group = result.groups.get(swap.groupKey);
+			const reverted = !group || group.choice < 0;
+			if (reverted) {
+				const original = preview.createSpan({
+					text: swap.original,
+					cls: 'reword-reverted',
+					attr: { title: 'Original wording. Click to swap it again.' },
+				});
+				original.addEventListener('click', () => {
+					cycleSwap(result, swap.id);
+					this.renderPassagePreview();
+				});
+				continue;
+			}
+			const wrap = preview.createSpan({ cls: 'reword-swap' });
+			wrap.createSpan({ text: swap.original, cls: 'reword-original' });
+			wrap.createSpan({ text: ' ' });
+			const replacement = wrap.createSpan({
+				text: currentReplacement(result, swap),
+				cls: 'reword-replacement',
+				attr: { title: 'Click for the next alternative.' },
+			});
+			replacement.addEventListener('click', () => {
+				cycleSwap(result, swap.id);
+				this.renderPassagePreview();
+			});
+			replacement.addEventListener('contextmenu', (evt) => {
+				evt.preventDefault();
+				revertSwap(result, swap.id);
+				this.renderPassagePreview();
+			});
+		}
+		const actions = this.paraphraseResultsEl.createDiv({
+			cls: 'reword-passage-actions',
+		});
+		const another = actions.createEl('button', {
+			text: 'Another version',
+			cls: 'reword-small-button',
+		});
+		another.addEventListener('click', () => {
+			this.target = state.target;
+			this.runPassageParaphrase(state.version + 1);
+		});
+		const apply = actions.createEl('button', {
+			text: 'Apply',
+			cls: 'reword-small-button mod-cta',
+		});
+		apply.addEventListener('click', () => this.applyPassage());
+		const discard = actions.createEl('button', {
+			text: 'Discard',
+			cls: 'reword-small-button',
+		});
+		discard.addEventListener('click', () => {
+			this.passage = null;
+			this.paraphraseResultsEl.empty();
+			this.setStatus('Paraphrase preview discarded.');
+		});
+	}
+
+	private applyPassage(): void {
+		const state = this.passage;
+		if (!state) return;
+		const { editor } = state.target;
+		const finalText = renderPassage(state.result);
+		editor.replaceRange(finalText, state.target.from, state.target.to);
+		const startOffset = editor.posToOffset(state.target.from);
+		editor.setSelection(
+			state.target.from,
+			editor.offsetToPos(startOffset + finalText.length),
+		);
+		this.target = {
+			editor,
+			from: editor.getCursor('from'),
+			to: editor.getCursor('to'),
+			text: finalText,
+		};
+		this.passage = null;
+		this.paraphraseResultsEl.empty();
+		editor.focus();
+		this.setStatus('Paraphrase applied.');
 	}
 
 	// ---- synonyms ------------------------------------------------------------

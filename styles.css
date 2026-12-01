@@ -118,3 +118,38 @@
 .reword-hidden-input {
 	display: none;
 }
+
+.reword-passage-preview {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 8px;
+	margin: 6px 0;
+	line-height: 1.55;
+	white-space: pre-wrap;
+}
+
+.reword-original {
+	color: var(--text-error);
+	text-decoration: line-through;
+}
+
+.reword-replacement {
+	color: var(--text-success);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.reword-replacement:hover {
+	text-decoration: underline;
+}
+
+.reword-reverted {
+	cursor: pointer;
+	border-bottom: 1px dotted var(--text-muted);
+}
+
+.reword-passage-actions {
+	display: flex;
+	gap: 6px;
+	margin-top: 6px;
+}

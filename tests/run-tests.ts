@@ -19,6 +19,14 @@ import {
 import { PARAPHRASES } from '../src/data';
 import { BANK } from '../src/data';
 import type { ParaphraseEntry } from '../src/core/types';
+import {
+	cycleSwap,
+	isPassageSelection,
+	paraphrasePassage,
+	renderPassage,
+	revertSwap,
+} from '../src/core/passage';
+import type { PassageSwap } from '../src/core/passage';
 
 let passed = 0;
 let failed = 0;
@@ -333,6 +341,253 @@ try {
 	threw = true;
 }
 check('extract pdf throws honestly', threw);
+
+// ---- whole-passage paraphrase -------------------------------------------------
+
+function passageSwaps(text: string, version = 1): PassageSwap[] {
+	const result = paraphrasePassage(text, PARAPHRASES, BANK, version);
+	return result.segments.flatMap((segment) =>
+		segment.type === 'swap' ? [segment.swap] : [],
+	);
+}
+
+const passageText =
+	'The research team used interviews to examine how teachers help students in the classroom. Teachers value the approach because it is important for their daily practice.';
+const passageResult = paraphrasePassage(passageText, PARAPHRASES, BANK, 1);
+const passageRender = renderPassage(passageResult);
+check('passage produces swaps', passageSwaps(passageText).length >= 6);
+check(
+	'passage word swap lands: used becomes applied',
+	passageRender.includes('applied'),
+	passageRender,
+);
+check(
+	'passage word swap lands: examine becomes study',
+	passageRender.includes('to study how'),
+	passageRender,
+);
+check(
+	'passage word swap lands: help becomes support',
+	passageRender.includes('teachers support students'),
+	passageRender,
+);
+check(
+	'passage word swap lands: important becomes central',
+	passageRender.includes('is central'),
+	passageRender,
+);
+check(
+	'passage word swap lands: because becomes since',
+	passageRender.includes('since it is central'),
+	passageRender,
+);
+check(
+	'passage uncovered words survive: teachers',
+	passageRender.includes('teachers'),
+	passageRender,
+);
+check(
+	'passage uncovered words survive: students',
+	passageRender.includes('students'),
+	passageRender,
+);
+check(
+	'passage render keeps the rest of the passage intact',
+	passageRender.includes('in the classroom.') &&
+		passageRender.includes('for their daily practice.'),
+	passageRender,
+);
+
+// Phrase swap wins over a word swap inside the same span.
+const phraseText =
+	'The groups differed at the start. As a result, the second group improved.';
+const phraseResult = paraphrasePassage(phraseText, PARAPHRASES, BANK, 1);
+const phraseRender = renderPassage(phraseResult);
+const phraseSwaps = phraseResult.segments.flatMap((segment) =>
+	segment.type === 'swap' ? [segment.swap] : [],
+);
+check(
+	'passage phrase swap lands: as a result becomes in consequence',
+	phraseRender.includes('In consequence,'),
+	phraseRender,
+);
+check(
+	'passage phrase span is a single swap',
+	phraseSwaps.some((swap) => swap.original === 'As a result'),
+);
+check(
+	'passage word inside a phrase span is not swapped separately',
+	!phraseSwaps.some((swap) => swap.original === 'result'),
+);
+
+// A library sentence pattern swaps as a phrase inside a longer passage.
+const libraryText =
+	'Most researchers agree that the treatment works. The treatment helps patients in the trial.';
+const libraryResult = paraphrasePassage(libraryText, PARAPHRASES, BANK, 1);
+const librarySwaps = libraryResult.segments.flatMap((segment) =>
+	segment.type === 'swap' ? [segment.swap] : [],
+);
+check(
+	'passage library pattern swaps as one phrase',
+	librarySwaps.some((swap) => swap.groupKey.startsWith('phrase:')),
+	JSON.stringify(librarySwaps.map((s) => s.groupKey)),
+);
+check(
+	'passage library render differs from the original sentence',
+	renderPassage(libraryResult) !== libraryText,
+	renderPassage(libraryResult),
+);
+
+// A library phrase swap covers the whole sentence, not a fragment.
+check(
+	'passage library swap original is the whole sentence',
+	librarySwaps.some(
+		(swap) =>
+			swap.original ===
+			'Most researchers agree that the treatment works.',
+	),
+	JSON.stringify(librarySwaps.map((s) => s.original)),
+);
+
+// Connective entries never swap as bare words: the ordinal "first" and
+// its kin are ordinary words too often to risk.
+const firstText =
+	'The first case study used family knowledge to help other recipients.';
+check(
+	'passage connective word is left alone',
+	!passageSwaps(firstText).some((swap) => swap.original === 'first'),
+);
+
+// Plural inflection never doubles an s: funds and means stay whole.
+const resourceSwaps = passageSwaps('The resources grew over time.').filter(
+	(swap) => swap.original === 'resources',
+);
+check(
+	'passage plural options keep s-final stems whole',
+	resourceSwaps.length === 1 &&
+		resourceSwaps[0]!.options.includes('funds') &&
+		resourceSwaps[0]!.options.includes('means') &&
+		!resourceSwaps[0]!.options.some((option) => option.includes('ses')),
+	JSON.stringify(resourceSwaps[0]?.options),
+);
+
+// Capitalization is preserved on a swapped word.
+const capText = 'Used well, the method helps teachers.';
+const capRender = renderPassage(
+	paraphrasePassage(capText, PARAPHRASES, BANK, 1),
+);
+check(
+	'passage capitalization kept on swap',
+	capRender.startsWith('Applied well,'),
+	capRender,
+);
+
+// Version 2 picks different alternatives where they exist.
+const versionText = 'The team used the method in two schools.';
+const version1 = renderPassage(
+	paraphrasePassage(versionText, PARAPHRASES, BANK, 1),
+);
+const version2 = renderPassage(
+	paraphrasePassage(versionText, PARAPHRASES, BANK, 2),
+);
+check('passage version 1 uses first alternatives', version1.includes('applied'), version1);
+check('passage version 2 uses next alternatives', version2.includes('employed'), version2);
+check('passage versions differ', version1 !== version2, `${version1} vs ${version2}`);
+
+// The same source word takes the same replacement within one version.
+const consistencyText = 'Teachers use records when they use them in class.';
+const consistencyRender = renderPassage(
+	paraphrasePassage(consistencyText, PARAPHRASES, BANK, 1),
+);
+eq(
+	'passage same word same replacement',
+	(consistencyRender.match(/\bapply\b/g) ?? []).length,
+	2,
+);
+check(
+	'passage same word not split across alternatives',
+	!consistencyRender.includes('employ'),
+	consistencyRender,
+);
+
+// Per-word cycle walks the alternatives, then restores the original.
+const cycleResult = paraphrasePassage(versionText, PARAPHRASES, BANK, 1);
+const usedSwap = cycleResult.segments.flatMap((segment) =>
+	segment.type === 'swap' ? [segment.swap] : [],
+).find((swap) => swap.original === 'used');
+check('passage cycle target swap exists', usedSwap !== undefined);
+if (usedSwap) {
+	cycleSwap(cycleResult, usedSwap.id);
+	check(
+		'passage cycle moves to the next alternative',
+		renderPassage(cycleResult).includes('employed'),
+		renderPassage(cycleResult),
+	);
+	cycleSwap(cycleResult, usedSwap.id);
+	check(
+		'passage cycle past the last alternative restores the original',
+		renderPassage(cycleResult).includes('used the method') ||
+			renderPassage(cycleResult).includes('used the approach'),
+		renderPassage(cycleResult),
+	);
+}
+
+// Revert restores one word without touching the others.
+const revertResult = paraphrasePassage(versionText, PARAPHRASES, BANK, 1);
+const methodSwap = revertResult.segments.flatMap((segment) =>
+	segment.type === 'swap' ? [segment.swap] : [],
+).find((swap) => swap.original === 'method');
+check('passage revert target swap exists', methodSwap !== undefined);
+if (methodSwap) {
+	revertSwap(revertResult, methodSwap.id);
+	const reverted = renderPassage(revertResult);
+	check(
+		'passage revert restores the original word only',
+		reverted.includes('used the method') === false &&
+			reverted.includes('applied the method'),
+		reverted,
+	);
+}
+
+// Applying replaces exactly the selected span and nothing around it.
+const noteText = `Intro line.\n\n${versionText}\n\nClosing line.`;
+const noteStart = noteText.indexOf(versionText);
+const applied = replaceSpan(
+	noteText,
+	noteStart,
+	noteStart + versionText.length,
+	renderPassage(paraphrasePassage(versionText, PARAPHRASES, BANK, 1)),
+);
+check(
+	'passage apply replaces exactly the selected span',
+	applied.startsWith('Intro line.\n\n') &&
+		applied.endsWith('\n\nClosing line.') &&
+		applied.includes('applied the approach'),
+	applied,
+);
+
+// Deterministic: the same input and version give the same output twice.
+eq(
+	'passage engine is deterministic',
+	renderPassage(paraphrasePassage(passageText, PARAPHRASES, BANK, 1)),
+	passageRender,
+);
+
+// Selection routing: short selections stay with the library flow.
+eq(
+	'routing short library sentence stays short',
+	isPassageSelection('Smith says that the effect is true.'),
+	false,
+);
+eq('routing fragment stays short', isPassageSelection('the effect is true'), false);
+eq(
+	'routing a full sentence is a passage',
+	isPassageSelection(
+		'This study examined how recipients use their own personal experiences and strengths to navigate systems.',
+	),
+	true,
+);
+eq('routing the DACA paragraph is a passage', isPassageSelection(passageText), true);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exitCode = 1;
