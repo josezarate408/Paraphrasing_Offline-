@@ -55,7 +55,7 @@ export interface RewordData {
 }
 
 export const DEFAULT_DATA: RewordData = {
-	placement: 'bottom',
+	placement: 'right',
 	libraries: [],
 	activeLibraryId: null,
 };

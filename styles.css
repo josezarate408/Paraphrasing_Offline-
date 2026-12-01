@@ -8,10 +8,25 @@
 .reword-header {
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	margin-bottom: 6px;
 	padding: 8px 10px;
 	border-radius: 6px;
 	background: #26262a;
+}
+
+.reword-toggle-button {
+	font-size: var(--font-ui-small);
+	padding: 2px 8px;
+	color: #f5f5f5;
+	background: transparent;
+	border: 1px solid #55555c;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.reword-toggle-button:hover {
+	background: #3a3a40;
 }
 
 .reword-title {

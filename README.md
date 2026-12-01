@@ -4,7 +4,7 @@ An Obsidian panel for rewording academic writing without leaving your note. Ever
 
 ## The panel
 
-The panel is titled **Academic Writing** and opens in a bottom split. It carries three tools and nothing else.
+The panel is titled **Academic Writing** and opens in the right sidebar. It carries three tools and nothing else.
 
 **Paraphrase.** Select text in your note and press **Use selection** to load it into the working box, then **Paraphrase**. A short selection is matched against the bundled library (204 academic phrases, each with at least three rewordings); pick a rewording and it replaces just the matched phrase, keeping your own names, terms, and findings in place. Select a full sentence or more, or any longer selection the library does not cover, and the whole passage is reworked at once: library phrases and word bank swaps throughout, shown in the box as an inline preview with each original struck through and its replacement in green. Tap a swapped word and a dropdown lists its alternatives, plus the original word; picking one updates that word everywhere it appears in the passage. **Another version** regenerates the passage with different choices, and **Apply** writes the result back over the selection. Before anything is written, the panel checks the note still holds the captured text; if it changed, nothing is written and the panel says so. Words the bank does not cover stay exactly as written.
 
@@ -16,7 +16,7 @@ The panel is titled **Academic Writing** and opens in a bottom split. It carries
 
 ## Placement
 
-The panel opens in a bottom split by default. **Settings → Reword → Panel placement** moves it to the right sidebar instead. The choice is remembered across restarts.
+The panel opens in the right sidebar by default. Use the toggle at the top of the panel, or **Settings → Reword → Panel placement**, to move it to a bottom split instead. The choice is remembered across restarts.
 
 ## Commands
 

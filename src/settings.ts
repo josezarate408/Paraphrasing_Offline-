@@ -8,7 +8,8 @@ import type RewordPlugin from './main';
 import { BANK, PARAPHRASES } from './data';
 import type { PanelPlacement } from './core/types';
 
-const PLACEMENT_DESC = 'Where the panel opens.';
+const PLACEMENT_DESC =
+	'Where the panel opens. You can also switch it from the toggle at the top of the panel.';
 const HEADWORD_COUNT = new Set(
 	BANK.map((entry) => entry.headword.toLowerCase()),
 ).size;
