@@ -1,5 +1,5 @@
 {
-	"version": 3,
+	"version": 4,
 	"entries": [
 		{
 			"headword": "a lot of",
@@ -9,7 +9,10 @@
 				"many",
 				"much",
 				"a large share of",
-				"considerable"
+				"considerable",
+				"numerous",
+				"a great deal of",
+				"plenty of"
 			],
 			"note": "many for countable, much for uncountable; considerable needs a noun after it."
 		},
@@ -21,7 +24,10 @@
 				"deal with",
 				"take up",
 				"tackle",
-				"turn to"
+				"turn to",
+				"attend to",
+				"consider",
+				"discuss"
 			],
 			"note": "tackle implies difficulty; turn to suits a new topic."
 		},
@@ -33,7 +39,10 @@
 				"shape",
 				"influence",
 				"bear on",
-				"alter"
+				"alter",
+				"impact",
+				"sway",
+				"have an effect on"
 			],
 			"note": "bear on is formal; alter means change, which is stronger."
 		},
@@ -62,7 +71,10 @@
 				"use",
 				"employ",
 				"put to work",
-				"draw on"
+				"draw on",
+				"utilize",
+				"make use of",
+				"implement"
 			],
 			"note": "employ and draw on suit methods and theories; use is the plain swap."
 		},
@@ -88,7 +100,10 @@
 				"evaluate",
 				"gauge",
 				"measure",
-				"review"
+				"review",
+				"appraise",
+				"judge",
+				"estimate"
 			],
 			"note": "gauge suits size or extent; measure suits numbers."
 		},
@@ -114,7 +129,10 @@
 				"since",
 				"as",
 				"given that",
-				"on the grounds that"
+				"on the grounds that",
+				"owing to the fact that",
+				"in light of the fact that",
+				"for the reason that"
 			],
 			"note": "sentence-initial Since and As can be misread as time; Because is clearest at the start."
 		},
@@ -126,7 +144,10 @@
 				"however",
 				"yet",
 				"although",
-				"even so"
+				"even so",
+				"nevertheless",
+				"nonetheless",
+				"while"
 			],
 			"note": "however mid-sentence needs commas around it; yet is short and strong."
 		},
@@ -200,7 +221,10 @@
 				"examine",
 				"take into account",
 				"reflect on",
-				"regard"
+				"regard",
+				"contemplate",
+				"deliberate on",
+				"bear in mind"
 			],
 			"note": "take into account needs an object that affects a judgement."
 		},
@@ -213,7 +237,9 @@
 				"distinguish",
 				"separate",
 				"compare",
-				"differentiate"
+				"differentiate",
+				"juxtapose",
+				"set side by side"
 			],
 			"note": "distinguish takes two objects: distinguish A from B."
 		},
@@ -242,7 +268,10 @@
 				"fall",
 				"drop",
 				"decline",
-				"shrink"
+				"shrink",
+				"diminish",
+				"reduce",
+				"contract"
 			],
 			"note": "decline is gradual; drop can be sudden."
 		},
@@ -313,7 +342,10 @@
 				"across",
 				"over the course of",
 				"throughout",
-				"in"
+				"in",
+				"amid",
+				"within",
+				"in the course of"
 			],
 			"note": "throughout stresses the whole span; in is often enough."
 		},
@@ -326,7 +358,10 @@
 				"underline",
 				"draw attention to",
 				"highlight",
-				"accentuate"
+				"accentuate",
+				"underscore",
+				"foreground",
+				"give prominence to"
 			],
 			"note": "US spelling: emphasize. underline is metaphorical in prose."
 		},
@@ -354,7 +389,10 @@
 				"assess",
 				"appraise",
 				"weigh up",
-				"review"
+				"review",
+				"critique",
+				"gauge",
+				"examine"
 			],
 			"note": "assess is the neutral swap; judge is blunter."
 		},
@@ -425,7 +463,10 @@
 				"support",
 				"aid",
 				"make it easier to",
-				"contribute to"
+				"contribute to",
+				"assist",
+				"facilitate",
+				"enable"
 			],
 			"note": "in academic prose, name the mechanism instead where possible."
 		},
@@ -483,7 +524,10 @@
 				"significant",
 				"key",
 				"major",
-				"notable"
+				"notable",
+				"crucial",
+				"consequential",
+				"weighty"
 			],
 			"note": "significant has a statistical meaning in results sections; key is the safe swap."
 		},
@@ -495,7 +539,10 @@
 				"strengthen",
 				"sharpen",
 				"raise",
-				"refine"
+				"refine",
+				"enhance",
+				"better",
+				"ameliorate"
 			],
 			"note": "refine suits methods and arguments; raise suits levels and standards."
 		},
@@ -507,7 +554,10 @@
 				"rise",
 				"grow",
 				"climb",
-				"expand"
+				"expand",
+				"mount",
+				"accumulate",
+				"escalate"
 			],
 			"note": "as a noun: rise, growth. climb implies steady upward movement."
 		},
@@ -548,7 +598,10 @@
 				"probe",
 				"look into",
 				"study",
-				"explore"
+				"explore",
+				"inquire into",
+				"scrutinize",
+				"delve into"
 			],
 			"note": "probe is searching and slightly sceptical."
 		},
@@ -575,7 +628,10 @@
 				"routinely",
 				"as a matter of course",
 				"on a regular basis",
-				"often"
+				"often",
+				"frequently",
+				"periodically",
+				"at regular intervals"
 			],
 			"note": "routinely is the one-word swap."
 		},
@@ -601,7 +657,10 @@
 				"indicate",
 				"demonstrate",
 				"reveal",
-				"point to"
+				"point to",
+				"illustrate",
+				"display",
+				"make clear"
 			],
 			"note": "demonstrate is stronger than indicate; pick by how firm the evidence is."
 		},
@@ -613,7 +672,10 @@
 				"indicate",
 				"propose",
 				"imply",
-				"raise the possibility that"
+				"raise the possibility that",
+				"point to",
+				"hint at",
+				"recommend"
 			],
 			"note": "for findings use indicate; for a writer's own claim use propose."
 		},
@@ -625,7 +687,10 @@
 				"back",
 				"bear out",
 				"lend weight to",
-				"confirm"
+				"confirm",
+				"corroborate",
+				"underpin",
+				"endorse"
 			],
 			"note": "bear out suits evidence confirming a claim."
 		},
@@ -637,7 +702,10 @@
 				"apply",
 				"employ",
 				"make use of",
-				"rely on"
+				"rely on",
+				"utilize",
+				"draw on",
+				"adopt"
 			],
 			"note": "rely on only when the thing used is a support, not a tool."
 		},
@@ -1237,7 +1305,8 @@
 				"credit",
 				"assign",
 				"trace",
-				"put down to"
+				"put down to",
+				"impute"
 			],
 			"note": "attribute a result to a cause; ascribe is the closest swap."
 		},
@@ -1250,7 +1319,9 @@
 				"quote",
 				"mention",
 				"invoke",
-				"draw on"
+				"draw on",
+				"name",
+				"adduce"
 			]
 		},
 		{
@@ -1262,7 +1333,9 @@
 				"spell out",
 				"make clear",
 				"elucidate",
-				"shed light on"
+				"shed light on",
+				"illuminate",
+				"clear up"
 			]
 		},
 		{
@@ -1274,7 +1347,9 @@
 				"corroborate",
 				"validate",
 				"bear out",
-				"substantiate"
+				"substantiate",
+				"affirm",
+				"attest to"
 			]
 		},
 		{
@@ -1285,7 +1360,9 @@
 				"comprise",
 				"be made up of",
 				"be composed of",
-				"amount to"
+				"amount to",
+				"be constituted by",
+				"be formed of"
 			],
 			"note": "consist of takes no passive; comprise can replace the whole phrase: the group comprises ten members."
 		},
@@ -1298,7 +1375,9 @@
 				"form",
 				"represent",
 				"amount to",
-				"comprise"
+				"comprise",
+				"compose",
+				"embody"
 			]
 		},
 		{
@@ -1310,7 +1389,9 @@
 				"assert",
 				"maintain",
 				"claim",
-				"hold that"
+				"hold that",
+				"posit",
+				"submit"
 			]
 		},
 		{
@@ -1322,7 +1403,9 @@
 				"express",
 				"get across",
 				"transmit",
-				"impart"
+				"impart",
+				"carry",
+				"signal"
 			]
 		},
 		{
@@ -1334,7 +1417,9 @@
 				"be associated",
 				"be linked",
 				"match",
-				"relate"
+				"relate",
+				"vary with",
+				"track"
 			]
 		},
 		{
@@ -1358,7 +1443,9 @@
 				"assess",
 				"appraise",
 				"examine critically",
-				"review"
+				"review",
+				"analyze",
+				"interrogate"
 			]
 		},
 		{
@@ -1395,7 +1482,9 @@
 				"illustrate",
 				"prove",
 				"display",
-				"establish"
+				"establish",
+				"exhibit",
+				"attest"
 			]
 		},
 		{
@@ -1419,7 +1508,9 @@
 				"draw",
 				"gain",
 				"deduce",
-				"originate"
+				"originate",
+				"extract",
+				"stem from"
 			]
 		},
 		{
@@ -1504,7 +1595,9 @@
 				"tell apart",
 				"discriminate",
 				"characterize",
-				"set apart"
+				"set apart",
+				"single out",
+				"demarcate"
 			],
 			"note": "discriminate also means treat unfairly; in methods text distinguish is safer."
 		},
@@ -1517,7 +1610,9 @@
 				"report",
 				"chronicle",
 				"detail",
-				"log"
+				"log",
+				"catalog",
+				"trace"
 			]
 		},
 		{
@@ -1529,7 +1624,9 @@
 				"develop",
 				"detail",
 				"amplify",
-				"expound"
+				"expound",
+				"flesh out",
+				"build on"
 			],
 			"note": "elaborate on is the verb phrase; as an adjective it means detailed."
 		},
@@ -1554,7 +1651,9 @@
 				"highlight",
 				"underline",
 				"accentuate",
-				"draw attention to"
+				"draw attention to",
+				"underscore",
+				"foreground"
 			]
 		},
 		{
@@ -1566,7 +1665,9 @@
 				"utilize",
 				"apply",
 				"deploy",
-				"adopt"
+				"adopt",
+				"draw on",
+				"make use of"
 			],
 			"note": "employ here means use a method; it also means hire."
 		},
@@ -1615,7 +1716,9 @@
 				"strengthen",
 				"augment",
 				"boost",
-				"enrich"
+				"enrich",
+				"heighten",
+				"deepen"
 			]
 		},
 		{
@@ -1627,7 +1730,9 @@
 				"guarantee",
 				"secure",
 				"see to it",
-				"confirm"
+				"confirm",
+				"safeguard",
+				"make certain"
 			],
 			"note": "ensure takes an outcome; insure is for insurance, assure is for people."
 		},
@@ -1652,7 +1757,9 @@
 				"assess",
 				"gauge",
 				"calculate roughly",
-				"judge"
+				"judge",
+				"reckon",
+				"put at"
 			]
 		},
 		{
@@ -1677,7 +1784,9 @@
 				"go beyond",
 				"outstrip",
 				"overstep",
-				"top"
+				"top",
+				"outweigh",
+				"transcend"
 			]
 		},
 		{
@@ -1689,7 +1798,9 @@
 				"leave out",
 				"rule out",
 				"bar",
-				"debar"
+				"debar",
+				"screen out",
+				"set aside"
 			]
 		},
 		{
@@ -1701,7 +1812,9 @@
 				"display",
 				"demonstrate",
 				"present",
-				"manifest"
+				"manifest",
+				"reveal",
+				"feature"
 			]
 		},
 		{
@@ -1797,7 +1910,9 @@
 				"develop",
 				"frame",
 				"set out",
-				"draw up"
+				"draw up",
+				"craft",
+				"articulate"
 			]
 		},
 		{
@@ -1809,7 +1924,9 @@
 				"create",
 				"yield",
 				"give rise to",
-				"bring about"
+				"bring about",
+				"spark",
+				"prompt"
 			]
 		},
 		{
@@ -1821,7 +1938,9 @@
 				"postulate",
 				"speculate",
 				"predict",
-				"theorize"
+				"theorize",
+				"conjecture",
+				"posit"
 			],
 			"note": "hypothesize states a testable expectation; speculate is looser."
 		},
@@ -1834,7 +1953,9 @@
 				"indicate",
 				"hint",
 				"signify",
-				"entail"
+				"entail",
+				"presuppose",
+				"point to"
 			],
 			"note": "imply is what a writer does; infer is what a reader does. Do not swap them."
 		},
@@ -1859,7 +1980,9 @@
 				"integrate",
 				"build in",
 				"absorb",
-				"combine"
+				"combine",
+				"embody",
+				"subsume"
 			]
 		},
 		{
@@ -1871,7 +1994,8 @@
 				"conclude",
 				"gather",
 				"derive",
-				"surmise"
+				"surmise",
+				"extrapolate"
 			],
 			"note": "infer is what a reader does from evidence; imply is what a writer suggests."
 		},
@@ -1933,7 +2057,9 @@
 				"check",
 				"scrutinize",
 				"survey",
-				"look over"
+				"look over",
+				"audit",
+				"review"
 			]
 		},
 		{
@@ -1945,7 +2071,9 @@
 				"incorporate",
 				"merge",
 				"unify",
-				"blend"
+				"blend",
+				"synthesize",
+				"embed"
 			]
 		},
 		{
@@ -1969,7 +2097,9 @@
 				"understand",
 				"explain",
 				"construe",
-				"make sense of"
+				"make sense of",
+				"decode",
+				"render"
 			]
 		},
 		{
@@ -2017,7 +2147,8 @@
 				"support",
 				"warrant",
 				"vindicate",
-				"account for"
+				"account for",
+				"legitimate"
 			]
 		},
 		{
@@ -2053,7 +2184,9 @@
 				"uphold",
 				"sustain",
 				"preserve",
-				"keep up"
+				"keep up",
+				"retain",
+				"continue"
 			],
 			"note": "maintain argues a position in academic prose; it also means keep in repair."
 		},
@@ -2334,7 +2467,8 @@
 				"foretell",
 				"anticipate",
 				"project",
-				"expect"
+				"expect",
+				"foresee"
 			]
 		},
 		{
@@ -2479,7 +2613,8 @@
 				"put forward",
 				"advance",
 				"recommend",
-				"offer"
+				"offer",
+				"moot"
 			]
 		},
 		{
@@ -2491,7 +2626,9 @@
 				"show",
 				"establish",
 				"verify",
-				"confirm"
+				"confirm",
+				"substantiate",
+				"bear out"
 			]
 		},
 		{
@@ -2613,7 +2750,9 @@
 				"advise",
 				"propose",
 				"endorse",
-				"urge"
+				"urge",
+				"advocate",
+				"prescribe"
 			]
 		},
 		{
@@ -2710,7 +2849,9 @@
 				"support",
 				"bolster",
 				"underpin",
-				"confirm"
+				"confirm",
+				"cement",
+				"consolidate"
 			]
 		},
 		{
@@ -2722,7 +2863,9 @@
 				"dismiss",
 				"turn down",
 				"rule out",
-				"repudiate"
+				"repudiate",
+				"discard",
+				"overrule"
 			]
 		},
 		{
@@ -3013,7 +3156,9 @@
 				"detail",
 				"set out",
 				"stipulate",
-				"pin down"
+				"pin down",
+				"delineate",
+				"designate"
 			]
 		},
 		{
@@ -3025,7 +3170,9 @@
 				"declare",
 				"express",
 				"assert",
-				"set out"
+				"set out",
+				"articulate",
+				"note"
 			]
 		},
 		{
@@ -3037,7 +3184,9 @@
 				"bolster",
 				"fortify",
 				"harden",
-				"consolidate"
+				"consolidate",
+				"shore up",
+				"deepen"
 			]
 		},
 		{
@@ -3123,7 +3272,10 @@
 				"examine",
 				"poll",
 				"assess",
-				"inspect"
+				"inspect",
+				"question",
+				"canvass",
+				"take stock of"
 			]
 		},
 		{
@@ -3268,7 +3420,9 @@
 				"verify",
 				"substantiate",
 				"endorse",
-				"check"
+				"check",
+				"corroborate",
+				"authenticate"
 			]
 		},
 		{
@@ -3292,7 +3446,9 @@
 				"check",
 				"validate",
 				"authenticate",
-				"corroborate"
+				"corroborate",
+				"substantiate",
+				"cross-check"
 			]
 		},
 		{
@@ -3353,7 +3509,9 @@
 				"strategy",
 				"technique",
 				"way",
-				"tackle"
+				"tackle",
+				"procedure",
+				"framework"
 			],
 			"note": "approach as a noun is the method sense; the verb sense swaps differently."
 		},
@@ -3366,7 +3524,9 @@
 				"facet",
 				"dimension",
 				"element",
-				"side"
+				"side",
+				"angle",
+				"respect"
 			]
 		},
 		{
@@ -3378,7 +3538,9 @@
 				"premise",
 				"supposition",
 				"belief",
-				"given"
+				"given",
+				"postulate",
+				"presupposition"
 			]
 		},
 		{
@@ -3390,7 +3552,8 @@
 				"power",
 				"control",
 				"permission",
-				"source"
+				"source",
+				"scholar"
 			],
 			"note": "authority is both the expert and the power; check which sense before swapping."
 		},
@@ -3403,7 +3566,9 @@
 				"gain",
 				"value",
 				"upside",
-				"merit"
+				"merit",
+				"asset",
+				"boon"
 			]
 		},
 		{
@@ -3415,7 +3580,9 @@
 				"type",
 				"group",
 				"classification",
-				"set"
+				"set",
+				"division",
+				"bracket"
 			]
 		},
 		{
@@ -3439,7 +3606,9 @@
 				"condition",
 				"context",
 				"state of affairs",
-				"setting"
+				"setting",
+				"scenario",
+				"contingency"
 			]
 		},
 		{
@@ -3463,7 +3632,9 @@
 				"element",
 				"constituent",
 				"ingredient",
-				"piece"
+				"piece",
+				"unit",
+				"module"
 			]
 		},
 		{
@@ -3475,7 +3646,8 @@
 				"notion",
 				"principle",
 				"abstraction",
-				"construct"
+				"construct",
+				"model"
 			]
 		},
 		{
@@ -3512,7 +3684,9 @@
 				"outcome",
 				"effect",
 				"aftermath",
-				"repercussion"
+				"repercussion",
+				"implication",
+				"sequel"
 			]
 		},
 		{
@@ -3560,7 +3734,9 @@
 				"background",
 				"framework",
 				"circumstances",
-				"situation"
+				"situation",
+				"backdrop",
+				"milieu"
 			]
 		},
 		{
@@ -3621,7 +3797,9 @@
 				"measures",
 				"benchmarks",
 				"requirements",
-				"tests"
+				"tests",
+				"yardsticks",
+				"conditions"
 			],
 			"note": "criteria is plural; the singular is criterion. Never write a criteria."
 		},
@@ -3634,7 +3812,9 @@
 				"civilization",
 				"customs",
 				"ethos",
-				"environment"
+				"environment",
+				"traditions",
+				"milieu"
 			]
 		},
 		{
@@ -3659,7 +3839,9 @@
 				"argument",
 				"dispute",
 				"controversy",
-				"deliberation"
+				"deliberation",
+				"exchange",
+				"discourse"
 			]
 		},
 		{
@@ -3695,7 +3877,9 @@
 				"explanation",
 				"specification",
 				"description",
-				"account"
+				"account",
+				"interpretation",
+				"characterization"
 			]
 		},
 		{
@@ -3925,7 +4109,10 @@
 				"appraisal",
 				"review",
 				"judgment",
-				"analysis"
+				"analysis",
+				"critique",
+				"rating",
+				"audit"
 			]
 		},
 		{
@@ -4168,7 +4355,10 @@
 				"prediction",
 				"theory",
 				"assumption",
-				"conjecture"
+				"conjecture",
+				"thesis",
+				"supposition",
+				"postulate"
 			],
 			"note": "a hypothesis is testable; a theory has survived testing. Do not swap them carelessly."
 		},
@@ -4326,7 +4516,10 @@
 				"deduction",
 				"interpretation",
 				"assumption",
-				"reading"
+				"reading",
+				"implication",
+				"derivation",
+				"generalization"
 			]
 		},
 		{
@@ -4447,7 +4640,10 @@
 				"device",
 				"measure",
 				"means",
-				"apparatus"
+				"apparatus",
+				"implement",
+				"mechanism",
+				"vehicle"
 			]
 		},
 		{
@@ -4521,7 +4717,10 @@
 				"explanation",
 				"understanding",
 				"rendering",
-				"account"
+				"account",
+				"construal",
+				"analysis",
+				"explication"
 			]
 		},
 		{
@@ -4533,7 +4732,9 @@
 				"involvement",
 				"treatment",
 				"mediation",
-				"step"
+				"step",
+				"program",
+				"initiative"
 			]
 		},
 		{
@@ -4545,7 +4746,9 @@
 				"conversation",
 				"questioning",
 				"discussion",
-				"session"
+				"session",
+				"consultation",
+				"exchange"
 			]
 		},
 		{
@@ -5008,7 +5211,10 @@
 				"noting",
 				"remark",
 				"monitoring",
-				"watching"
+				"watching",
+				"measurement",
+				"record",
+				"perception"
 			]
 		},
 		{
@@ -5044,7 +5250,10 @@
 				"consequence",
 				"effect",
 				"product",
-				"upshot"
+				"upshot",
+				"finding",
+				"end result",
+				"aftermath"
 			]
 		},
 		{
@@ -5092,7 +5301,10 @@
 				"framework",
 				"pattern",
 				"example",
-				"worldview"
+				"worldview",
+				"exemplar",
+				"archetype",
+				"prototype"
 			]
 		},
 		{
@@ -5129,7 +5341,9 @@
 				"subject",
 				"attendee",
 				"member",
-				"contributor"
+				"contributor",
+				"informant",
+				"enrollee"
 			]
 		},
 		{
@@ -5201,7 +5415,10 @@
 				"standpoint",
 				"outlook",
 				"angle",
-				"position"
+				"position",
+				"vantage point",
+				"frame of reference",
+				"lens"
 			]
 		},
 		{
@@ -5274,7 +5491,10 @@
 				"viewpoint",
 				"place",
 				"post",
-				"standing"
+				"standing",
+				"standpoint",
+				"situation",
+				"perspective"
 			]
 		},
 		{
@@ -5335,7 +5555,10 @@
 				"basis",
 				"proposition",
 				"grounds",
-				"starting point"
+				"starting point",
+				"presupposition",
+				"foundation",
+				"postulate"
 			]
 		},
 		{
@@ -5603,7 +5826,9 @@
 				"guideline",
 				"rules",
 				"etiquette",
-				"convention"
+				"convention",
+				"code of practice",
+				"method"
 			]
 		},
 		{
@@ -5760,7 +5985,8 @@
 				"source",
 				"mention",
 				"recommendation",
-				"benchmark"
+				"benchmark",
+				"cross-reference"
 			]
 		},
 		{
@@ -5892,7 +6118,10 @@
 				"consistency",
 				"trustworthiness",
 				"accuracy",
-				"stability"
+				"stability",
+				"reproducibility",
+				"precision",
+				"repeatability"
 			]
 		},
 		{
@@ -6680,7 +6909,9 @@
 				"synopsis",
 				"recap",
 				"outline",
-				"abstract"
+				"abstract",
+				"digest",
+				"précis"
 			]
 		},
 		{
@@ -6705,7 +6936,10 @@
 				"questionnaire",
 				"review",
 				"study",
-				"inspection"
+				"inspection",
+				"canvass",
+				"census",
+				"audit"
 			]
 		},
 		{
@@ -7093,7 +7327,8 @@
 				"legitimacy",
 				"accuracy",
 				"force",
-				"credibility"
+				"credibility",
+				"defensibility"
 			]
 		},
 		{
@@ -7117,7 +7352,10 @@
 				"element",
 				"quantity",
 				"parameter",
-				"unknown"
+				"unknown",
+				"measure",
+				"characteristic",
+				"predictor"
 			],
 			"note": "in statistics a variable is measured; in everyday prose it just means a factor."
 		},
@@ -7811,7 +8049,9 @@
 				"evidence-based",
 				"experimental",
 				"practical",
-				"measured"
+				"measured",
+				"data-driven",
+				"observation-based"
 			],
 			"note": "empirical evidence comes from observation, not theory."
 		},
@@ -8903,7 +9143,9 @@
 				"over time",
 				"repeated-measures",
 				"extended",
-				"follow-up"
+				"follow-up",
+				"long-running",
+				"time-series"
 			],
 			"note": "a longitudinal study follows the same subjects over time."
 		},
@@ -10550,7 +10792,9 @@
 				"interpretive",
 				"non-numerical",
 				"observational",
-				"subjective"
+				"subjective",
+				"textual",
+				"narrative"
 			],
 			"note": "qualitative deals in qualities; quantitative deals in quantities."
 		},
@@ -10563,7 +10807,9 @@
 				"measured",
 				"statistical",
 				"countable",
-				"metric"
+				"metric",
+				"numeric",
+				"data-based"
 			],
 			"note": "quantitative deals in numbers; qualitative deals in qualities."
 		},
@@ -15178,6 +15424,3717 @@
 				"consequently",
 				"so",
 				"in this way"
+			]
+		},
+		{
+			"headword": "admittedly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"to be sure",
+				"granted",
+				"it is true that",
+				"confessedly"
+			],
+			"note": "A concessive adverb: it gives a point to the other side before you answer it."
+		},
+		{
+			"headword": "arguably",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"it could be argued that",
+				"plausibly",
+				"possibly",
+				"by some measures"
+			]
+		},
+		{
+			"headword": "broadly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in general",
+				"generally",
+				"overall",
+				"for the most part",
+				"in broad terms"
+			]
+		},
+		{
+			"headword": "chiefly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"mainly",
+				"primarily",
+				"principally",
+				"mostly",
+				"above all"
+			]
+		},
+		{
+			"headword": "comparatively",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"relatively",
+				"by comparison",
+				"in comparison",
+				"relatively speaking"
+			]
+		},
+		{
+			"headword": "critically",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"crucially",
+				"decisively",
+				"vitally",
+				"significantly"
+			],
+			"note": "Critically can mean crucially, or in a critical, questioning way; the sentence around it decides."
+		},
+		{
+			"headword": "currently",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"at present",
+				"presently",
+				"now",
+				"at the moment",
+				"as things stand"
+			]
+		},
+		{
+			"headword": "effectively",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in effect",
+				"essentially",
+				"in practice",
+				"virtually",
+				"for all practical purposes"
+			]
+		},
+		{
+			"headword": "essentially",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in essence",
+				"fundamentally",
+				"basically",
+				"at its core",
+				"in substance"
+			]
+		},
+		{
+			"headword": "explicitly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"expressly",
+				"specifically",
+				"directly",
+				"unambiguously",
+				"openly"
+			]
+		},
+		{
+			"headword": "formally",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"officially",
+				"in form",
+				"structurally",
+				"in name"
+			],
+			"note": "Formally can mean officially, or in form rather than in substance; keep the two apart."
+		},
+		{
+			"headword": "generally",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in general",
+				"usually",
+				"broadly",
+				"as a rule",
+				"for the most part"
+			]
+		},
+		{
+			"headword": "importantly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"notably",
+				"significantly",
+				"crucially",
+				"above all"
+			]
+		},
+		{
+			"headword": "increasingly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"more and more",
+				"progressively",
+				"steadily more",
+				"to a growing extent",
+				"ever more"
+			]
+		},
+		{
+			"headword": "initially",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"at first",
+				"in the beginning",
+				"originally",
+				"at the outset",
+				"to begin with"
+			]
+		},
+		{
+			"headword": "largely",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"mostly",
+				"mainly",
+				"for the most part",
+				"to a large extent",
+				"in large part"
+			]
+		},
+		{
+			"headword": "mainly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"chiefly",
+				"primarily",
+				"mostly",
+				"principally",
+				"for the most part"
+			]
+		},
+		{
+			"headword": "notably",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"especially",
+				"particularly",
+				"in particular",
+				"markedly",
+				"prominently"
+			]
+		},
+		{
+			"headword": "objectively",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"impartially",
+				"dispassionately",
+				"neutrally",
+				"without bias",
+				"factually"
+			]
+		},
+		{
+			"headword": "particularly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"especially",
+				"in particular",
+				"notably",
+				"specifically",
+				"above all"
+			]
+		},
+		{
+			"headword": "predominantly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"mainly",
+				"chiefly",
+				"for the most part",
+				"principally",
+				"largely"
+			]
+		},
+		{
+			"headword": "primarily",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"mainly",
+				"chiefly",
+				"principally",
+				"first and foremost",
+				"above all"
+			]
+		},
+		{
+			"headword": "principally",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"mainly",
+				"chiefly",
+				"primarily",
+				"mostly",
+				"above all"
+			]
+		},
+		{
+			"headword": "relatively",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"comparatively",
+				"somewhat",
+				"fairly",
+				"in relative terms",
+				"by comparison"
+			]
+		},
+		{
+			"headword": "respectively",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in that order",
+				"in the order given",
+				"each in turn",
+				"correspondingly"
+			],
+			"note": "Respectively links two lists item by item, in order; it is not a general connector."
+		},
+		{
+			"headword": "specifically",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in particular",
+				"explicitly",
+				"precisely",
+				"namely",
+				"expressly"
+			]
+		},
+		{
+			"headword": "subsequently",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"later",
+				"afterwards",
+				"following that",
+				"in due course",
+				"thereafter"
+			]
+		},
+		{
+			"headword": "theoretically",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in theory",
+				"in principle",
+				"conceptually",
+				"hypothetically",
+				"on paper"
+			]
+		},
+		{
+			"headword": "thereby",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"thus",
+				"in doing so",
+				"as a result of that",
+				"by that means",
+				"so"
+			]
+		},
+		{
+			"headword": "typically",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"usually",
+				"as a rule",
+				"normally",
+				"characteristically",
+				"ordinarily"
+			]
+		},
+		{
+			"headword": "ultimately",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in the end",
+				"eventually",
+				"finally",
+				"in the long run",
+				"at last"
+			]
+		},
+		{
+			"headword": "virtually",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"almost",
+				"nearly",
+				"effectively",
+				"practically",
+				"in effect"
+			]
+		},
+		{
+			"headword": "empirically",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"observationally",
+				"experimentally",
+				"from the evidence",
+				"in practice",
+				"by observation"
+			]
+		},
+		{
+			"headword": "significantly",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"considerably",
+				"markedly",
+				"substantially",
+				"notably",
+				"meaningfully"
+			]
+		},
+		{
+			"headword": "methodologically",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"in methodological terms",
+				"as a matter of method",
+				"procedurally",
+				"in terms of design"
+			]
+		},
+		{
+			"headword": "somewhat",
+			"register": "Academic",
+			"group": "Academic adverbs",
+			"alternatives": [
+				"rather",
+				"fairly",
+				"to some extent",
+				"slightly",
+				"moderately"
+			]
+		},
+		{
+			"headword": "methodology",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"method",
+				"approach",
+				"research design",
+				"methods",
+				"procedure"
+			],
+			"note": "Methodology is the reasoning behind the methods, not a grand word for method; many editors prefer method where only the procedure is meant."
+		},
+		{
+			"headword": "correlation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"association",
+				"relationship",
+				"link",
+				"correspondence",
+				"connection"
+			],
+			"note": "A correlation shows that two things move together; it does not by itself show that one causes the other."
+		},
+		{
+			"headword": "regression",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"regression analysis",
+				"statistical model",
+				"prediction model",
+				"modelling"
+			],
+			"note": "In statistics, a way of modelling how an outcome depends on one or more predictors; not a synonym for decline."
+		},
+		{
+			"headword": "sampling",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"sample selection",
+				"drawing a sample",
+				"selection of participants",
+				"recruitment"
+			]
+		},
+		{
+			"headword": "bias",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"prejudice",
+				"partiality",
+				"systematic error",
+				"skew",
+				"one-sidedness"
+			],
+			"note": "In research writing, bias usually means systematic error or unfair preference, not just any mistake."
+		},
+		{
+			"headword": "cohort",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"group",
+				"study group",
+				"generation",
+				"batch"
+			]
+		},
+		{
+			"headword": "deduction",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"inference",
+				"conclusion",
+				"reasoning",
+				"derivation",
+				"logical conclusion"
+			]
+		},
+		{
+			"headword": "induction",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"generalization",
+				"inference",
+				"pattern-building",
+				"reasoning from observation"
+			],
+			"note": "Induction builds general claims from particular cases; deduction applies general rules to cases."
+		},
+		{
+			"headword": "replication",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"repetition",
+				"reproduction",
+				"re-running",
+				"independent repetition"
+			]
+		},
+		{
+			"headword": "triangulation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"cross-checking",
+				"corroboration",
+				"use of multiple sources",
+				"cross-validation"
+			]
+		},
+		{
+			"headword": "saturation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"data saturation",
+				"point of redundancy",
+				"exhaustion of new information",
+				"completeness"
+			],
+			"note": "In qualitative research, the point where new data stops adding new themes."
+		},
+		{
+			"headword": "coding",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"categorization",
+				"classification",
+				"labelling",
+				"tagging"
+			],
+			"note": "In qualitative research, marking passages of data with labels so patterns can be found; not computer programming."
+		},
+		{
+			"headword": "transcription",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"written record",
+				"verbatim record",
+				"transcript preparation",
+				"rendering"
+			]
+		},
+		{
+			"headword": "respondent",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"participant",
+				"interviewee",
+				"survey participant",
+				"subject",
+				"informant"
+			],
+			"note": "Respondent fits survey and interview contexts; participant is the broader term now preferred in much research writing."
+		},
+		{
+			"headword": "questionnaire",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"survey",
+				"survey instrument",
+				"question set",
+				"form",
+				"instrument"
+			]
+		},
+		{
+			"headword": "experiment",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"controlled study",
+				"trial",
+				"test",
+				"controlled trial"
+			]
+		},
+		{
+			"headword": "control group",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"comparison group",
+				"control condition",
+				"untreated group",
+				"reference group"
+			],
+			"note": "Strictly, a control group receives no treatment or a standard one; a comparison group may receive a different active treatment."
+		},
+		{
+			"headword": "measure",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"indicator",
+				"metric",
+				"assessment",
+				"gauge",
+				"index"
+			]
+		},
+		{
+			"headword": "dataset",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"data set",
+				"body of data",
+				"corpus",
+				"data file"
+			]
+		},
+		{
+			"headword": "ethnography",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"field study",
+				"participant-observation study",
+				"study of a community",
+				"fieldwork study"
+			]
+		},
+		{
+			"headword": "meta-analysis",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"pooled analysis",
+				"synthesis of studies",
+				"quantitative synthesis",
+				"combined analysis"
+			]
+		},
+		{
+			"headword": "case study",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"case analysis",
+				"case examination",
+				"in-depth study",
+				"single-case study",
+				"case report"
+			]
+		},
+		{
+			"headword": "focus group",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"group interview",
+				"discussion group",
+				"group discussion",
+				"facilitated group discussion"
+			]
+		},
+		{
+			"headword": "fieldwork",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"field research",
+				"field study",
+				"on-site data collection",
+				"field investigation"
+			]
+		},
+		{
+			"headword": "administer",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"give",
+				"carry out",
+				"deliver",
+				"conduct",
+				"apply"
+			],
+			"note": "Used for giving a test, survey, or treatment to participants."
+		},
+		{
+			"headword": "allocate",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"assign",
+				"distribute",
+				"allot",
+				"apportion",
+				"set aside"
+			]
+		},
+		{
+			"headword": "assign",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"allocate",
+				"designate",
+				"attribute",
+				"allot",
+				"place"
+			]
+		},
+		{
+			"headword": "observe",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"watch",
+				"monitor",
+				"note",
+				"record",
+				"witness"
+			]
+		},
+		{
+			"headword": "aggregate",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"combine",
+				"pool",
+				"sum",
+				"group",
+				"accumulate"
+			]
+		},
+		{
+			"headword": "stratify",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"divide into strata",
+				"layer",
+				"classify by level",
+				"split into subgroups",
+				"segment"
+			]
+		},
+		{
+			"headword": "recruit",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"enroll",
+				"enlist",
+				"engage",
+				"sign up"
+			]
+		},
+		{
+			"headword": "transcribe",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"write out",
+				"render in writing",
+				"convert to text",
+				"type up"
+			]
+		},
+		{
+			"headword": "triangulate",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"cross-check",
+				"cross-validate",
+				"corroborate",
+				"verify against other sources"
+			]
+		},
+		{
+			"headword": "operationalize",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"define measurably",
+				"specify in measurable terms",
+				"translate into measures",
+				"put into operation"
+			],
+			"note": "To operationalize a concept is to say exactly how it will be measured."
+		},
+		{
+			"headword": "postulate",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"propose",
+				"hypothesize",
+				"assume",
+				"posit",
+				"put forward"
+			]
+		},
+		{
+			"headword": "synthesize",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"combine",
+				"integrate",
+				"bring together",
+				"merge",
+				"draw together"
+			]
+		},
+		{
+			"headword": "theorize",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"hypothesize",
+				"speculate",
+				"conjecture",
+				"propose"
+			]
+		},
+		{
+			"headword": "generalize",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"extend",
+				"extrapolate",
+				"apply broadly",
+				"draw general conclusions"
+			]
+		},
+		{
+			"headword": "categorize",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"classify",
+				"group",
+				"sort",
+				"class"
+			]
+		},
+		{
+			"headword": "median",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"middle value",
+				"midpoint",
+				"central value",
+				"middle score"
+			],
+			"note": "The middle value of a set; not the same as the mean (average)."
+		},
+		{
+			"headword": "variance",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"spread",
+				"dispersion",
+				"variability",
+				"scatter",
+				"fluctuation"
+			],
+			"note": "In statistics, a measure of how spread out values are; in general use it can mean difference or disagreement."
+		},
+		{
+			"headword": "coefficient",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"measure",
+				"index",
+				"value",
+				"ratio",
+				"multiplier"
+			]
+		},
+		{
+			"headword": "predictor",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"independent variable",
+				"explanatory variable",
+				"predictive factor",
+				"determinant"
+			]
+		},
+		{
+			"headword": "criterion",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"standard",
+				"measure",
+				"benchmark",
+				"test",
+				"requirement"
+			],
+			"note": "Criterion is singular; the plural is criteria."
+		},
+		{
+			"headword": "frequency",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"rate",
+				"occurrence",
+				"regularity",
+				"prevalence",
+				"count"
+			]
+		},
+		{
+			"headword": "warrant",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"justification",
+				"grounds",
+				"basis",
+				"support",
+				"backing"
+			],
+			"note": "In argument writing, the warrant is the reasoning that connects evidence to a claim."
+		},
+		{
+			"headword": "rebuttal",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"counterargument",
+				"reply",
+				"refutation",
+				"response",
+				"answer"
+			]
+		},
+		{
+			"headword": "concession",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"admission",
+				"acknowledgment",
+				"acceptance",
+				"granting",
+				"compromise"
+			]
+		},
+		{
+			"headword": "qualification",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"reservation",
+				"condition",
+				"limitation",
+				"caveat",
+				"modification"
+			],
+			"note": "In academic argument, a qualification limits how strongly a claim is made; elsewhere it can mean a credential."
+		},
+		{
+			"headword": "stance",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"position",
+				"standpoint",
+				"viewpoint",
+				"attitude",
+				"perspective"
+			]
+		},
+		{
+			"headword": "synthesis",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"combination",
+				"integration",
+				"bringing together",
+				"fusion",
+				"unification"
+			]
+		},
+		{
+			"headword": "paraphrase",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"restatement",
+				"rewording",
+				"rephrasing",
+				"reformulation"
+			]
+		},
+		{
+			"headword": "quotation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"quote",
+				"citation",
+				"excerpt",
+				"passage",
+				"extract"
+			]
+		},
+		{
+			"headword": "citation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"reference",
+				"source",
+				"quotation",
+				"mention",
+				"credit"
+			]
+		},
+		{
+			"headword": "plagiarism",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"copying",
+				"unattributed copying",
+				"passing off another's work",
+				"appropriation"
+			],
+			"note": "Presenting another person's words or ideas as your own without credit."
+		},
+		{
+			"headword": "attribution",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"crediting",
+				"ascription",
+				"acknowledgment",
+				"assignment"
+			]
+		},
+		{
+			"headword": "contention",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"claim",
+				"assertion",
+				"argument",
+				"position",
+				"thesis"
+			]
+		},
+		{
+			"headword": "assertion",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"claim",
+				"statement",
+				"declaration",
+				"contention",
+				"affirmation"
+			]
+		},
+		{
+			"headword": "counterargument",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"opposing argument",
+				"rebuttal",
+				"counterclaim",
+				"objection",
+				"opposing view"
+			]
+		},
+		{
+			"headword": "refutation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"rebuttal",
+				"disproof",
+				"countering",
+				"overturning"
+			]
+		},
+		{
+			"headword": "fallacy",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"logical error",
+				"error in reasoning",
+				"flawed argument",
+				"mistaken belief"
+			]
+		},
+		{
+			"headword": "reasoning",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"logic",
+				"argumentation",
+				"rationale",
+				"line of thought"
+			]
+		},
+		{
+			"headword": "argument",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"case",
+				"line of reasoning",
+				"position",
+				"claim",
+				"debate"
+			],
+			"note": "In academic writing, an argument is a reasoned case for a claim, not a quarrel."
+		},
+		{
+			"headword": "appendix",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"supplement",
+				"addendum",
+				"annex",
+				"attachment"
+			]
+		},
+		{
+			"headword": "article",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"paper",
+				"piece",
+				"essay",
+				"report",
+				"text"
+			]
+		},
+		{
+			"headword": "audience",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"readership",
+				"readers",
+				"intended readers",
+				"public"
+			]
+		},
+		{
+			"headword": "cohesion",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"coherence",
+				"unity",
+				"connectedness",
+				"flow"
+			],
+			"note": "Cohesion is how sentences link together; coherence is how the whole text makes sense."
+		},
+		{
+			"headword": "discipline",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"field",
+				"subject",
+				"branch of knowledge",
+				"domain"
+			]
+		},
+		{
+			"headword": "editing",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"revision",
+				"reworking",
+				"correction",
+				"refinement"
+			]
+		},
+		{
+			"headword": "figure",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"diagram",
+				"chart",
+				"illustration",
+				"graph",
+				"image"
+			]
+		},
+		{
+			"headword": "findings",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"results",
+				"discoveries",
+				"observations",
+				"conclusions",
+				"outcomes"
+			]
+		},
+		{
+			"headword": "limitation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"shortcoming",
+				"weakness",
+				"constraint",
+				"drawback",
+				"restriction"
+			]
+		},
+		{
+			"headword": "manuscript",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"draft",
+				"document",
+				"text",
+				"unpublished paper"
+			]
+		},
+		{
+			"headword": "paper",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"article",
+				"essay",
+				"report",
+				"study",
+				"piece"
+			]
+		},
+		{
+			"headword": "researcher",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"scholar",
+				"investigator",
+				"scientist",
+				"analyst",
+				"author"
+			]
+		},
+		{
+			"headword": "scholar",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"academic",
+				"researcher",
+				"expert",
+				"specialist",
+				"authority"
+			]
+		},
+		{
+			"headword": "scholarship",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"academic research",
+				"learning",
+				"academic work",
+				"study"
+			],
+			"note": "Scholarship also means a grant that pays for study; context decides."
+		},
+		{
+			"headword": "specimen",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"sample",
+				"example",
+				"exemplar",
+				"instance"
+			]
+		},
+		{
+			"headword": "stage",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"phase",
+				"step",
+				"point",
+				"period",
+				"level"
+			]
+		},
+		{
+			"headword": "step",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"stage",
+				"phase",
+				"measure",
+				"move",
+				"action"
+			]
+		},
+		{
+			"headword": "study",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"investigation",
+				"inquiry",
+				"research project",
+				"examination"
+			]
+		},
+		{
+			"headword": "tone",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"register",
+				"voice",
+				"style",
+				"manner"
+			]
+		},
+		{
+			"headword": "unit",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"component",
+				"element",
+				"part",
+				"module",
+				"item"
+			]
+		},
+		{
+			"headword": "background",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"context",
+				"setting",
+				"history",
+				"backdrop",
+				"circumstances"
+			]
+		},
+		{
+			"headword": "awareness",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"knowledge",
+				"understanding",
+				"recognition",
+				"consciousness",
+				"perception"
+			]
+		},
+		{
+			"headword": "belief",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"conviction",
+				"view",
+				"opinion",
+				"assumption"
+			]
+		},
+		{
+			"headword": "knowledge",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"understanding",
+				"expertise",
+				"awareness",
+				"learning"
+			]
+		},
+		{
+			"headword": "opinion",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"view",
+				"belief",
+				"judgment",
+				"position",
+				"perspective"
+			]
+		},
+		{
+			"headword": "purpose",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"aim",
+				"goal",
+				"objective",
+				"intention",
+				"end"
+			]
+		},
+		{
+			"headword": "aim",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"purpose",
+				"objective",
+				"goal",
+				"target",
+				"intention"
+			]
+		},
+		{
+			"headword": "population",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"group",
+				"community",
+				"whole group",
+				"universe"
+			],
+			"note": "In research, the population is the whole group a study draws its sample from, not just the people in the sample."
+		},
+		{
+			"headword": "setting",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"context",
+				"environment",
+				"location",
+				"site",
+				"backdrop"
+			]
+		},
+		{
+			"headword": "strength",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"advantage",
+				"merit",
+				"strong point",
+				"asset"
+			]
+		},
+		{
+			"headword": "weakness",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"shortcoming",
+				"limitation",
+				"flaw",
+				"drawback",
+				"deficiency"
+			]
+		},
+		{
+			"headword": "gap",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"absence",
+				"shortfall",
+				"lacuna",
+				"omission"
+			],
+			"note": "A gap in the literature is a question earlier studies have not answered."
+		},
+		{
+			"headword": "difference",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"distinction",
+				"contrast",
+				"variation",
+				"disparity",
+				"divergence"
+			]
+		},
+		{
+			"headword": "relationship",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"relation",
+				"association",
+				"connection",
+				"link",
+				"correlation"
+			]
+		},
+		{
+			"headword": "effect",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"impact",
+				"influence",
+				"result",
+				"consequence",
+				"outcome"
+			],
+			"note": "Effect is the noun (the effect on); affect is usually the verb."
+		},
+		{
+			"headword": "extent",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"degree",
+				"scale",
+				"scope",
+				"magnitude",
+				"reach"
+			]
+		},
+		{
+			"headword": "degree",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"extent",
+				"level",
+				"amount",
+				"measure",
+				"grade"
+			]
+		},
+		{
+			"headword": "amount",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"quantity",
+				"number",
+				"sum",
+				"volume",
+				"level"
+			]
+		},
+		{
+			"headword": "rate",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"level",
+				"speed",
+				"proportion",
+				"frequency",
+				"pace"
+			]
+		},
+		{
+			"headword": "percentage",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"proportion",
+				"share",
+				"fraction",
+				"rate"
+			]
+		},
+		{
+			"headword": "average",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"mean",
+				"norm",
+				"typical value",
+				"standard",
+				"midpoint"
+			],
+			"note": "In statistics, the average usually means the mean; median and mode are other kinds of average."
+		},
+		{
+			"headword": "limit",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"boundary",
+				"ceiling",
+				"maximum",
+				"restriction",
+				"cap"
+			]
+		},
+		{
+			"headword": "nature",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"character",
+				"essence",
+				"kind",
+				"constitution"
+			]
+		},
+		{
+			"headword": "form",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"type",
+				"kind",
+				"shape",
+				"structure",
+				"version"
+			]
+		},
+		{
+			"headword": "kind",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"type",
+				"sort",
+				"category",
+				"class",
+				"variety"
+			]
+		},
+		{
+			"headword": "practice",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"custom",
+				"convention",
+				"procedure",
+				"routine"
+			]
+		},
+		{
+			"headword": "improvement",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"enhancement",
+				"refinement",
+				"advance",
+				"progress"
+			]
+		},
+		{
+			"headword": "development",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"growth",
+				"progress",
+				"evolution",
+				"advancement",
+				"emergence"
+			]
+		},
+		{
+			"headword": "understanding",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"comprehension",
+				"grasp",
+				"awareness",
+				"insight",
+				"knowledge"
+			]
+		},
+		{
+			"headword": "writer",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"author",
+				"researcher",
+				"scholar",
+				"drafter"
+			]
+		},
+		{
+			"headword": "writing",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"composition",
+				"prose",
+				"text",
+				"authorship"
+			]
+		},
+		{
+			"headword": "sentence",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"statement",
+				"utterance",
+				"clause",
+				"line"
+			]
+		},
+		{
+			"headword": "organization",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"institution",
+				"body",
+				"association",
+				"agency",
+				"entity"
+			]
+		},
+		{
+			"headword": "class",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"category",
+				"group",
+				"type",
+				"rank",
+				"division"
+			]
+		},
+		{
+			"headword": "century",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"age",
+				"era",
+				"epoch",
+				"period"
+			]
+		},
+		{
+			"headword": "era",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"period",
+				"age",
+				"epoch",
+				"time"
+			]
+		},
+		{
+			"headword": "conceptual",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"theoretical",
+				"abstract",
+				"notional",
+				"framework-based"
+			]
+		},
+		{
+			"headword": "contextual",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"situational",
+				"circumstantial",
+				"setting-dependent",
+				"background"
+			]
+		},
+		{
+			"headword": "procedural",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"methodological",
+				"process-based",
+				"step-by-step",
+				"administrative"
+			]
+		},
+		{
+			"headword": "cross-sectional",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"snapshot",
+				"single-time-point",
+				"point-in-time",
+				"one-off"
+			],
+			"note": "A cross-sectional study measures everything at one point in time, unlike a longitudinal study."
+		},
+		{
+			"headword": "analytical",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"analytic",
+				"systematic",
+				"critical",
+				"investigative"
+			]
+		},
+		{
+			"headword": "methodological",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"procedural",
+				"design-related",
+				"methods-based",
+				"systematic"
+			]
+		},
+		{
+			"headword": "abstract",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"theoretical",
+				"conceptual",
+				"non-concrete",
+				"general"
+			],
+			"note": "As a noun, an abstract is the short summary at the head of a paper."
+		},
+		{
+			"headword": "academy",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"institution",
+				"school",
+				"learned society",
+				"institute",
+				"college"
+			]
+		},
+		{
+			"headword": "access",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"entry",
+				"availability",
+				"admission",
+				"approach",
+				"use"
+			]
+		},
+		{
+			"headword": "accommodation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"housing",
+				"lodging",
+				"adaptation",
+				"adjustment",
+				"provision"
+			]
+		},
+		{
+			"headword": "achieve",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"accomplish",
+				"attain",
+				"reach",
+				"realize",
+				"gain"
+			]
+		},
+		{
+			"headword": "acknowledged",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"recognized",
+				"accepted",
+				"admitted",
+				"established"
+			]
+		},
+		{
+			"headword": "acknowledge",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"admit",
+				"recognize",
+				"accept",
+				"confirm"
+			]
+		},
+		{
+			"headword": "acquisition",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"obtaining",
+				"gaining",
+				"purchase",
+				"development"
+			],
+			"note": "In language research, acquisition means learning a language, not buying something."
+		},
+		{
+			"headword": "adaptation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"adjustment",
+				"modification",
+				"alteration",
+				"version"
+			]
+		},
+		{
+			"headword": "adjacent",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"adjoining",
+				"neighboring",
+				"next to",
+				"contiguous"
+			]
+		},
+		{
+			"headword": "adjustment",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"change",
+				"alteration",
+				"modification",
+				"adaptation",
+				"correction"
+			]
+		},
+		{
+			"headword": "administrative",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"managerial",
+				"organizational",
+				"clerical",
+				"executive",
+				"bureaucratic"
+			]
+		},
+		{
+			"headword": "adult",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"mature",
+				"grown",
+				"full-grown",
+				"grown-up"
+			]
+		},
+		{
+			"headword": "advocate",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"support",
+				"champion",
+				"argue for",
+				"promote",
+				"back"
+			],
+			"note": "As a noun, an advocate is a person who argues for a cause."
+		},
+		{
+			"headword": "aid",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"help",
+				"assistance",
+				"support",
+				"relief",
+				"backing"
+			]
+		},
+		{
+			"headword": "albeit",
+			"register": "Academic",
+			"group": "Linking phrases",
+			"alternatives": [
+				"although",
+				"even though",
+				"though",
+				"while",
+				"yet"
+			]
+		},
+		{
+			"headword": "alter",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"change",
+				"modify",
+				"adjust",
+				"revise",
+				"transform"
+			]
+		},
+		{
+			"headword": "alternative",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"option",
+				"choice",
+				"substitute",
+				"possibility"
+			]
+		},
+		{
+			"headword": "amendment",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"change",
+				"revision",
+				"modification",
+				"addition",
+				"correction"
+			]
+		},
+		{
+			"headword": "analogy",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"comparison",
+				"parallel",
+				"likeness",
+				"correspondence",
+				"similarity"
+			]
+		},
+		{
+			"headword": "annual",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"yearly",
+				"per-year",
+				"once-yearly",
+				"every year"
+			]
+		},
+		{
+			"headword": "anticipated",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"expected",
+				"foreseen",
+				"predicted",
+				"awaited",
+				"projected"
+			]
+		},
+		{
+			"headword": "approximated",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"approximate",
+				"estimated",
+				"rough",
+				"rounded"
+			]
+		},
+		{
+			"headword": "area",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"region",
+				"field",
+				"zone",
+				"sphere",
+				"domain"
+			]
+		},
+		{
+			"headword": "assembly",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"gathering",
+				"meeting",
+				"body",
+				"putting together"
+			]
+		},
+		{
+			"headword": "assistance",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"help",
+				"aid",
+				"support",
+				"backing",
+				"relief"
+			]
+		},
+		{
+			"headword": "assurance",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"guarantee",
+				"promise",
+				"confidence",
+				"certainty",
+				"pledge"
+			]
+		},
+		{
+			"headword": "attain",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"achieve",
+				"reach",
+				"accomplish",
+				"gain",
+				"realize"
+			]
+		},
+		{
+			"headword": "attitude",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"outlook",
+				"stance",
+				"viewpoint",
+				"disposition",
+				"mindset"
+			]
+		},
+		{
+			"headword": "author",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"writer",
+				"creator",
+				"originator",
+				"scholar",
+				"researcher"
+			]
+		},
+		{
+			"headword": "behalf",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"for the sake of",
+				"in the interest of",
+				"representing",
+				"on the part of"
+			],
+			"note": "Used in the phrase on behalf of."
+		},
+		{
+			"headword": "bond",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"tie",
+				"connection",
+				"attachment",
+				"link"
+			]
+		},
+		{
+			"headword": "brief",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"short",
+				"concise",
+				"succinct",
+				"short-lived",
+				"momentary"
+			]
+		},
+		{
+			"headword": "bulk",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"main part",
+				"majority",
+				"greater part",
+				"mass"
+			]
+		},
+		{
+			"headword": "capacity",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"capability",
+				"ability",
+				"potential",
+				"volume"
+			]
+		},
+		{
+			"headword": "cease",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"stop",
+				"end",
+				"halt",
+				"discontinue",
+				"come to an end"
+			]
+		},
+		{
+			"headword": "chart",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"graph",
+				"diagram",
+				"table",
+				"figure",
+				"plot"
+			]
+		},
+		{
+			"headword": "cited",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"quoted",
+				"referenced",
+				"mentioned",
+				"named",
+				"invoked"
+			]
+		},
+		{
+			"headword": "clarity",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"clearness",
+				"precision",
+				"lucidity",
+				"transparency"
+			]
+		},
+		{
+			"headword": "clause",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"provision",
+				"section",
+				"article",
+				"term"
+			]
+		},
+		{
+			"headword": "code",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"rules",
+				"system of rules",
+				"guidelines",
+				"body of rules"
+			]
+		},
+		{
+			"headword": "coherence",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"consistency",
+				"unity",
+				"connectedness",
+				"logical flow"
+			]
+		},
+		{
+			"headword": "coincident",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"simultaneous",
+				"concurrent",
+				"overlapping",
+				"happening together"
+			]
+		},
+		{
+			"headword": "collapse",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"break down",
+				"fail",
+				"crumble",
+				"fall apart"
+			]
+		},
+		{
+			"headword": "colleague",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"associate",
+				"peer",
+				"collaborator",
+				"fellow worker"
+			]
+		},
+		{
+			"headword": "commence",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"begin",
+				"start",
+				"initiate",
+				"open",
+				"launch"
+			]
+		},
+		{
+			"headword": "commission",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"committee",
+				"body",
+				"board",
+				"panel"
+			]
+		},
+		{
+			"headword": "commitment",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"pledge",
+				"obligation",
+				"dedication",
+				"promise"
+			]
+		},
+		{
+			"headword": "commodity",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"product",
+				"goods",
+				"raw material",
+				"merchandise"
+			]
+		},
+		{
+			"headword": "communication",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"contact",
+				"exchange",
+				"correspondence",
+				"transmission",
+				"interaction"
+			]
+		},
+		{
+			"headword": "community",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"society",
+				"population",
+				"group",
+				"public",
+				"neighborhood"
+			]
+		},
+		{
+			"headword": "compensation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"payment",
+				"remuneration",
+				"recompense",
+				"repayment"
+			]
+		},
+		{
+			"headword": "compile",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"gather",
+				"collect",
+				"assemble",
+				"put together",
+				"collate"
+			]
+		},
+		{
+			"headword": "complement",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"complete",
+				"go with",
+				"accompany",
+				"balance",
+				"round out"
+			],
+			"note": "Complement completes or pairs with something; a compliment is praise."
+		},
+		{
+			"headword": "compound",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"mixture",
+				"combination",
+				"blend",
+				"composite"
+			]
+		},
+		{
+			"headword": "comprise",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"consist of",
+				"include",
+				"be made up of",
+				"contain",
+				"compose"
+			],
+			"note": "Strictly, the whole comprises the parts; many editors reject comprised of."
+		},
+		{
+			"headword": "computer",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"device",
+				"machine",
+				"system",
+				"workstation"
+			]
+		},
+		{
+			"headword": "conceive",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"imagine",
+				"form",
+				"devise",
+				"think up"
+			]
+		},
+		{
+			"headword": "concentration",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"density",
+				"focus",
+				"amount",
+				"clustering"
+			]
+		},
+		{
+			"headword": "concurrent",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"simultaneous",
+				"at the same time",
+				"parallel",
+				"overlapping",
+				"coincident"
+			]
+		},
+		{
+			"headword": "conference",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"meeting",
+				"convention",
+				"symposium",
+				"gathering",
+				"congress"
+			]
+		},
+		{
+			"headword": "confined",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"restricted",
+				"limited",
+				"contained",
+				"bound"
+			]
+		},
+		{
+			"headword": "conflict",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"disagreement",
+				"clash",
+				"dispute",
+				"opposition",
+				"tension"
+			]
+		},
+		{
+			"headword": "consent",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"permission",
+				"agreement",
+				"approval",
+				"assent",
+				"authorization"
+			],
+			"note": "In research, consent is a participant's informed agreement to take part."
+		},
+		{
+			"headword": "constitutional",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"fundamental",
+				"statutory",
+				"legal",
+				"charter-based"
+			]
+		},
+		{
+			"headword": "construction",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"building",
+				"structure",
+				"formation",
+				"interpretation"
+			]
+		},
+		{
+			"headword": "consumer",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"buyer",
+				"customer",
+				"user",
+				"purchaser",
+				"client"
+			]
+		},
+		{
+			"headword": "contact",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"communication",
+				"connection",
+				"dealings",
+				"touch"
+			]
+		},
+		{
+			"headword": "conversion",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"change",
+				"transformation",
+				"switch",
+				"adaptation",
+				"exchange"
+			]
+		},
+		{
+			"headword": "coordination",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"organization",
+				"alignment",
+				"cooperation",
+				"management"
+			]
+		},
+		{
+			"headword": "corporate",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"business",
+				"company-wide",
+				"commercial",
+				"organizational"
+			]
+		},
+		{
+			"headword": "create",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"make",
+				"produce",
+				"generate",
+				"develop",
+				"devise"
+			]
+		},
+		{
+			"headword": "credit",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"recognition",
+				"acknowledgment",
+				"attribution",
+				"trust"
+			]
+		},
+		{
+			"headword": "currency",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"money",
+				"cash",
+				"legal tender",
+				"prevalence"
+			]
+		},
+		{
+			"headword": "cycle",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"series",
+				"sequence",
+				"round",
+				"loop"
+			]
+		},
+		{
+			"headword": "deny",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"refuse",
+				"reject",
+				"withhold",
+				"dispute"
+			]
+		},
+		{
+			"headword": "depression",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"downturn",
+				"slump",
+				"low mood",
+				"recession"
+			],
+			"note": "In economics a long downturn; in health writing, a mood disorder; context decides."
+		},
+		{
+			"headword": "derived",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"drawn from",
+				"obtained",
+				"developed from",
+				"based on"
+			]
+		},
+		{
+			"headword": "despite",
+			"register": "Academic",
+			"group": "Linking phrases",
+			"alternatives": [
+				"in spite of",
+				"regardless of",
+				"notwithstanding",
+				"even with",
+				"for all"
+			]
+		},
+		{
+			"headword": "deviate",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"differ",
+				"depart",
+				"diverge",
+				"vary",
+				"stray"
+			]
+		},
+		{
+			"headword": "discretion",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"judgment",
+				"freedom to decide",
+				"prudence",
+				"choice"
+			]
+		},
+		{
+			"headword": "discrimination",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"unfair treatment",
+				"prejudice",
+				"bias",
+				"distinction"
+			],
+			"note": "Discrimination can mean unfair treatment, or neutrally the act of telling things apart."
+		},
+		{
+			"headword": "displace",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"replace",
+				"push out",
+				"supplant",
+				"move"
+			]
+		},
+		{
+			"headword": "distinction",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"difference",
+				"differentiation",
+				"contrast",
+				"honor"
+			]
+		},
+		{
+			"headword": "diversity",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"variety",
+				"range",
+				"difference",
+				"inclusion of different groups"
+			]
+		},
+		{
+			"headword": "domestic",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"national",
+				"internal",
+				"household",
+				"home-based"
+			]
+		},
+		{
+			"headword": "duration",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"length",
+				"period",
+				"span",
+				"extent"
+			]
+		},
+		{
+			"headword": "economic",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"financial",
+				"fiscal",
+				"monetary",
+				"commercial"
+			]
+		},
+		{
+			"headword": "edition",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"version",
+				"printing",
+				"issue",
+				"release"
+			]
+		},
+		{
+			"headword": "eliminate",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"remove",
+				"get rid of",
+				"rule out",
+				"eradicate",
+				"exclude"
+			]
+		},
+		{
+			"headword": "equipment",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"apparatus",
+				"tools",
+				"machinery",
+				"devices"
+			]
+		},
+		{
+			"headword": "estate",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"property",
+				"assets",
+				"land",
+				"holdings"
+			]
+		},
+		{
+			"headword": "evolve",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"develop",
+				"emerge",
+				"change gradually",
+				"progress"
+			]
+		},
+		{
+			"headword": "exclusion",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"omission",
+				"exception",
+				"barring",
+				"elimination"
+			]
+		},
+		{
+			"headword": "fee",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"charge",
+				"payment",
+				"cost",
+				"price"
+			]
+		},
+		{
+			"headword": "flexibility",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"adaptability",
+				"versatility",
+				"adjustability",
+				"openness"
+			]
+		},
+		{
+			"headword": "formula",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"equation",
+				"rule",
+				"method",
+				"expression"
+			]
+		},
+		{
+			"headword": "foundation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"basis",
+				"base",
+				"groundwork",
+				"underpinning"
+			]
+		},
+		{
+			"headword": "fund",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"reserve",
+				"pool of money",
+				"capital",
+				"endowment"
+			]
+		},
+		{
+			"headword": "gender",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"sex",
+				"social identity",
+				"identity",
+				"category"
+			],
+			"note": "Gender and sex are not interchangeable in careful writing: sex is biological, gender is social and personal identity."
+		},
+		{
+			"headword": "gradient",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"slope",
+				"rate of change",
+				"steepness",
+				"incline"
+			]
+		},
+		{
+			"headword": "guarantee",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"assurance",
+				"promise",
+				"pledge",
+				"warranty"
+			]
+		},
+		{
+			"headword": "hierarchy",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"ranking",
+				"ordering",
+				"structure of levels",
+				"tiered structure"
+			]
+		},
+		{
+			"headword": "ignorant",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"unaware",
+				"uninformed",
+				"unfamiliar",
+				"unconscious"
+			]
+		},
+		{
+			"headword": "image",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"picture",
+				"representation",
+				"impression",
+				"perception"
+			]
+		},
+		{
+			"headword": "immigration",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"migration",
+				"relocation",
+				"settlement",
+				"movement"
+			]
+		},
+		{
+			"headword": "inclination",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"tendency",
+				"leaning",
+				"preference",
+				"disposition"
+			]
+		},
+		{
+			"headword": "incompatible",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"inconsistent",
+				"conflicting",
+				"at odds",
+				"irreconcilable",
+				"mismatched"
+			]
+		},
+		{
+			"headword": "induce",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"cause",
+				"bring about",
+				"prompt",
+				"lead to",
+				"provoke"
+			]
+		},
+		{
+			"headword": "infrastructure",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"underlying structure",
+				"basic systems",
+				"facilities",
+				"framework"
+			]
+		},
+		{
+			"headword": "initiation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"start",
+				"beginning",
+				"launch",
+				"introduction"
+			]
+		},
+		{
+			"headword": "injury",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"harm",
+				"damage",
+				"wound",
+				"trauma"
+			]
+		},
+		{
+			"headword": "instruct",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"teach",
+				"direct",
+				"guide",
+				"train"
+			]
+		},
+		{
+			"headword": "integral",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"essential",
+				"necessary",
+				"inherent",
+				"built-in",
+				"fundamental"
+			]
+		},
+		{
+			"headword": "integrity",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"honesty",
+				"soundness",
+				"wholeness",
+				"uprightness"
+			]
+		},
+		{
+			"headword": "intermediate",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"middle",
+				"mid-level",
+				"transitional",
+				"in-between"
+			]
+		},
+		{
+			"headword": "interval",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"gap",
+				"period",
+				"spacing",
+				"break"
+			]
+		},
+		{
+			"headword": "invoke",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"cite",
+				"appeal to",
+				"call upon",
+				"draw on"
+			]
+		},
+		{
+			"headword": "isolation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"separation",
+				"solitude",
+				"detachment",
+				"remoteness"
+			]
+		},
+		{
+			"headword": "labour",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"work",
+				"workforce",
+				"workers",
+				"effort"
+			],
+			"note": "Labour is the British spelling; labor is the American spelling."
+		},
+		{
+			"headword": "levy",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"tax",
+				"charge",
+				"duty",
+				"imposition"
+			]
+		},
+		{
+			"headword": "licence",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"permit",
+				"authorization",
+				"permission",
+				"certificate"
+			],
+			"note": "Licence is the British noun spelling; license is the American spelling, and the verb in both."
+		},
+		{
+			"headword": "location",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"place",
+				"site",
+				"position",
+				"setting"
+			]
+		},
+		{
+			"headword": "mediation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"negotiation",
+				"arbitration",
+				"facilitation",
+				"intervention"
+			]
+		},
+		{
+			"headword": "ministry",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"government department",
+				"department",
+				"agency",
+				"administration"
+			]
+		},
+		{
+			"headword": "minority",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"smaller group",
+				"lesser share",
+				"underrepresented group",
+				"few"
+			]
+		},
+		{
+			"headword": "monitoring",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"tracking",
+				"observation",
+				"checking",
+				"oversight"
+			]
+		},
+		{
+			"headword": "motive",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"reason",
+				"motivation",
+				"purpose",
+				"drive"
+			]
+		},
+		{
+			"headword": "norm",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"standard",
+				"convention",
+				"expectation",
+				"average"
+			]
+		},
+		{
+			"headword": "notwithstanding",
+			"register": "Academic",
+			"group": "Linking phrases",
+			"alternatives": [
+				"despite",
+				"in spite of",
+				"regardless of",
+				"nevertheless",
+				"yet"
+			]
+		},
+		{
+			"headword": "occupational",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"work-related",
+				"professional",
+				"vocational",
+				"job-related"
+			]
+		},
+		{
+			"headword": "option",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"choice",
+				"alternative",
+				"possibility",
+				"selection"
+			]
+		},
+		{
+			"headword": "orientation",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"direction",
+				"outlook",
+				"alignment",
+				"positioning"
+			]
+		},
+		{
+			"headword": "overlap",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"intersection",
+				"duplication",
+				"common area",
+				"coincidence"
+			]
+		},
+		{
+			"headword": "overseas",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"abroad",
+				"in other countries",
+				"foreign",
+				"international"
+			]
+		},
+		{
+			"headword": "preceding",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"previous",
+				"earlier",
+				"prior",
+				"foregoing"
+			]
+		},
+		{
+			"headword": "premium",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"higher price",
+				"extra charge",
+				"first-rate",
+				"top-quality"
+			]
+		},
+		{
+			"headword": "presumption",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"assumption",
+				"supposition",
+				"premise",
+				"presupposition"
+			]
+		},
+		{
+			"headword": "psychology",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"study of mind and behaviour",
+				"behavioral science",
+				"mental processes",
+				"study of the mind"
+			]
+		},
+		{
+			"headword": "purchase",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"buying",
+				"acquisition",
+				"procurement",
+				"obtaining"
+			]
+		},
+		{
+			"headword": "quote",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"cite",
+				"repeat",
+				"cite verbatim",
+				"reference"
+			]
+		},
+		{
+			"headword": "rationale",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"reasoning",
+				"justification",
+				"basis",
+				"logic",
+				"grounds"
+			]
+		},
+		{
+			"headword": "regime",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"system",
+				"administration",
+				"rule",
+				"government"
+			]
+		},
+		{
+			"headword": "schedule",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"timetable",
+				"plan",
+				"agenda",
+				"program"
+			]
+		},
+		{
+			"headword": "statistics",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"figures",
+				"data",
+				"numbers",
+				"statistical evidence"
+			]
+		},
+		{
+			"headword": "stress",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"pressure",
+				"strain",
+				"tension",
+				"emphasis"
+			]
+		},
+		{
+			"headword": "sum",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"total",
+				"amount",
+				"aggregate",
+				"whole"
+			]
+		},
+		{
+			"headword": "transfer",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"move",
+				"shift",
+				"relocation",
+				"handover"
+			]
+		},
+		{
+			"headword": "undergo",
+			"register": "Academic",
+			"group": "Academic verbs",
+			"alternatives": [
+				"experience",
+				"go through",
+				"endure",
+				"be subject to"
+			]
+		},
+		{
+			"headword": "undergraduate",
+			"register": "Academic",
+			"group": "Academic adjectives",
+			"alternatives": [
+				"bachelor's-level",
+				"first-degree",
+				"bachelor's"
+			],
+			"note": "An undergraduate is a student who has not yet completed a first degree."
+		},
+		{
+			"headword": "vehicle",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"means",
+				"medium",
+				"channel",
+				"instrument"
+			]
+		},
+		{
+			"headword": "via",
+			"register": "Academic",
+			"group": "Linking phrases",
+			"alternatives": [
+				"through",
+				"by way of",
+				"by means of",
+				"using",
+				"with"
+			]
+		},
+		{
+			"headword": "welfare",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"well-being",
+				"benefit",
+				"public assistance",
+				"support"
+			]
+		},
+		{
+			"headword": "whereas",
+			"register": "Academic",
+			"group": "Linking phrases",
+			"alternatives": [
+				"while",
+				"in contrast",
+				"by contrast",
+				"on the other hand",
+				"although"
+			]
+		},
+		{
+			"headword": "draft",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"early version",
+				"preliminary version",
+				"outline",
+				"sketch",
+				"working version"
+			]
+		},
+		{
+			"headword": "bibliography",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"reference list",
+				"list of sources",
+				"works cited",
+				"references"
+			]
+		},
+		{
+			"headword": "footnote",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"note",
+				"annotation",
+				"aside",
+				"comment"
+			]
+		},
+		{
+			"headword": "glossary",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"word list",
+				"vocabulary list",
+				"list of terms",
+				"terminology list"
+			]
+		},
+		{
+			"headword": "preface",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"introduction",
+				"foreword",
+				"preliminary remarks",
+				"opening note"
+			]
+		},
+		{
+			"headword": "acknowledgment",
+			"register": "Academic",
+			"group": "Academic nouns",
+			"alternatives": [
+				"thanks",
+				"recognition",
+				"credit",
+				"appreciation"
 			]
 		}
 	]

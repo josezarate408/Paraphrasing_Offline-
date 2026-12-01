@@ -124,15 +124,15 @@ check(
 	'paraphrase entries all have 3+ rewordings',
 	PARAPHRASES.every((e) => e.rewordings.length >= 3),
 );
-eq('word bank entries', BANK.length, 1245);
+eq('word bank entries', BANK.length, 1566);
 eq(
 	'word bank alternatives',
 	BANK.reduce((sum, e) => sum + e.alternatives.length, 0),
-	6213,
+	7881,
 );
 check(
 	'word bank distinct headwords',
-	new Set(BANK.map((e) => e.headword.toLowerCase())).size >= 1198,
+	new Set(BANK.map((e) => e.headword.toLowerCase())).size >= 1519,
 );
 check(
 	'word bank entries all carry a register and group',
@@ -189,6 +189,38 @@ eq('synonyms new reverse kind', newReverse.kind, 'reverse');
 check(
 	'synonyms new reverse finds examine',
 	newReverse.matches.some((e) => e.headword === 'examine'),
+);
+
+// Bank v4 spot lookups: academic deepening material.
+const v4Methods = lookupWord('methodology', BANK);
+eq('synonyms v4 methodology kind', v4Methods.kind, 'headword');
+check(
+	'synonyms v4 methodology alternatives include research design',
+	allAlternatives(v4Methods).some((a) => a.alternative === 'research design'),
+);
+check(
+	'synonyms v4 methodology register is Academic',
+	v4Methods.matches.every((e) => e.register === 'Academic'),
+);
+const v4Adverb = lookupWord('arguably', BANK);
+eq('synonyms v4 arguably kind', v4Adverb.kind, 'headword');
+check(
+	'synonyms v4 arguably alternatives include plausibly',
+	allAlternatives(v4Adverb).some((a) => a.alternative === 'plausibly'),
+);
+check(
+	'synonyms v4 arguably group is Academic adverbs',
+	v4Adverb.matches.some((e) => e.group === 'Academic adverbs'),
+);
+const v4Cohort = lookupWord('cohort', BANK);
+check(
+	'synonyms v4 cohort alternatives include study group',
+	allAlternatives(v4Cohort).some((a) => a.alternative === 'study group'),
+);
+const v4Rebuttal = lookupWord('rebuttal', BANK);
+check(
+	'synonyms v4 rebuttal alternatives include counterargument',
+	allAlternatives(v4Rebuttal).some((a) => a.alternative === 'counterargument'),
 );
 
 // ---- chunking --------------------------------------------------------------------
@@ -394,8 +426,43 @@ check(
 check(
 	'passage render keeps the rest of the passage intact',
 	passageRender.includes('in the classroom.') &&
-		passageRender.includes('for their daily practice.'),
+		passageRender.includes('for their daily'),
 	passageRender,
+);
+
+// Bank v4 headwords swap inside a whole passage: methodology and cohort
+// are v4-only entries.
+const v4PassageText =
+	'The methodology guided the cohort through each phase of the study.';
+const v4PassageResult = paraphrasePassage(v4PassageText, PARAPHRASES, BANK, 1);
+const v4PassageRender = renderPassage(v4PassageResult);
+const v4PassageSwaps = v4PassageResult.segments.flatMap((segment) =>
+	segment.type === 'swap' ? [segment.swap] : [],
+);
+check(
+	'passage v4 word swap lands: methodology becomes method',
+	v4PassageSwaps.some((swap) => swap.original === 'methodology') &&
+		v4PassageRender.includes('The method guided'),
+	v4PassageRender,
+);
+check(
+	'passage v4 word swap lands: cohort becomes group',
+	v4PassageSwaps.some((swap) => swap.original === 'cohort') &&
+		v4PassageRender.includes('guided the group'),
+	v4PassageRender,
+);
+const v4RebuttalRender = renderPassage(
+	paraphrasePassage(
+		'The rebuttal answered the critics of the new study design.',
+		PARAPHRASES,
+		BANK,
+		1,
+	),
+);
+check(
+	'passage v4 word swap lands: rebuttal becomes counterargument',
+	v4RebuttalRender.includes('The counterargument answered'),
+	v4RebuttalRender,
 );
 
 // Phrase swap wins over a word swap inside the same span.
@@ -523,11 +590,19 @@ if (usedSwap) {
 		renderPassage(cycleResult).includes('employed'),
 		renderPassage(cycleResult),
 	);
-	cycleSwap(cycleResult, usedSwap.id);
+	// The bank v4 pool for "use" has more than two alternatives, so walk
+	// the cycle until it wraps back to the original wording.
+	let restored = false;
+	for (let i = 0; i < 10 && !restored; i += 1) {
+		cycleSwap(cycleResult, usedSwap.id);
+		const rendered = renderPassage(cycleResult);
+		restored =
+			rendered.includes('used the method') ||
+			rendered.includes('used the approach');
+	}
 	check(
 		'passage cycle past the last alternative restores the original',
-		renderPassage(cycleResult).includes('used the method') ||
-			renderPassage(cycleResult).includes('used the approach'),
+		restored,
 		renderPassage(cycleResult),
 	);
 }

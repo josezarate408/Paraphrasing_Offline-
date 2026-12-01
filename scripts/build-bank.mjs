@@ -1,6 +1,7 @@
 // Build the shipped word bank (src/data/bank.json) from the canonical
-// source, data/bank-v3.json, whose entries are authored in data/parts/*.json
-// and assembled by scripts/assemble-bank.py. The shipped file keeps the flat
+// source, data/bank-v4.json, whose entries are authored in
+// data/parts-v4/*.json and assembled by scripts/assemble-bank-v4.py. The
+// shipped file keeps the flat
 // entry list shape: { headword, register, group, alternatives, note? }.
 // Run: node scripts/build-bank.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const sourcePath = join(here, '..', 'data', 'bank-v3.json');
+const sourcePath = join(here, '..', 'data', 'bank-v4.json');
 const outPath = join(here, '..', 'src', 'data', 'bank.json');
 
 const REGISTERS = new Set([
@@ -59,7 +60,7 @@ const totalAlternatives = entries.reduce(
 );
 writeFileSync(
 	outPath,
-	JSON.stringify({ version: 3, entries }, null, '\t') + '\n',
+	JSON.stringify({ version: 4, entries }, null, '\t') + '\n',
 );
 console.log(
 	`bank.json written: ${entries.length} entries, ${totalAlternatives} alternatives`,
